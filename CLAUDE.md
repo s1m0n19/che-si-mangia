@@ -28,6 +28,7 @@ npx vitest run -t "uniforma"              # test per nome
 npm run db:generate    # genera una migrazione SQL dallo schema in src/data/schema
 npm run db:migrate     # applica le migrazioni al database di DATABASE_URL (.env.local → ramo dev)
 npm run db:studio      # esplora il database
+# Su Vercel gira `vercel-build` (= drizzle-kit migrate && next build): le migrazioni si applicano a ogni pubblicazione
 npm run icone          # rigenera le icone PWA provvisorie (scripts/genera-icone.mjs)
 ```
 
