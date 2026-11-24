@@ -1,0 +1,75 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Progetto
+
+"Che si mangia?" è un ricettario personale (PWA, un solo utente autorizzato): trova cosa cucinare con gli ingredienti disponibili, archivia ricette, le struttura e le genera con l'IA. Lingua dell'interfaccia, dei documenti e degli identificatori nel codice: **italiano** (es. `normalizzaNome`, `Navigazione`, `etichetta`).
+
+Documenti di riferimento, da consultare prima di decidere qualcosa di funzionale o tecnico:
+- `SPEC.md` — *cosa* fa l'app (criteri di accettazione CA-xx).
+- `docs/progettazione/ARCHITETTURA.md` — *come* è costruita: stack, moduli, modello dati, flussi, piano a fasi.
+- `docs/esplorazione/DECISIONI.md` — registro delle decisioni D1–D80, citate come [Dn] negli altri documenti.
+- `docs/progettazione/fase-0.md` — checklist della fase in corso.
+
+Lo sviluppo procede **per fasi** (ARCHITETTURA §10). Non anticipare funzionalità di fasi successive; le pagine non ancora sviluppate usano il componente `Segnaposto`.
+
+## Comandi
+
+```bash
+npm run dev            # server di sviluppo (Turbopack)
+npm run build          # build di produzione (genera anche i tipi di route come LayoutProps)
+npm run lint           # ESLint
+npx tsc --noEmit       # controllo tipi (richiede una build o `next dev` precedente per i tipi generati)
+npm test               # Vitest, una volta
+npm run test:watch     # Vitest in ascolto
+npx vitest run src/domain/testo.test.ts   # un solo file di test
+npx vitest run -t "uniforma"              # test per nome
+npm run db:generate    # genera una migrazione SQL dallo schema in src/data/schema
+npm run db:migrate     # applica le migrazioni al database di DATABASE_URL (.env.local → ramo dev)
+npm run db:studio      # esplora il database
+npm run icone          # rigenera le icone PWA provvisorie (scripts/genera-icone.mjs)
+```
+
+I componenti shadcn/ui si aggiungono con `npx shadcn@latest add <nome>` (stile `base-nova`, basato su Base UI, non Radix).
+
+## Next.js 16: leggere la documentazione locale
+
+Questa versione di Next.js (16.4, con `cacheComponents` e `partialPrefetching` attivi) differisce da quella nota dai dati di addestramento. Prima di scrivere codice Next, leggere la guida pertinente in `node_modules/next/dist/docs/` (vedi `AGENTS.md`, che `next dev` rigenera da solo). Con Cache Components i dati dinamici vanno racchiusi in `<Suspense>`.
+
+## Architettura
+
+Moduli in `src/` (ARCHITETTURA §2), con dipendenze a senso unico:
+- `domain/` — logica pura: corrispondenza ingredienti, restrizioni, porzioni, unità. **Nessun import da React, Next o database.** È l'unica parte coperta da test automatici (insieme a export/ripristino), ricavati dai criteri CA di `SPEC.md` (ARCHITETTURA §7).
+- `data/` — schema Drizzle e accesso a Neon Postgres.
+- `auth/` — Better Auth con Google; accetta solo l'indirizzo in `ALLOWED_EMAIL` (`user.validateUserInfo`, più un controllo in `databaseHooks.session.create.before`). `src/proxy.ts` (il "middleware" di Next 16, su Node) verifica la sessione sul database a ogni richiesta e rimanda a `/accesso`; nelle azioni server e nei route handler chiamare comunque `richiediSessione()`.
+  Lo schema delle tabelle di Better Auth (`src/data/schema/auth.ts`) è scritto a mano a partire da `node_modules/@better-auth/core/dist/db/get-tables.mjs`: ricontrollarlo se si aggiorna Better Auth o si aggiunge un plugin con tabelle. (La CLI attuale si chiama `auth`, non `@better-auth/cli`, che è deprecata.)
+- `ai/` — unico punto di contatto con i fornitori IA. Deve avere due implementazioni intercambiabili (OpenAI di riferimento, Anthropic in prova) e registrare costi e tetto di spesa.
+- `import/` (lettura pagine, schema.org/Recipe), `export/` (export e ripristino).
+- `app/` — pagine Next (App Router); `components/` — componenti condivisi; `components/ui/` — generati da shadcn.
+
+Moduli ancora vuoti (con il solo README): `ai`, `import`, `export`.
+
+Pagine: quelle protette stanno nel gruppo `src/app/(app)/` (con la navigazione nel suo layout); `src/app/accesso/` è fuori dal gruppo. Il database usa `casing: "snake_case"`: proprietà camelCase in TypeScript, colonne snake_case in SQL.
+
+Ricerca per ingredienti e ricalcolo delle porzioni girano **nel browser** su una copia locale dei dati; il server legge e scrive e chiama l'IA (ARCHITETTURA §4).
+
+## Stile e interfaccia
+
+- Palette "caldo da ricettario" (crema e terracotta) definita come variabili in `src/app/globals.css`, con tema scuro **automatico** via `prefers-color-scheme` (la variante `dark:` di Tailwind è legata alla media query, non a una classe). Usare i token (`bg-card`, `text-muted-foreground`, `text-primary`…), mai colori fissi.
+- Caratteri: Fraunces per i titoli (`font-heading`, applicato di base a h1–h3), Source Sans 3 per il testo.
+- Riferimento visivo: mockup approvato su claude.ai (variante "Caldo"): https://claude.ai/artifact/2gQt3xTAEEGKi2qbDF4X3D
+- Navigazione a 4 sezioni (`/`, `/ricette`, `/aggiungi`, `/impostazioni`): barra in basso sotto `md`, colonna laterale da `md` in su. Aree di tocco di almeno 44px.
+
+## PWA
+
+`src/app/manifest.ts` e il service worker scritto a mano `public/sw.js`, registrato solo in produzione. Il service worker mette in cache solo il guscio: pagine prima dalla rete, file statici prima dalla cache, `/api/` mai in cache. Se si cambia la strategia, incrementare `VERSIONE` in `sw.js`.
+
+## Ambienti
+
+Variabili d'ambiente elencate in `.env.example`; in locale vanno in `.env.local`. Il database di sviluppo e delle anteprime è il ramo `dev` di Neon, mai quello di produzione. Repository GitHub privato e pubblicazione automatica su Vercel (ramo principale → produzione).
+
+## Collaborazione con l'utente
+
+- Le domande di progettazione si pongono con lo strumento di domande interattive, non come elenco nel testo.
+- Le azioni esterne (creare il repository, fare push, configurare servizi) si fanno solo dopo conferma, mostrando prima cosa verrà caricato. Per gli account esterni (Neon, Google Cloud, Vercel) si guida l'utente passo passo.
