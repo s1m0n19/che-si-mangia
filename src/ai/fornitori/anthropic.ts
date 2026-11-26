@@ -5,7 +5,8 @@ import { ErroreIA, type Fornitore, type RichiestaFornitore, type RispostaFornito
 
 const modello = MODELLI.anthropic.modello;
 
-export function fornitoreAnthropic(client = new Anthropic()): Fornitore {
+// Tempo massimo per chiamata: la generazione più lunga osservata dura circa 1 minuto.
+export function fornitoreAnthropic(client = new Anthropic({ timeout: 240_000, maxRetries: 1 })): Fornitore {
   return {
     nome: "anthropic",
     modello,

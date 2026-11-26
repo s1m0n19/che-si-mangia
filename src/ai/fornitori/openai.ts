@@ -5,7 +5,8 @@ import type { Fornitore, RichiestaFornitore, RispostaFornitore } from "../tipi";
 
 const modello = MODELLI.openai.modello;
 
-export function fornitoreOpenAI(client = new OpenAI()): Fornitore {
+// Tempo massimo per chiamata: la generazione più lunga osservata dura circa 2 minuti.
+export function fornitoreOpenAI(client = new OpenAI({ timeout: 240_000, maxRetries: 1 })): Fornitore {
   return {
     nome: "openai",
     modello,

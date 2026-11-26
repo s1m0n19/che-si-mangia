@@ -2,7 +2,7 @@
 
 > **Progettata**: 2026-11-25 · **Riferimenti**: `ARCHITETTURA.md` §4.3, §8 · `kit-prova-ia.md` · `docs/verifiche/02-prova-ia.md` · SPEC §13, Q-02 · D78, D80
 >
-> Decisioni di impostazione: D81 (prova), D82–D85 (struttura della ricetta).
+> Decisioni di impostazione: D81 (prova), D82–D85 (struttura della ricetta), D86–D87 (classificazione degli ingredienti).
 >
 > Obiettivo: costruire il modulo `ai/` definitivo per i compiti di ricetta e confermare (o smentire) via API la scelta di OpenAI come fornitore, con le istruzioni di sistema reali e risposte in JSON strutturato.
 
@@ -62,11 +62,13 @@ Osservazioni da usare nelle istruzioni del passo 4:
 - proprietà discutibili (parmigiano con o senza lattosio) → criterio esplicito nelle istruzioni;
 - costo per chiamata più alto della stima iniziale (1,5–2 centesimi per strutturazione): la prova completa resta sotto i 2 $.
 
-### 4. Istruzioni di sistema (Claude)
+### 4. Istruzioni di sistema (Claude) — fatto il 2026-11-26
+- Testo in `src/ai/istruzioni.ts`, anteprima esatta in `docs/verifiche/anteprima-istruzioni.md`. Approvate dall'utente; la **forma** delle ricette si rivede dopo la prova, su esempi reali (stesse istruzioni per entrambi i modelli: non influisce sulla scelta).
 - Istruzioni reali per ciascun compito, derivate dalle istruzioni comuni del kit (§2) e da SPEC §13.3: base fissa, stile di cucina, restrizioni, richiesta di precisione.
 - Base fissa e stile di prova: quelli del kit.
 
 ### 5. Materiale di prova (Claude)
+- Testi e risposte attese in `scripts/prova-ia/materiale/`, anteprima in `docs/verifiche/materiale-prova.md`.
 
 | Gruppo | Contenuto | Valuta |
 |---|---|---|
@@ -77,7 +79,9 @@ Osservazioni da usare nelle istruzioni del passo 4:
 
 Totale: 20 strutturazioni (controllate da Claude) e 28 risposte di ricetta (valutate dall'utente).
 
-### 6. Esecuzione (Claude)
+### 6. Esecuzione (Claude) — fatto il 2026-11-26
+- 58 prove su 58 riuscite al primo tentativo, nessun ripiego di modello; costo totale 1,55 $. Un'interruzione di rete ha fatto ritentare l'SDK per 33 minuti: aggiunto un tempo massimo di 4 minuti per chiamata con un solo ritentativo.
+- Pagina di valutazione alla cieca: https://claude.ai/artifact/PMFRZUnpoyEvtVP24HDvtm (punteggi nel database della pagina, raccolta `valutazioni`).
 - Script `scripts/prova-ia` che esegue tutto il materiale su entrambi i modelli, salva le risposte grezze e misura tempi e costi (anche in `ai_usage`, sul ramo `dev`).
 - Assegnazione X/Y casuale **per ogni prova**; la corrispondenza resta in un file locale non pubblicato fino alla fine della valutazione.
 
@@ -87,7 +91,7 @@ Totale: 20 strutturazioni (controllate da Claude) e 28 risposte di ricetta (valu
 
 ### 8. Decisione e chiusura (Claude + utente)
 - Regole: per le ricette, quella del kit §5 (errori gravi → dosi e tempi → tradizione → tecnica); per la strutturazione, il modello con **meno correzioni**. Fornitori diversi per compiti diversi solo se la differenza lo giustifica (raddoppia chiavi e manutenzione).
-- Resoconto in `docs/verifiche/03-prova-ia-api.md`; nuova decisione nel registro (la prima libera dopo D85); chiusura di **Q-02** in SPEC e ARCHITETTURA; fornitore predefinito impostato in configurazione.
+- Resoconto in `docs/verifiche/03-prova-ia-api.md`; nuova decisione nel registro (la prima libera dopo D87); chiusura di **Q-02** in SPEC e ARCHITETTURA; fornitore predefinito impostato in configurazione.
 
 ## In parallelo (residuo della fase 0)
 - [ ] Ramo Neon per ogni anteprima su Vercel (Preview) e verifica con un ramo di prova.
@@ -99,4 +103,4 @@ Totale: 20 strutturazioni (controllate da Claude) e 28 risposte di ricetta (valu
 - Build, lint e test verdi
 
 ## Stato
-- [x] Prerequisiti · [x] 1 · [x] 2 · [x] 3 · [ ] 4 · [ ] 5 · [ ] 6 · [ ] 7 · [ ] 8
+- [x] Prerequisiti · [x] 1 · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [x] 6 · [~] 7 (strutturazione valutata; valutazione utente in corso) · [ ] 8

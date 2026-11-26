@@ -92,6 +92,8 @@ I suggerimenti di Claude **non** sono requisiti finché non compaiono in "Confer
 | D83 | Ingredienti divisibili in gruppi facoltativi (es. "Per la frolla", "Per il ripieno"); senza gruppi la ricetta resta un elenco unico | Fase 0b |
 | D84 | Riga ingrediente con nota di preparazione facoltativa (es. "tritata finemente"), separata dal nome dell'ingrediente | Fase 0b |
 | D85 | Ricetta con campo note facoltativo (consigli, conservazione, varianti dichiarate) | Fase 0b |
+| D86 | Lattosio: i formaggi naturalmente privi di lattosio (parmigiano, grana e simili stagionati) sono classificati senza lattosio; latte, panna, burro e formaggi freschi con lattosio | Fase 0b |
+| D87 | Ingredienti ambigui (brodo, dado, pangrattato…): se non specificato si assume il caso più restrittivo (proprietà presente); correggibile in revisione | Fase 0b |
 
 ## 🟡 Preferenze espresse (non definitive)
 

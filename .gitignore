@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# risultati della prova IA (contengono la mappatura alla cieca)
+/scripts/prova-ia/risultati/
