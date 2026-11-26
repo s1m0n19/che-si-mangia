@@ -69,8 +69,8 @@ Schema **concettuale** in Postgres [D79]. I nomi sono indicativi; tipi e indici 
 ### 3.1 Ricette
 | Tabella | Campi principali |
 |---|---|
-| `recipe` | id, titolo, portata (enum, 7 valori [D66]), porzioni_riferimento, tempo_preparazione_min, tempo_cottura_min, preferito, origine (manuale/web/ia), link_origine, ricetta_di_partenza_id, creata_il, modificata_il, aperta_il |
-| `recipe_ingredient` | id, recipe_id, posizione, variant_id, quantità (numero, nullabile), unità (enum: g, ml, cucchiaio, cucchiaino, pezzo… nullabile), quantità_testo (es. "q.b.", nullabile), facoltativo |
+| `recipe` | id, titolo, portata (enum, 7 valori [D66]), porzioni_riferimento, tempo_preparazione_min, tempo_cottura_min, note [D85], preferito, origine (manuale/web/ia), link_origine, ricetta_di_partenza_id, creata_il, modificata_il, aperta_il |
+| `recipe_ingredient` | id, recipe_id, posizione, gruppo (nullabile) [D83], variant_id, quantità (numero, nullabile), unità (enum: g, ml, cucchiaio, cucchiaino, pezzo, spicchio, foglia, fetta, rametto, pizzico; nullabile) [D82], quantità_testo (es. "q.b.", nullabile), valore_originale (nullabile) [D67], nota (nullabile) [D84], facoltativo |
 | `recipe_step` | id, recipe_id, posizione, testo |
 | `tag`, `recipe_tag` | Tag liberi e associazione molti-a-molti |
 

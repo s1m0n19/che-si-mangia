@@ -1,14 +1,15 @@
 # Che si mangia? — Specifiche funzionali
 
-> **Versione** 1.3 · **Data** 2026-11-23 · **Stato**: specifiche e architettura completate (`docs/progettazione/ARCHITETTURA.md` v1.0); resta da scegliere il fornitore IA
+> **Versione** 1.4 · **Data** 2026-11-25 · **Stato**: sviluppo avviato (fase 0 completata, fase 0b in corso); resta da scegliere il fornitore IA
 >
-> Fonti: `docs/esplorazione/01…09-*.md` (dettaglio di ogni fase), `docs/esplorazione/DECISIONI.md` (registro delle decisioni D1–D79) e `docs/verifiche/01-verifiche-preliminari.md` (costi IA, hosting, schermo sempre acceso).
+> Fonti: `docs/esplorazione/01…09-*.md` (dettaglio di ogni fase), `docs/esplorazione/DECISIONI.md` (registro delle decisioni) e `docs/verifiche/01-verifiche-preliminari.md` (costi IA, hosting, schermo sempre acceso).
 >
 > **Novità v1.1**: tetto di spesa IA fissato a 3 €/mese; hosting orientato su Vercel + Neon + libreria di login; requisito iPadOS 18.4+ per lo schermo sempre acceso nell'app installata; chiuse Q-03, Q-04, Q-05.
 >
 > **Novità v1.2**: chiuse le regole funzionali Q-07…Q-14 (facoltativi e restrizioni, ordinamento, esclusioni, arrotondamenti, unità di misura, portate, avviso allergie, proposte minori). Restano aperte solo Q-01 (stack), Q-02 (fornitore IA) e Q-06 (formato di export).
 >
 > **Novità v1.3**: architettura approvata (`docs/progettazione/ARCHITETTURA.md` v1.0): chiuse Q-01 (Next.js, Better Auth, Drizzle, Tailwind) e Q-06 (export JSON versionato). Q-02 ora prevede un confronto Claude vs OpenAI sull'affidabilità culinaria (`docs/progettazione/kit-prova-ia.md`).
+> **Novità v1.4**: struttura della ricetta precisata in vista dell'IA (D82–D85): pezzi con nome tra le unità, gruppi di ingredienti facoltativi, nota di preparazione per riga, note della ricetta.
 > Mockup esplorativi: tavola "Che si mangia? – Confronto stili" (privata) — https://claude.ai/artifact/2gQt3xTAEEGKi2qbDF4X3D
 >
 > **Convenzioni del documento**
@@ -226,6 +227,7 @@ Modello **concettuale** (non è uno schema di database).
 | Tempo di cottura | Minuti |
 | Ingredienti | Elenco di *righe ingrediente* (§8.2) |
 | Passaggi | Elenco ordinato di testi |
+| Note | Testo libero facoltativo: consigli, conservazione, varianti dichiarate [D85] |
 | Preferito | Sì/no |
 | Origine | Manuale / web / IA (registrata, non mostrata in evidenza) |
 | Link d'origine | Per le ricette importate |
@@ -236,7 +238,10 @@ Modello **concettuale** (non è uno schema di database).
 | Campo | Note |
 |---|---|
 | Ingrediente | Riferimento a una **variante** (§8.3) |
-| Quantità | Numero + unità metrica (g, ml, cucchiaio, cucchiaino, pezzi; ricalcolabile) **oppure** testo libero ("q.b.") non ricalcolabile [D58, D67] |
+| Quantità | Numero + unità (g, ml, cucchiaio, cucchiaino, pezzo, oppure pezzi con nome: spicchio, foglia, fetta, rametto, pizzico; ricalcolabile) **oppure** testo libero ("q.b.") non ricalcolabile [D58, D67, D82] |
+| Valore originale | Quantità e unità d'origine, se convertite in metrico (es. "1 cup") [D67] |
+| Nota | Preparazione, facoltativa: "tritata finemente", "a temperatura ambiente" [D84] |
+| Gruppo | Facoltativo: "Per la frolla", "Per il ripieno"; senza gruppi la ricetta è un elenco unico [D83] |
 | Facoltativo | Sì/no |
 
 ### 8.3 Ingredienti: famiglie, varianti, proprietà
@@ -357,7 +362,7 @@ Una riga ingrediente con variante **V** (famiglia **F**) è **coperta** se:
 
 | Unità | Arrotondamento |
 |---|---|
-| Pezzi (uova, spicchi, zucchine…) | All'intero più vicino (minimo 1) |
+| Pezzi e pezzi con nome (uova, zucchine, spicchi, foglie, fette, rametti, pizzichi) | All'intero più vicino (minimo 1) [D82] |
 | Cucchiai, cucchiaini | Al mezzo più vicino |
 | Grammi, millilitri | Sotto 100: multipli di 5 · da 100 in su: multipli di 10 |
 | Testo libero ("q.b.") | Nessun ricalcolo |

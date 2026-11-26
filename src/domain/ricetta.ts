@@ -1,0 +1,103 @@
+/**
+ * Struttura della ricetta (SPEC §8, D82–D85).
+ *
+ * Gli schemi descrivono solo la FORMA dei dati e sono pensati per essere
+ * inviati ai fornitori IA come formato obbligatorio della risposta: tutti i
+ * campi sono sempre presenti (i valori assenti sono `null`), nessun vincolo
+ * che i formati strutturati non supportano. Le regole di contenuto stanno in
+ * `problemiRicetta()` (regole.ts), controllate dal server.
+ */
+import { z } from "zod";
+
+export const PORTATE = [
+  "antipasto",
+  "primo",
+  "secondo",
+  "contorno",
+  "piatto unico",
+  "dolce",
+  "lievitati e pane",
+] as const;
+
+/** Unità ricalcolabili [D82]: base metriche, cucchiai e pezzi (anche con nome). */
+export const UNITA = [
+  "g",
+  "ml",
+  "cucchiaio",
+  "cucchiaino",
+  "pezzo",
+  "spicchio",
+  "foglia",
+  "fetta",
+  "rametto",
+  "pizzico",
+] as const;
+
+/** Unità che si arrotondano all'intero, come i pezzi [D82, SPEC §11.5]. */
+export const UNITA_A_PEZZI: readonly Unita[] = ["pezzo", "spicchio", "foglia", "fetta", "rametto", "pizzico"];
+
+export const Portata = z.enum(PORTATE);
+export const Unita = z.enum(UNITA);
+export type Portata = z.infer<typeof Portata>;
+export type Unita = z.infer<typeof Unita>;
+
+export const RigaIngrediente = z.strictObject({
+  gruppo: z.string().nullable().describe('Gruppo facoltativo, es. "Per la frolla"; null se la ricetta non ha gruppi'),
+  ingrediente: z.string().describe('Nome dell\'ingrediente, al singolare e senza preparazione, es. "cipolla"'),
+  quantita: z.number().nullable().describe("Quantità numerica in unità metriche; null se la quantità è a testo"),
+  unita: Unita.nullable().describe("Unità della quantità numerica; null se la quantità è a testo"),
+  quantitaTesto: z.string().nullable().describe('Quantità non numerica, es. "q.b."; null se la quantità è numerica'),
+  valoreOriginale: z.string().nullable().describe('Quantità e unità d\'origine se convertite, es. "1 cup"; altrimenti null'),
+  nota: z.string().nullable().describe('Preparazione, es. "tritata finemente"; altrimenti null'),
+  facoltativo: z.boolean(),
+});
+export type RigaIngrediente = z.infer<typeof RigaIngrediente>;
+
+export const Ricetta = z.strictObject({
+  titolo: z.string(),
+  portata: Portata,
+  tag: z.array(z.string()),
+  porzioni: z.number().int().describe("Numero di persone per cui sono scritte le dosi"),
+  tempoPreparazioneMin: z.number().int().nullable(),
+  tempoCotturaMin: z.number().int().nullable(),
+  ingredienti: z.array(RigaIngrediente),
+  passaggi: z.array(z.string()).describe("Passaggi in ordine, uno per elemento, senza numerazione"),
+  note: z.string().nullable().describe("Consigli, conservazione, varianti dichiarate; altrimenti null"),
+});
+export type Ricetta = z.infer<typeof Ricetta>;
+
+/** Proprietà di un ingrediente nuovo proposte durante la strutturazione [SPEC §8.3]. */
+export const ClassificazioneIngrediente = z.strictObject({
+  ingrediente: z.string().describe("Lo stesso nome usato nella riga ingrediente"),
+  famiglia: z.string().describe('Concetto generico, es. "pomodoro" per "pelati"'),
+  glutine: z.boolean(),
+  lattosio: z.boolean(),
+  carnePesce: z.boolean(),
+  origineAnimale: z.boolean(),
+});
+export type ClassificazioneIngrediente = z.infer<typeof ClassificazioneIngrediente>;
+
+/** Risposta di `strutturaRicetta`. */
+export const RicettaStrutturata = z.strictObject({
+  ricetta: Ricetta,
+  classificazione: z.array(ClassificazioneIngrediente),
+});
+export type RicettaStrutturata = z.infer<typeof RicettaStrutturata>;
+
+/** Risposta di `proponiIdee`: 3–4 proposte brevi. */
+export const Idea = z.strictObject({
+  titolo: z.string(),
+  descrizione: z.string().describe("Una riga"),
+  portata: Portata,
+  tempoTotaleMin: z.number().int(),
+});
+export const Idee = z.strictObject({ idee: z.array(Idea) });
+export type Idea = z.infer<typeof Idea>;
+export type Idee = z.infer<typeof Idee>;
+
+/** Risposta di `creaVariante`: la ricetta modificata e cosa è cambiato. */
+export const Variante = z.strictObject({
+  ricetta: Ricetta,
+  modifiche: z.string().describe("Sintesi delle modifiche rispetto alla ricetta di partenza"),
+});
+export type Variante = z.infer<typeof Variante>;

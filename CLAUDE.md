@@ -29,6 +29,7 @@ npm run db:generate    # genera una migrazione SQL dallo schema in src/data/sche
 npm run db:migrate     # applica le migrazioni al database di DATABASE_URL (.env.local → ramo dev)
 npm run db:studio      # esplora il database
 # Su Vercel gira `vercel-build` (= drizzle-kit migrate && next build): le migrazioni si applicano a ogni pubblicazione
+npx tsx scripts/prova-ia/fumo.ts  # chiamata reale a entrambi i fornitori IA (costa qualche centesimo)
 npm run icone          # rigenera le icone PWA provvisorie (scripts/genera-icone.mjs)
 ```
 
@@ -45,11 +46,13 @@ Moduli in `src/` (ARCHITETTURA §2), con dipendenze a senso unico:
 - `data/` — schema Drizzle e accesso a Neon Postgres.
 - `auth/` — Better Auth con Google; accetta solo l'indirizzo in `ALLOWED_EMAIL` (`user.validateUserInfo`, più un controllo in `databaseHooks.session.create.before`). `src/proxy.ts` (il "middleware" di Next 16, su Node) verifica la sessione sul database a ogni richiesta e rimanda a `/accesso`; nelle azioni server e nei route handler chiamare comunque `richiediSessione()`.
   Lo schema delle tabelle di Better Auth (`src/data/schema/auth.ts`) è scritto a mano a partire da `node_modules/@better-auth/core/dist/db/get-tables.mjs`: ricontrollarlo se si aggiorna Better Auth o si aggiunge un plugin con tabelle. (La CLI attuale si chiama `auth`, non `@better-auth/cli`, che è deprecata.)
-- `ai/` — unico punto di contatto con i fornitori IA. Deve avere due implementazioni intercambiabili (OpenAI di riferimento, Anthropic in prova) e registrare costi e tetto di spesa.
+- `ai/` — unico punto di contatto con i fornitori IA: `Fornitore` (interfaccia) con due implementazioni in `ai/fornitori/` (OpenAI Responses API + `zodTextFormat`; Anthropic Messages API + `zodOutputFormat`). `eseguiCompito` chiede la risposta nello schema Zod di `domain/ricetta.ts`, la controlla (schema, poi regole di `domain/regole.ts`), ritenta una volta comunicando i problemi e registra ogni chiamata in `ai_usage`. Modelli, prezzi e livello di ragionamento in `ai/config.ts`; fornitore predefinito da `AI_FORNITORE`.
 - `import/` (lettura pagine, schema.org/Recipe), `export/` (export e ripristino).
 - `app/` — pagine Next (App Router); `components/` — componenti condivisi; `components/ui/` — generati da shadcn.
 
-Moduli ancora vuoti (con il solo README): `ai`, `import`, `export`.
+Moduli ancora vuoti (con il solo README): `import`, `export`.
+
+Gli schemi Zod in `domain/ricetta.ts` sono inviati ai fornitori come formato obbligatorio della risposta: usare `z.strictObject`, campi sempre presenti con `.nullable()` (mai `.optional()`), nessun vincolo di contenuto nello schema; le regole vanno in `domain/regole.ts`.
 
 Pagine: quelle protette stanno nel gruppo `src/app/(app)/` (con la navigazione nel suo layout); `src/app/accesso/` è fuori dal gruppo. Il database usa `casing: "snake_case"`: proprietà camelCase in TypeScript, colonne snake_case in SQL.
 

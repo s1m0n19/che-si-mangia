@@ -87,6 +87,11 @@ I suggerimenti di Claude **non** sono requisiti finché non compaiono in "Confer
 | D78 | Prova IA: confronto tra fornitori diversi (Claude Sonnet 5.5 vs modello medio OpenAI) sull'affidabilità culinaria; fase manuale ora con il kit di prova, conferma via API all'inizio dello sviluppo | Progettazione |
 | D79 | Approvate in blocco le scelte tecniche di ARCHITETTURA.md v1.0 (moduli, modello dati, flussi, export versionato, ambienti, piano di sviluppo) | Progettazione |
 | D80 | Prova IA manuale: migliore ChatGPT → OpenAI fornitore di riferimento, da confermare via API a inizio sviluppo; Claude alternativa fino ad allora | Verifiche |
+| D81 | Fase 0b: modelli a confronto `gpt-6.2-sol` (OpenAI) e `claude-sonnet-5-5` (Anthropic), stessa fascia e stesso prezzo (2 $/10 $ per milione di token); prova via script con valutazione alla cieca, strutturazione controllata da Claude con risposte attese, ricette valutate dall'utente; materiale preparato da Claude; un'esecuzione per prova; nessuna prova in cucina | Fase 0b |
+| D82 | Unità ricalcolabili: g, ml, cucchiaio, cucchiaino, pezzo, più pezzi con nome (spicchio, foglia, fetta, rametto, pizzico), ricalcolati e arrotondati come i pezzi | Fase 0b |
+| D83 | Ingredienti divisibili in gruppi facoltativi (es. "Per la frolla", "Per il ripieno"); senza gruppi la ricetta resta un elenco unico | Fase 0b |
+| D84 | Riga ingrediente con nota di preparazione facoltativa (es. "tritata finemente"), separata dal nome dell'ingrediente | Fase 0b |
+| D85 | Ricetta con campo note facoltativo (consigli, conservazione, varianti dichiarate) | Fase 0b |
 
 ## 🟡 Preferenze espresse (non definitive)
 
