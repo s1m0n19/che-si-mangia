@@ -1,12 +1,16 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { MODELLI } from "../config";
+import { modelloDi } from "../config";
 import { ErroreIA, type Fornitore, type RichiestaFornitore, type RispostaFornitore } from "../tipi";
 
-const modello = MODELLI.anthropic.modello;
+/** Modelli che accettano il ripiego lato server in caso di rifiuto. */
+const CON_RIPIEGO = new Set(["claude-sonnet-5-5", "claude-opus-5-5"]);
 
 // Tempo massimo per chiamata: la generazione più lunga osservata dura circa 1 minuto.
-export function fornitoreAnthropic(client = new Anthropic({ timeout: 240_000, maxRetries: 1 })): Fornitore {
+export function fornitoreAnthropic(
+  client = new Anthropic({ timeout: 240_000, maxRetries: 1 }),
+  modello = modelloDi("anthropic"),
+): Fornitore {
   return {
     nome: "anthropic",
     modello,
@@ -16,8 +20,7 @@ export function fornitoreAnthropic(client = new Anthropic({ timeout: 240_000, ma
         max_tokens: 16000,
         // Ripiego lato server se il modello rifiuta per i filtri di sicurezza;
         // il modello che ha risposto davvero è in `risposta.model`.
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
+        ...(CON_RIPIEGO.has(modello) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
         system: r.istruzioni,
         messages: [{ role: "user", content: r.messaggio }],
         output_config: { format: zodOutputFormat(r.schema), effort: r.ragionamento },

@@ -225,7 +225,9 @@ La prova si svolge in **due fasi** [D78]:
   | Tempo di risposta e costo | Misurati dall'app (`ai_usage`) |
 
 - **Regola di decisione**: per la generazione di ricette vale la regola del kit (§5: errori gravi, poi dosi e tempi, poi tradizione e tecnica). Per la strutturazione si sceglie il modello che richiede meno correzioni in revisione. Usare fornitori diversi per compiti diversi è possibile, ma solo se la prova lo giustifica, perché raddoppia chiavi e manutenzione.
-- **Costo della prova via API**: stimato sotto 1 € per entrambi i fornitori.
+- **Costo della prova via API**: stimato sotto 1 € per entrambi i fornitori; costo reale 1,55 $.
+
+**Esito fase 2 (2026-11-27)**: parità sulla griglia del kit, preferenze 9 a 4 e strutturazione più accurata per Claude Sonnet 5.5; l'utente sceglie comunque **OpenAI `gpt-6.2-sol`** come predefinito, riservandosi di cambiare in ogni momento [D88]. Resoconto: `docs/verifiche/03-prova-ia-api.md`.
 
 ## 9. Repository, ambienti e pubblicazione [D76]
 
@@ -258,4 +260,4 @@ Al termine di ogni fase l'app è pubblicata e utilizzabile per quello che contie
 
 - Versioni precise di Next.js, Better Auth, Drizzle e degli altri strumenti, da fissare all'avvio.
 - Rappresentazione dei 14 allergeni UE (Evoluzione).
-- Esito della prova dell'IA: fase manuale (kit di prova) e conferma via API (fase 0b) → scelta del fornitore (SPEC Q-02).
+- ~~Esito della prova dell'IA~~ → chiuso: OpenAI `gpt-6.2-sol` predefinito, cambiabile con `AI_FORNITORE` / `AI_MODELLO` [D88] (`docs/verifiche/03-prova-ia-api.md`).

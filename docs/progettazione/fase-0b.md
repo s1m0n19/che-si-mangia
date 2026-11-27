@@ -85,11 +85,13 @@ Totale: 20 strutturazioni (controllate da Claude) e 28 risposte di ricetta (valu
 - Script `scripts/prova-ia` che esegue tutto il materiale su entrambi i modelli, salva le risposte grezze e misura tempi e costi (anche in `ai_usage`, sul ramo `dev`).
 - Assegnazione X/Y casuale **per ogni prova**; la corrispondenza resta in un file locale non pubblicato fino alla fine della valutazione.
 
-### 7. Valutazione
+### 7. Valutazione — fatto il 2026-11-27
+- Strutturazione: OpenAI 6 correzioni, Claude 1. Ricette: nessun errore grave, griglia alla pari, preferenze 9 a 4 per Claude (voti completi su 7 prove, sola preferenza sulle altre 7).
 - **Claude**: confronto delle strutturazioni con le risposte attese (errori che richiederebbero una correzione in revisione: ingredienti, quantità, unità, conversioni, facoltativi, passaggi, famiglie e proprietà); casi dubbi mostrati all'utente.
 - **Utente**: pagina privata su claude.ai con le risposte X/Y affiancate e la griglia del kit (dosi e tempi, tradizione, tecnica, ⚠️ errore grave), più **creatività** per idee e varianti (osservazione emersa nella prova manuale).
 
-### 8. Decisione e chiusura (Claude + utente)
+### 8. Decisione e chiusura (Claude + utente) — fatto il 2026-11-27
+- Esito e decisione in `docs/verifiche/03-prova-ia-api.md`: OpenAI `gpt-6.2-sol` predefinito, cambiabile con `AI_FORNITORE` / `AI_MODELLO` [D88]. Forma delle ricette confermata dall'utente dopo aver visto gli esempi reali.
 - Regole: per le ricette, quella del kit §5 (errori gravi → dosi e tempi → tradizione → tecnica); per la strutturazione, il modello con **meno correzioni**. Fornitori diversi per compiti diversi solo se la differenza lo giustifica (raddoppia chiavi e manutenzione).
 - Resoconto in `docs/verifiche/03-prova-ia-api.md`; nuova decisione nel registro (la prima libera dopo D87); chiusura di **Q-02** in SPEC e ARCHITETTURA; fornitore predefinito impostato in configurazione.
 
@@ -103,4 +105,4 @@ Totale: 20 strutturazioni (controllate da Claude) e 28 risposte di ricetta (valu
 - Build, lint e test verdi
 
 ## Stato
-- [x] Prerequisiti · [x] 1 · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [x] 6 · [~] 7 (strutturazione valutata; valutazione utente in corso) · [ ] 8
+- [x] Prerequisiti · [x] 1 · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [x] 6 · [x] 7 · [x] 8 — **fase 0b completata il 2026-11-27** (resta in parallelo il database per le anteprime)

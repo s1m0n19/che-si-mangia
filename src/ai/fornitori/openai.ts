@@ -1,12 +1,13 @@
 import OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
-import { MODELLI } from "../config";
+import { modelloDi } from "../config";
 import type { Fornitore, RichiestaFornitore, RispostaFornitore } from "../tipi";
 
-const modello = MODELLI.openai.modello;
-
 // Tempo massimo per chiamata: la generazione più lunga osservata dura circa 2 minuti.
-export function fornitoreOpenAI(client = new OpenAI({ timeout: 240_000, maxRetries: 1 })): Fornitore {
+export function fornitoreOpenAI(
+  client = new OpenAI({ timeout: 240_000, maxRetries: 1 }),
+  modello = modelloDi("openai"),
+): Fornitore {
   return {
     nome: "openai",
     modello,

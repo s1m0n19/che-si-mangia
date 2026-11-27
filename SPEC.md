@@ -1,6 +1,6 @@
 # Che si mangia? — Specifiche funzionali
 
-> **Versione** 1.4 · **Data** 2026-11-25 · **Stato**: sviluppo avviato (fase 0 completata, fase 0b in corso); resta da scegliere il fornitore IA
+> **Versione** 1.5 · **Data** 2026-11-27 · **Stato**: sviluppo avviato (fasi 0 e 0b completate); nessuna questione aperta di progettazione
 >
 > Fonti: `docs/esplorazione/01…09-*.md` (dettaglio di ogni fase), `docs/esplorazione/DECISIONI.md` (registro delle decisioni) e `docs/verifiche/01-verifiche-preliminari.md` (costi IA, hosting, schermo sempre acceso).
 >
@@ -10,6 +10,7 @@
 >
 > **Novità v1.3**: architettura approvata (`docs/progettazione/ARCHITETTURA.md` v1.0): chiuse Q-01 (Next.js, Better Auth, Drizzle, Tailwind) e Q-06 (export JSON versionato). Q-02 ora prevede un confronto Claude vs OpenAI sull'affidabilità culinaria (`docs/progettazione/kit-prova-ia.md`).
 > **Novità v1.4**: struttura della ricetta precisata in vista dell'IA (D82–D85): pezzi con nome tra le unità, gruppi di ingredienti facoltativi, nota di preparazione per riga, note della ricetta.
+> **Novità v1.5**: classificazione degli ingredienti (lattosio naturale, casi ambigui: D86–D87); chiusa Q-02, fornitore IA OpenAI cambiabile da configurazione [D88].
 > Mockup esplorativi: tavola "Che si mangia? – Confronto stili" (privata) — https://claude.ai/artifact/2gQt3xTAEEGKi2qbDF4X3D
 >
 > **Convenzioni del documento**
@@ -609,7 +610,7 @@ Elenco completo in `docs/esplorazione/DECISIONI.md`. Le decisioni più rilevanti
 
 ### Da risolvere nella progettazione tecnica
 - ~~**Q-01** Scelta dello stack~~ → **chiusa**: TypeScript, Next.js, Better Auth, Drizzle, Tailwind su Vercel + Neon [D70–D73]; dettagli in `docs/progettazione/ARCHITETTURA.md`.
-- **Q-02** Scelta del fornitore e del modello IA: confronto tra Claude Sonnet 5.5 e il modello medio OpenAI sull'affidabilità culinaria, prima a mano con `docs/progettazione/kit-prova-ia.md`, poi via API all'inizio dello sviluppo [D78]. *Esito della prova manuale: migliore ChatGPT → OpenAI fornitore di riferimento, in attesa di conferma via API [D80].*
+- ~~**Q-02** Scelta del fornitore e del modello IA~~ → **chiusa**: OpenAI `gpt-6.2-sol` come predefinito, cambiabile in ogni momento da configurazione [D88]; prove in `docs/verifiche/02-prova-ia.md` (manuale) e `03-prova-ia-api.md` (via API).
 - ~~**Q-03** Importo del tetto di spesa IA~~ → **chiusa**: 3 €/mese [D59].
 - ~~**Q-04** Limiti dei piani gratuiti~~ → **chiusa**: vedi `docs/verifiche/01-verifiche-preliminari.md`; ricontrollare all'attivazione.
 - ~~**Q-05** Schermo sempre acceso sui dispositivi~~ → **chiusa**: supportato su Android, PC/Mac, iPad (iPadOS 18.4+ per l'app installata) [D61].

@@ -1,9 +1,18 @@
 /**
- * Configurazione dell'IA: modelli, prezzi e livello di ragionamento.
+ * Configurazione dell'IA: fornitore, modello, prezzi e livello di ragionamento.
+ *
+ * Cambiare fornitore o modello NON richiede modifiche al codice (D88):
+ * - AI_FORNITORE = "openai" (predefinito) | "anthropic"
+ * - AI_MODELLO   = uno dei modelli in PREZZI (facoltativo; altrimenti il predefinito del fornitore)
+ * Per un modello nuovo basta aggiungere qui il suo prezzo.
+ *
  * Prezzi in dollari per milione di token, fascia standard (verificati il 2026-11-25,
  * docs/progettazione/fase-0b.md §1). Aggiornarli qui quando cambiano.
  */
 import type { Compito, NomeFornitore, Ragionamento } from "./tipi";
+
+/** Variabili d'ambiente lette dalla configurazione. */
+type Ambiente = Record<string, string | undefined>;
 
 export interface Prezzi {
   ingresso: number;
@@ -11,17 +20,25 @@ export interface Prezzi {
   uscita: number;
 }
 
-export const MODELLI: Record<NomeFornitore, { modello: string; prezzi: Prezzi }> = {
-  openai: { modello: "gpt-6.2-sol", prezzi: { ingresso: 2, ingressoCache: 0.1, uscita: 10 } },
-  anthropic: { modello: "claude-sonnet-5-5", prezzi: { ingresso: 2, ingressoCache: 0.1, uscita: 10 } },
+/** Modelli noti, con fornitore e prezzi. */
+export const PREZZI: Record<string, Prezzi & { fornitore: NomeFornitore }> = {
+  "gpt-6.2-sol": { fornitore: "openai", ingresso: 2, ingressoCache: 0.1, uscita: 10 },
+  "gpt-6.2-astra": { fornitore: "openai", ingresso: 8, ingressoCache: 0.4, uscita: 40 },
+  "gpt-6.1-terra": { fornitore: "openai", ingresso: 1, ingressoCache: 0.05, uscita: 5 },
+  "claude-sonnet-5-5": { fornitore: "anthropic", ingresso: 2, ingressoCache: 0.1, uscita: 10 },
+  "claude-opus-5-5": { fornitore: "anthropic", ingresso: 4, ingressoCache: 0.2, uscita: 20 },
+  "claude-haiku-5-5": { fornitore: "anthropic", ingresso: 0.1, ingressoCache: 0.01, uscita: 0.5 },
+  // Può rispondere al posto di claude-sonnet-5-5 in caso di ripiego lato server.
+  "claude-sonnet-5": { fornitore: "anthropic", ingresso: 2, ingressoCache: 0.2, uscita: 10 },
 };
 
-/** Prezzi dei modelli che possono rispondere al posto di quello scelto (ripiego). */
-export const PREZZI_ALTRI_MODELLI: Record<string, Prezzi> = {
-  "claude-sonnet-5": { ingresso: 2, ingressoCache: 0.2, uscita: 10 },
+/** Modello predefinito di ciascun fornitore (scelti con la prova di fase 0b, D81). */
+export const MODELLO_PREDEFINITO: Record<NomeFornitore, string> = {
+  openai: "gpt-6.2-sol",
+  anthropic: "claude-sonnet-5-5",
 };
 
-/** Stesso livello per entrambi i fornitori: la prova confronta a parità di impostazioni. */
+/** Stesso livello per entrambi i fornitori: la prova ha confrontato a parità di impostazioni. */
 export const RAGIONAMENTO: Record<Compito, Ragionamento> = {
   strutturaRicetta: "medium",
   proponiIdee: "high",
@@ -29,11 +46,24 @@ export const RAGIONAMENTO: Record<Compito, Ragionamento> = {
   creaVariante: "high",
 };
 
-/** Fornitore predefinito: variabile AI_FORNITORE, altrimenti OpenAI [D80]. */
-export function fornitorePredefinito(): NomeFornitore {
-  return process.env.AI_FORNITORE === "anthropic" ? "anthropic" : "openai";
+/** Fornitore predefinito: variabile AI_FORNITORE, altrimenti OpenAI [D88]. */
+export function fornitorePredefinito(env: Ambiente = process.env): NomeFornitore {
+  return env.AI_FORNITORE === "anthropic" ? "anthropic" : "openai";
+}
+
+/**
+ * Modello da usare per un fornitore: AI_MODELLO se è un modello noto di quel
+ * fornitore, altrimenti il predefinito.
+ */
+export function modelloDi(fornitore: NomeFornitore, env: Ambiente = process.env): string {
+  const scelto = env.AI_MODELLO;
+  if (scelto && PREZZI[scelto]?.fornitore === fornitore) return scelto;
+  if (scelto && fornitore === fornitorePredefinito(env)) {
+    console.warn(`AI_MODELLO "${scelto}" non è un modello noto di ${fornitore}: uso ${MODELLO_PREDEFINITO[fornitore]}`);
+  }
+  return MODELLO_PREDEFINITO[fornitore];
 }
 
 export function prezziDi(modello: string): Prezzi | undefined {
-  return Object.values(MODELLI).find((m) => m.modello === modello)?.prezzi ?? PREZZI_ALTRI_MODELLI[modello];
+  return PREZZI[modello];
 }

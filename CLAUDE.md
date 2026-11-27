@@ -9,8 +9,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Documenti di riferimento, da consultare prima di decidere qualcosa di funzionale o tecnico:
 - `SPEC.md` — *cosa* fa l'app (criteri di accettazione CA-xx).
 - `docs/progettazione/ARCHITETTURA.md` — *come* è costruita: stack, moduli, modello dati, flussi, piano a fasi.
-- `docs/esplorazione/DECISIONI.md` — registro delle decisioni D1–D80, citate come [Dn] negli altri documenti.
-- `docs/progettazione/fase-0.md` — checklist della fase in corso.
+- `docs/esplorazione/DECISIONI.md` — registro delle decisioni (D1–D88), citate come [Dn] negli altri documenti.
+- `docs/progettazione/fase-*.md` — roadmap e checklist di ciascuna fase.
 
 Lo sviluppo procede **per fasi** (ARCHITETTURA §10). Non anticipare funzionalità di fasi successive; le pagine non ancora sviluppate usano il componente `Segnaposto`.
 
@@ -30,6 +30,7 @@ npm run db:migrate     # applica le migrazioni al database di DATABASE_URL (.env
 npm run db:studio      # esplora il database
 # Su Vercel gira `vercel-build` (= drizzle-kit migrate && next build): le migrazioni si applicano a ogni pubblicazione
 npx tsx scripts/prova-ia/fumo.ts  # chiamata reale a entrambi i fornitori IA (costa qualche centesimo)
+npx tsx scripts/prova-ia/esegui-prova.ts  # ripete la prova completa di fase 0b (~1,5 $; risultati in scripts/prova-ia/risultati/, escluso da git)
 npm run icone          # rigenera le icone PWA provvisorie (scripts/genera-icone.mjs)
 ```
 
@@ -46,7 +47,7 @@ Moduli in `src/` (ARCHITETTURA §2), con dipendenze a senso unico:
 - `data/` — schema Drizzle e accesso a Neon Postgres.
 - `auth/` — Better Auth con Google; accetta solo l'indirizzo in `ALLOWED_EMAIL` (`user.validateUserInfo`, più un controllo in `databaseHooks.session.create.before`). `src/proxy.ts` (il "middleware" di Next 16, su Node) verifica la sessione sul database a ogni richiesta e rimanda a `/accesso`; nelle azioni server e nei route handler chiamare comunque `richiediSessione()`.
   Lo schema delle tabelle di Better Auth (`src/data/schema/auth.ts`) è scritto a mano a partire da `node_modules/@better-auth/core/dist/db/get-tables.mjs`: ricontrollarlo se si aggiorna Better Auth o si aggiunge un plugin con tabelle. (La CLI attuale si chiama `auth`, non `@better-auth/cli`, che è deprecata.)
-- `ai/` — unico punto di contatto con i fornitori IA: `Fornitore` (interfaccia) con due implementazioni in `ai/fornitori/` (OpenAI Responses API + `zodTextFormat`; Anthropic Messages API + `zodOutputFormat`). `eseguiCompito` chiede la risposta nello schema Zod di `domain/ricetta.ts`, la controlla (schema, poi regole di `domain/regole.ts`), ritenta una volta comunicando i problemi e registra ogni chiamata in `ai_usage`. Modelli, prezzi e livello di ragionamento in `ai/config.ts`; fornitore predefinito da `AI_FORNITORE`.
+- `ai/` — unico punto di contatto con i fornitori IA: `Fornitore` (interfaccia) con due implementazioni in `ai/fornitori/` (OpenAI Responses API + `zodTextFormat`; Anthropic Messages API + `zodOutputFormat`). `eseguiCompito` chiede la risposta nello schema Zod di `domain/ricetta.ts`, la controlla (schema, poi regole di `domain/regole.ts`), ritenta una volta comunicando i problemi e registra ogni chiamata in `ai_usage`. Modelli, prezzi e livello di ragionamento in `ai/config.ts`. Fornitore e modello si scelgono con `AI_FORNITORE` (predefinito `openai`) e `AI_MODELLO` (uno dei modelli in `PREZZI`) [D88]: non scrivere nomi di modelli altrove nel codice. Istruzioni di sistema in `ai/istruzioni.ts` (fisse per compito; i dati variabili vanno nel messaggio); anteprima rigenerabile con `npx tsx scripts/prova-ia/anteprima-istruzioni.ts`.
 - `import/` (lettura pagine, schema.org/Recipe), `export/` (export e ripristino).
 - `app/` — pagine Next (App Router); `components/` — componenti condivisi; `components/ui/` — generati da shadcn.
 

@@ -94,6 +94,7 @@ I suggerimenti di Claude **non** sono requisiti finché non compaiono in "Confer
 | D85 | Ricetta con campo note facoltativo (consigli, conservazione, varianti dichiarate) | Fase 0b |
 | D86 | Lattosio: i formaggi naturalmente privi di lattosio (parmigiano, grana e simili stagionati) sono classificati senza lattosio; latte, panna, burro e formaggi freschi con lattosio | Fase 0b |
 | D87 | Ingredienti ambigui (brodo, dado, pangrattato…): se non specificato si assume il caso più restrittivo (proprietà presente); correggibile in revisione | Fase 0b |
+| D88 | Fornitore IA predefinito: **OpenAI `gpt-6.2-sol`**, scelto dall'utente pur con esito della prova via API favorevole a Claude Sonnet 5.5 (parità sulla griglia, preferenze 9 a 4 e strutturazione 1 vs 6 correzioni per Claude). Fornitore e modello cambiabili in ogni momento senza modifiche al codice (variabili `AI_FORNITORE`, `AI_MODELLO`); l'adattatore mantiene entrambe le implementazioni. Chiude Q-02 | Fase 0b |
 
 ## 🟡 Preferenze espresse (non definitive)
 
