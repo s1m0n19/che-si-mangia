@@ -57,6 +57,8 @@ Ingredienti: tabelle `ingredient_family` (con categoria), `ingredient_variant` (
 
 Ricette: tabelle `recipe`, `recipe_ingredient` (ogni riga punta a una variante; vincolo "quantità + unità oppure quantità a testo"), `recipe_step`, `tag`, `recipe_tag`. Portata, unità e origine sono `text` con vincoli `check` costruiti dalle costanti di `domain/`: aggiungere un valore richiede una migrazione. La conversione `Ricetta` ↔ archivio (pulizia, risoluzione dei nomi in varianti con `indiceVarianti`) sta in `domain/archivio.ts`.
 
+Scritture composte: il driver `neon-http` non supporta `db.transaction`; si usa un unico `db.batch([...])` (eseguito come transazione), prendendo prima con `nextval(pg_get_serial_sequence(...))` gli id che servono alle righe collegate (vedi `data/ricette.ts`). `contatore_uso` delle varianti = numero di ricette che le usano, ricalcolato nello stesso batch a ogni salvataggio ed eliminazione. Le azioni server dell'archivio sono in `src/app/(app)/ricette/azioni.ts`: ognuna chiama `richiediSessione()` e convalida con Zod i dati ricevuti. Per provare a mano le funzioni di `data/` con tsx serve `--conditions=react-server` (per `server-only`).
+
 Gli schemi Zod in `domain/ricetta.ts` sono inviati ai fornitori come formato obbligatorio della risposta: usare `z.strictObject`, campi sempre presenti con `.nullable()` (mai `.optional()`), nessun vincolo di contenuto nello schema; le regole vanno in `domain/regole.ts`.
 
 Pagine: quelle protette stanno nel gruppo `src/app/(app)/` (con la navigazione nel suo layout); `src/app/accesso/` è fuori dal gruppo. Il database usa `casing: "snake_case"`: proprietà camelCase in TypeScript, colonne snake_case in SQL.

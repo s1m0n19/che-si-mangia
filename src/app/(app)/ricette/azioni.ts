@@ -1,0 +1,66 @@
+"use server";
+/**
+ * Azioni server dell'archivio: ogni azione controlla la sessione e la forma dei dati
+ * ricevuti prima di toccare il database (i dati dal browser non sono affidabili).
+ */
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import { richiediSessione } from "@/auth/sessione";
+import { creaIngrediente, type EsitoNuovoIngrediente } from "@/data/ingredienti";
+import { eliminaRicetta, impostaPreferito, salvaRicetta, segnaAperta, type EsitoSalvataggio } from "@/data/ricette";
+import { ORIGINI } from "@/domain/archivio";
+import { NuovoIngrediente } from "@/domain/nuovo-ingrediente";
+import { Ricetta } from "@/domain/ricetta";
+
+const Id = z.number().int().positive();
+
+const Modo = z.discriminatedUnion("tipo", [
+  z.object({
+    tipo: z.literal("nuova"),
+    origine: z.enum(ORIGINI),
+    linkOrigine: z.string().url().nullable(),
+    ricettaDiPartenzaId: Id.nullable(),
+  }),
+  z.object({ tipo: z.literal("aggiorna"), id: Id }),
+]);
+
+const datiNonValidi = { ok: false as const, problemi: ["dati non validi"], mancanti: [] };
+
+/** Salva nuova, aggiorna o salva come nuova [RF-14]. Restituisce problemi o ingredienti fuori elenco. */
+export async function salvaRicettaAzione(ricetta: unknown, modo: unknown): Promise<EsitoSalvataggio> {
+  await richiediSessione();
+  const r = Ricetta.safeParse(ricetta);
+  const m = Modo.safeParse(modo);
+  if (!r.success || !m.success) return datiNonValidi;
+  const esito = await salvaRicetta(r.data, m.data);
+  if (esito.ok) revalidatePath("/ricette", "layout");
+  return esito;
+}
+
+export async function eliminaRicettaAzione(id: unknown): Promise<void> {
+  await richiediSessione();
+  const i = Id.parse(id);
+  await eliminaRicetta(i);
+  revalidatePath("/ricette", "layout");
+  redirect("/ricette");
+}
+
+export async function impostaPreferitoAzione(id: unknown, preferito: unknown): Promise<void> {
+  await richiediSessione();
+  await impostaPreferito(Id.parse(id), z.boolean().parse(preferito));
+  revalidatePath("/ricette", "layout");
+}
+
+/** Chiamata dalla scheda quando viene davvero aperta (non durante il prefetch). */
+export async function segnaApertaAzione(id: unknown): Promise<void> {
+  await richiediSessione();
+  await segnaAperta(Id.parse(id));
+}
+
+export async function creaIngredienteAzione(dati: unknown): Promise<EsitoNuovoIngrediente> {
+  await richiediSessione();
+  const n = NuovoIngrediente.safeParse(dati);
+  if (!n.success) return { ok: false, problemi: ["dati non validi"] };
+  return creaIngrediente(n.data);
+}
