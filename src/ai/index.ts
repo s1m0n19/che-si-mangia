@@ -2,6 +2,7 @@
  * Funzioni pubbliche del modulo IA (ARCHITETTURA §4.3): l'unico punto da cui
  * il resto dell'app usa l'IA. Il fornitore si sceglie da configurazione.
  */
+import { ElencoCategoria, normalizzaElenco, problemiElenco } from "@/domain/ingredienti";
 import { Idee, RicettaStrutturata, Ricetta, Variante } from "@/domain/ricetta";
 import { problemiIdee, problemiRicetta, problemiStrutturata, problemiVariante } from "@/domain/regole";
 import { fornitorePredefinito, RAGIONAMENTO } from "./config";
@@ -16,6 +17,7 @@ import {
   type Contesto,
   type Filtri,
 } from "./istruzioni";
+import { promptElencoIngredienti } from "./istruzioni-ingredienti";
 import { registraUso } from "./registro";
 import type { Fornitore, NomeFornitore, RegistrazioneUso } from "./tipi";
 
@@ -80,4 +82,27 @@ export function creaVariante(contesto: Contesto, ricetta: Ricetta, richiesta: st
     ragionamento: RAGIONAMENTO.creaVariante,
     registra: o.registra ?? registraUso,
   });
+}
+
+/**
+ * Genera l'elenco degli ingredienti di una categoria (fase 0c, D55).
+ * `nomiPresenti` (categorie già generate) va nel messaggio perché non li ripeta;
+ * i doppioni tra categorie si controllano a parte, così una categoria non va persa.
+ */
+export async function generaElencoIngredienti(
+  categoria: string,
+  varianti: number,
+  nomiPresenti: string[],
+  o: Opzioni = {},
+) {
+  const r = await eseguiCompito({
+    ...promptElencoIngredienti(categoria, varianti, nomiPresenti),
+    fornitore: scegli(o),
+    compito: "generaElencoIngredienti",
+    schema: ElencoCategoria,
+    problemi: (e) => problemiElenco(normalizzaElenco(e)),
+    ragionamento: RAGIONAMENTO.generaElencoIngredienti,
+    registra: o.registra ?? registraUso,
+  });
+  return { ...r, dati: normalizzaElenco(r.dati) };
 }

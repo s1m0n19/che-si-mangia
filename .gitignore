@@ -43,3 +43,6 @@ next-env.d.ts
 
 # risultati della prova IA (contengono la mappatura alla cieca)
 /scripts/prova-ia/risultati/
+
+# lavoro della fase 0c (elenco generato e revisioni)
+/scripts/elenco-ingredienti/lavoro/

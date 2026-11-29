@@ -44,6 +44,7 @@ export const RAGIONAMENTO: Record<Compito, Ragionamento> = {
   proponiIdee: "high",
   generaRicetta: "high",
   creaVariante: "high",
+  generaElencoIngredienti: "medium",
 };
 
 /** Fornitore predefinito: variabile AI_FORNITORE, altrimenti OpenAI [D88]. */

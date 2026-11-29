@@ -34,7 +34,7 @@ export interface Prompt {
 // ---------------------------------------------------------------------------
 // Parti comuni
 
-const RUOLO = `Lavori per "Che si mangia?", il ricettario personale di una famiglia italiana. Le ricette vengono seguite alla lettera in cucina, spesso per ospiti: precisione e chiarezza contano più di ogni altra cosa.`;
+export const RUOLO = `Lavori per "Che si mangia?", il ricettario personale di una famiglia italiana. Le ricette vengono seguite alla lettera in cucina, spesso per ospiti: precisione e chiarezza contano più di ogni altra cosa.`;
 
 const FORMATO = `Forma dei dati
 - Ingredienti: nome al singolare e senza indicazioni di preparazione ("cipolla", non "cipolle tritate"); la preparazione va nella nota della riga ("tritata finemente", "a temperatura ambiente"). I formati di pasta e i nomi che in cucina si usano solo al plurale restano come d'uso ("spaghetti", "ditalini", "pinoli").
@@ -51,7 +51,7 @@ const PRECISIONE = `Precisione
 - Per i piatti della tradizione rispetta la ricetta classica; se te ne discosti, dichiaralo nelle note.
 - Dosi coerenti con il numero di persone, ingredienti e passaggi coerenti tra loro: ogni ingrediente elencato è usato nei passaggi e viceversa.`;
 
-const CLASSIFICAZIONE = `Classificazione degli ingredienti
+export const CLASSIFICAZIONE = `Classificazione degli ingredienti
 Per ogni ingrediente indica la famiglia (il concetto generico: "pomodoro" per "pelati", "pasta" per "ditalini", "formaggio" per "parmigiano") e quattro proprietà:
 - glutine: frumento, farro, orzo, segale e derivati (pasta, pane, pangrattato, farine, couscous, birra…).
 - lattosio: latte, panna, burro, yogurt e formaggi freschi o poco stagionati. I formaggi naturalmente privi di lattosio (parmigiano, grana e altri stagionati a lungo) sono senza lattosio.
