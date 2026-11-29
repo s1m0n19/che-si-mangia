@@ -29,6 +29,13 @@
       "when": 1795952054325,
       "tag": "0003_elenco_ingredienti",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795978452280,
+      "tag": "0004_ricette",
+      "breakpoints": true
     }
   ]
 }

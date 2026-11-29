@@ -55,6 +55,8 @@ Moduli ancora vuoti (con il solo README): `import`, `export`.
 
 Ingredienti: tabelle `ingredient_family` (con categoria), `ingredient_variant` (proprietà nullabili = eredita dalla famiglia), `ingredient_synonym`; schema dell'elenco e regole in `domain/ingredienti.ts`. L'elenco iniziale è la migrazione di dati `0003_elenco_ingredienti.sql`, generata da `scripts/elenco-ingredienti/` a partire da `elenco-finale.json` [D89]: per modificarlo in seguito servono nuove migrazioni (o, dalla fase 2, l'interfaccia), non la riscrittura della 0003.
 
+Ricette: tabelle `recipe`, `recipe_ingredient` (ogni riga punta a una variante; vincolo "quantità + unità oppure quantità a testo"), `recipe_step`, `tag`, `recipe_tag`. Portata, unità e origine sono `text` con vincoli `check` costruiti dalle costanti di `domain/`: aggiungere un valore richiede una migrazione. La conversione `Ricetta` ↔ archivio (pulizia, risoluzione dei nomi in varianti con `indiceVarianti`) sta in `domain/archivio.ts`.
+
 Gli schemi Zod in `domain/ricetta.ts` sono inviati ai fornitori come formato obbligatorio della risposta: usare `z.strictObject`, campi sempre presenti con `.nullable()` (mai `.optional()`), nessun vincolo di contenuto nello schema; le regole vanno in `domain/regole.ts`.
 
 Pagine: quelle protette stanno nel gruppo `src/app/(app)/` (con la navigazione nel suo layout); `src/app/accesso/` è fuori dal gruppo. Il database usa `casing: "snake_case"`: proprietà camelCase in TypeScript, colonne snake_case in SQL.
