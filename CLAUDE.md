@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Documenti di riferimento, da consultare prima di decidere qualcosa di funzionale o tecnico:
 - `SPEC.md` — *cosa* fa l'app (criteri di accettazione CA-xx).
 - `docs/progettazione/ARCHITETTURA.md` — *come* è costruita: stack, moduli, modello dati, flussi, piano a fasi.
-- `docs/esplorazione/DECISIONI.md` — registro delle decisioni (D1–D88), citate come [Dn] negli altri documenti.
+- `docs/esplorazione/DECISIONI.md` — registro delle decisioni (D1–D90), citate come [Dn] negli altri documenti.
 - `docs/progettazione/fase-*.md` — roadmap e checklist di ciascuna fase.
 
 Lo sviluppo procede **per fasi** (ARCHITETTURA §10). Non anticipare funzionalità di fasi successive; le pagine non ancora sviluppate usano il componente `Segnaposto`.
@@ -52,6 +52,8 @@ Moduli in `src/` (ARCHITETTURA §2), con dipendenze a senso unico:
 - `app/` — pagine Next (App Router); `components/` — componenti condivisi; `components/ui/` — generati da shadcn.
 
 Moduli ancora vuoti (con il solo README): `import`, `export`.
+
+Ingredienti: tabelle `ingredient_family` (con categoria), `ingredient_variant` (proprietà nullabili = eredita dalla famiglia), `ingredient_synonym`; schema dell'elenco e regole in `domain/ingredienti.ts`. L'elenco iniziale è la migrazione di dati `0003_elenco_ingredienti.sql`, generata da `scripts/elenco-ingredienti/` a partire da `elenco-finale.json` [D89]: per modificarlo in seguito servono nuove migrazioni (o, dalla fase 2, l'interfaccia), non la riscrittura della 0003.
 
 Gli schemi Zod in `domain/ricetta.ts` sono inviati ai fornitori come formato obbligatorio della risposta: usare `z.strictObject`, campi sempre presenti con `.nullable()` (mai `.optional()`), nessun vincolo di contenuto nello schema; le regole vanno in `domain/regole.ts`.
 

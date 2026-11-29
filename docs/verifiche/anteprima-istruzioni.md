@@ -33,8 +33,8 @@ Forma dei dati
 Classificazione degli ingredienti
 Per ogni ingrediente indica la famiglia (il concetto generico: "pomodoro" per "pelati", "pasta" per "ditalini", "formaggio" per "parmigiano") e quattro proprietà:
 - glutine: frumento, farro, orzo, segale e derivati (pasta, pane, pangrattato, farine, couscous, birra…).
-- lattosio: latte, panna, burro, yogurt e formaggi freschi o poco stagionati. I formaggi naturalmente privi di lattosio (parmigiano, grana e altri stagionati a lungo) sono senza lattosio.
-- carnePesce: carne, pesce, molluschi, crostacei e loro derivati (brodo di carne, strutto, acciughe, gelatina animale).
+- lattosio: latte, panna, burro, yogurt e formaggi freschi o poco stagionati. I formaggi naturalmente privi di lattosio (parmigiano, grana, pecorino e altri stagionati a lungo) sono senza lattosio. I salumi sono senza lattosio, tranne prosciutto cotto e affettati di pollo e di tacchino; il pangrattato è senza lattosio.
+- carnePesce: carne, pesce, molluschi, crostacei e loro derivati (brodo di carne, strutto, acciughe, gelatina animale). I formaggi non sono carne/pesce, anche se fatti con caglio animale.
 - origineAnimale: tutto ciò che ha carnePesce, più latte e derivati, uova, miele.
 Se il testo non permette di capire la versione (es. "brodo", "dado", "pangrattato"), assumi il caso più restrittivo: proprietà presente.
 ```

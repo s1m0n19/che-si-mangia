@@ -1,0 +1,7246 @@
+{
+ "categorie": [
+  {
+   "categoria": "Verdure e ortaggi",
+   "famiglie": [
+    {
+     "nome": "pomodoro",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pomodoro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pomodori",
+        "pomidoro"
+       ]
+      },
+      {
+       "nome": "pomodoro ciliegino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pomodori ciliegini",
+        "pomodorino ciliegino",
+        "pomodorini ciliegini",
+        "pomodoro ciliegia",
+        "pomodori ciliegia"
+       ]
+      },
+      {
+       "nome": "pomodoro datterino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pomodori datterini",
+        "pomodorino datterino",
+        "pomodorini datterini"
+       ]
+      },
+      {
+       "nome": "pomodoro cuore di bue",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pomodori cuore di bue"
+       ]
+      },
+      {
+       "nome": "pomodoro san marzano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pomodori san marzano"
+       ]
+      },
+      {
+       "nome": "pelati",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pomodori pelati",
+        "pomodoro pelato"
+       ]
+      },
+      {
+       "nome": "passata di pomodoro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "passate di pomodoro",
+        "passata"
+       ]
+      },
+      {
+       "nome": "concentrato di pomodoro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "concentrati di pomodoro"
+       ]
+      },
+      {
+       "nome": "pomodoro secco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pomodori secchi",
+        "pomodoro essiccato",
+        "pomodori essiccati"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "patata",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "patata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "patate"
+       ]
+      },
+      {
+       "nome": "patata a pasta gialla",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "patate a pasta gialla"
+       ]
+      },
+      {
+       "nome": "patata a pasta bianca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "patate a pasta bianca"
+       ]
+      },
+      {
+       "nome": "patata novella",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "patate novelle"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "zucchina",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "zucchina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zucchine",
+        "zucchino",
+        "zucchini"
+       ]
+      },
+      {
+       "nome": "zucchina romanesca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zucchine romanesche",
+        "zucchino romanesco",
+        "zucchini romaneschi"
+       ]
+      },
+      {
+       "nome": "zucchina tonda",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zucchine tonde",
+        "zucchino tondo",
+        "zucchini tondi"
+       ]
+      },
+      {
+       "nome": "fiore di zucca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fiori di zucca",
+        "fiore di zucchina",
+        "fiori di zucchina",
+        "fiore di zucchino",
+        "fiori di zucchino",
+        "fiorillo",
+        "fiorilli"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "melanzana",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "melanzana",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "melanzane",
+        "petronciana",
+        "petronciane"
+       ]
+      },
+      {
+       "nome": "melanzana lunga",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "melanzane lunghe"
+       ]
+      },
+      {
+       "nome": "melanzana tonda",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "melanzane tonde"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "peperone",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "peperone",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "peperoni"
+       ]
+      },
+      {
+       "nome": "peperone rosso",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "peperoni rossi"
+       ]
+      },
+      {
+       "nome": "peperone giallo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "peperoni gialli"
+       ]
+      },
+      {
+       "nome": "peperone verde",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "peperoni verdi"
+       ]
+      },
+      {
+       "nome": "friggitello",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "friggitelli",
+        "peperone friggitello",
+        "peperoni friggitelli"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cipolla",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cipolla",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cipolle"
+       ]
+      },
+      {
+       "nome": "cipolla bianca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cipolle bianche"
+       ]
+      },
+      {
+       "nome": "cipolla dorata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cipolle dorate",
+        "cipolla gialla",
+        "cipolle gialle"
+       ]
+      },
+      {
+       "nome": "cipolla rossa",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cipolle rosse"
+       ]
+      },
+      {
+       "nome": "cipollotto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cipollotti"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "aglio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "aglio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "agli"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "porro",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "porro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "porri"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "scalogno",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "scalogno",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "scalogni"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "carota",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "carota",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carote"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "sedano",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "sedano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sedani",
+        "sedano da costa",
+        "sedano da coste"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "sedano rapa",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "sedano rapa",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sedani rapa",
+        "sedano di verona"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cavolo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cavolo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cavoli"
+       ]
+      },
+      {
+       "nome": "verza",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "verze",
+        "cavolo verza",
+        "cavoli verza"
+       ]
+      },
+      {
+       "nome": "cavolo cappuccio bianco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cavoli cappucci bianchi",
+        "cappuccio bianco"
+       ]
+      },
+      {
+       "nome": "cavolo cappuccio rosso",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cavoli cappucci rossi",
+        "cavolo rosso",
+        "cavoli rossi",
+        "cavolo viola",
+        "cavoli viola",
+        "cappuccio rosso"
+       ]
+      },
+      {
+       "nome": "cavolo nero",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cavoli neri",
+        "cavolo nero toscano"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cavolfiore",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cavolfiore",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cavolfiori"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "broccolo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "broccolo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "broccoli"
+       ]
+      },
+      {
+       "nome": "broccolo romanesco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "broccoli romaneschi",
+        "broccolo romano",
+        "broccoli romani",
+        "cavolfiore romanesco",
+        "cavolfiori romaneschi"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cavolino di bruxelles",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cavolino di bruxelles",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cavolini di bruxelles",
+        "cavoletto di bruxelles",
+        "cavoletti di bruxelles"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cime di rapa",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cime di rapa",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cima di rapa",
+        "friarielli",
+        "friariello",
+        "broccoletti di rapa",
+        "broccoletti di rapini",
+        "rapini"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "lattuga",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "lattuga",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lattughe"
+       ]
+      },
+      {
+       "nome": "lattuga romana",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lattughe romane",
+        "insalata romana"
+       ]
+      },
+      {
+       "nome": "lattuga iceberg",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lattughe iceberg",
+        "iceberg",
+        "insalata iceberg"
+       ]
+      },
+      {
+       "nome": "lattuga cappuccina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lattughe cappuccine",
+        "lattuga a cappuccio",
+        "insalata cappuccina"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "radicchio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "radicchio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "radicchi"
+       ]
+      },
+      {
+       "nome": "radicchio di treviso",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "radicchi di treviso",
+        "radicchio rosso di treviso",
+        "radicchio trevigiano",
+        "radicchi trevigiani",
+        "trevisana"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "indivia",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "indivia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "indivie",
+        "endivia",
+        "endivie"
+       ]
+      },
+      {
+       "nome": "indivia riccia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "indivie ricce",
+        "insalata riccia"
+       ]
+      },
+      {
+       "nome": "scarola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "scarole",
+        "indivia scarola",
+        "scarola liscia"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "indivia belga",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "indivia belga",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "indivie belghe",
+        "insalata belga",
+        "cicoria belga"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "spinacio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "spinacio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "spinaci"
+       ]
+      },
+      {
+       "nome": "spinacino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "spinacini"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "bietola",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "bietola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "bietole",
+        "bieta",
+        "biete"
+       ]
+      },
+      {
+       "nome": "bietola da costa",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "bietole da costa",
+        "bietola da coste",
+        "bietole da coste",
+        "bieta da costa",
+        "biete da costa",
+        "coste"
+       ]
+      },
+      {
+       "nome": "bietola da taglio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "bietole da taglio",
+        "bieta da taglio",
+        "biete da taglio",
+        "bietolina",
+        "bietoline",
+        "erbette"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "finocchio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "finocchio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "finocchi"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cetriolo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cetriolo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cetrioli"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "ravanello",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "ravanello",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "ravanelli",
+        "rapanello",
+        "rapanelli"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "carciofo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "carciofo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carciofi"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "asparago",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "asparago",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "asparagi"
+       ]
+      },
+      {
+       "nome": "asparago bianco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "asparagi bianchi"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "zucca",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "zucca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zucche"
+       ]
+      },
+      {
+       "nome": "zucca delica",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zucche delica"
+       ]
+      },
+      {
+       "nome": "zucca butternut",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zucche butternut",
+        "butternut"
+       ]
+      },
+      {
+       "nome": "zucca lunga di napoli",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zucche lunghe di napoli",
+        "zucca napoletana",
+        "zucche napoletane"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "fagiolino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "fagiolino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fagiolini",
+        "cornetto",
+        "cornetti"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "rucola",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "rucola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "rucole",
+        "rughetta",
+        "ruchetta",
+        "rucula"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cicoria",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cicoria",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cicorie"
+       ]
+      },
+      {
+       "nome": "puntarelle",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "puntarella",
+        "germogli di cicoria catalogna"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "fungo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "fungo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "funghi"
+       ]
+      },
+      {
+       "nome": "fungo champignon",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "funghi champignon",
+        "champignon",
+        "prataiolo",
+        "prataioli"
+       ]
+      },
+      {
+       "nome": "fungo porcino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "funghi porcini",
+        "porcino",
+        "porcini"
+       ]
+      },
+      {
+       "nome": "fungo porcino secco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "funghi porcini secchi",
+        "porcini secchi",
+        "porcino secco"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "mais",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "mais",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "granturco",
+        "granoturco"
+       ]
+      },
+      {
+       "nome": "mais in scatola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mais dolce",
+        "mais dolce in scatola"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Frutta",
+   "famiglie": [
+    {
+     "nome": "mela",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "mela",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mele"
+       ]
+      },
+      {
+       "nome": "mela golden",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mele golden",
+        "mela golden delicious",
+        "mele golden delicious"
+       ]
+      },
+      {
+       "nome": "mela renetta",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mele renette",
+        "renetta",
+        "renette"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pera",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pera",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pere"
+       ]
+      },
+      {
+       "nome": "pera williams",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pere williams"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "arancia",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "arancia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "arance"
+       ]
+      },
+      {
+       "nome": "arancia rossa",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "arance rosse"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "limone",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "limone",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "limoni"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "mandarino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "mandarino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mandarini"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "clementina",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "clementina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "clementine"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pompelmo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pompelmo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pompelmi"
+       ]
+      },
+      {
+       "nome": "pompelmo rosa",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pompelmi rosa"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pesca",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pesca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pesche"
+       ]
+      },
+      {
+       "nome": "pesca noce",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pesche noci",
+        "pesche noce",
+        "nettarina",
+        "nettarine"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "albicocca",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "albicocca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "albicocche"
+       ]
+      },
+      {
+       "nome": "albicocca secca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "albicocche secche",
+        "albicocca essiccata",
+        "albicocche essiccate",
+        "albicocca disidratata",
+        "albicocche disidratate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "susina",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "susina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "susine",
+        "prugna",
+        "prugne"
+       ]
+      },
+      {
+       "nome": "prugna secca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "prugne secche",
+        "prugna essiccata",
+        "prugne essiccate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "ciliegia",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "ciliegia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "ciliegie"
+       ]
+      },
+      {
+       "nome": "amarena",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "amarene"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "fragola",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "fragola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fragole"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "lampone",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "lampone",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lamponi"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "mirtillo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "mirtillo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mirtilli"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "mora",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "mora",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "more",
+        "mora di rovo",
+        "more di rovo"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "uva",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "uva",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "uve"
+       ]
+      },
+      {
+       "nome": "uva bianca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "uve bianche"
+       ]
+      },
+      {
+       "nome": "uvetta",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "uvette",
+        "uva passa",
+        "uva essiccata"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "melone",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "melone",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "meloni"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "anguria",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "anguria",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "angurie",
+        "cocomero",
+        "cocomeri",
+        "melone d'acqua",
+        "meloni d'acqua"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "fico",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "fico",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fichi"
+       ]
+      },
+      {
+       "nome": "fico secco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fichi secchi",
+        "fico essiccato",
+        "fichi essiccati"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "melagrana",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "melagrana",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "melagrane",
+        "melograno",
+        "melograni"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "kiwi",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "kiwi",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "banana",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "banana",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "banane"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "ananas",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "ananas",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Erbe aromatiche e spezie",
+   "famiglie": [
+    {
+     "nome": "basilico",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "basilico",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "prezzemolo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "prezzemolo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "rosmarino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "rosmarino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "ramerino"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "salvia",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "salvia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "foglia di salvia",
+        "foglie di salvia"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "alloro",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "alloro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lauro",
+        "foglia di alloro",
+        "foglie di alloro"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "origano",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "origano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "timo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "timo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "maggiorana",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "maggiorana",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "persa"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "menta",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "menta",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "erba cipollina",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "erba cipollina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "aneto",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "aneto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "finocchietto",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "finocchietto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "finocchietto selvatico",
+        "finocchio selvatico"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "semi di finocchio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "semi di finocchio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "seme di finocchio"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pepe",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pepe",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "pepe nero",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "pepe bianco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "pepe verde",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "peperoncino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "peperoncino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "peperoncini",
+        "peperoncino piccante",
+        "peperoncini piccanti"
+       ]
+      },
+      {
+       "nome": "peperoncino fresco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "peperoncini freschi"
+       ]
+      },
+      {
+       "nome": "peperoncino secco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "peperoncini secchi",
+        "peperoncino essiccato",
+        "peperoncini essiccati"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "paprica",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "paprica",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "paprika"
+       ]
+      },
+      {
+       "nome": "paprica dolce",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "paprika dolce"
+       ]
+      },
+      {
+       "nome": "paprica piccante",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "paprika piccante"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cannella",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cannella",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "cannella in stecca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cannella in stecche",
+        "stecca di cannella",
+        "stecche di cannella",
+        "bastoncino di cannella",
+        "bastoncini di cannella"
+       ]
+      },
+      {
+       "nome": "cannella in polvere",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cannella macinata"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "noce moscata",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "noce moscata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "noci moscate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "chiodo di garofano",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "chiodo di garofano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "chiodi di garofano"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "zafferano",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "zafferano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "zafferano in stimmi",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "stimmi di zafferano",
+        "zafferano in pistilli",
+        "pistilli di zafferano"
+       ]
+      },
+      {
+       "nome": "zafferano in polvere",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zafferano macinato"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "zenzero",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "zenzero",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "zenzero fresco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "radice di zenzero",
+        "rizoma di zenzero"
+       ]
+      },
+      {
+       "nome": "zenzero in polvere",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zenzero macinato"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "curcuma",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "curcuma",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "cumino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cumino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "curry",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "curry",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "curry in polvere"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "coriandolo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "coriandolo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "semi di coriandolo"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "ginepro",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "ginepro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "bacche di ginepro",
+        "bacca di ginepro"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "anice stellato",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "anice stellato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "anice stellata"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Carne e salumi",
+   "famiglie": [
+    {
+     "nome": "pollo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "pollo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "polli"
+       ]
+      },
+      {
+       "nome": "petto di pollo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "petti di pollo"
+       ]
+      },
+      {
+       "nome": "coscia intera di pollo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cosce intere di pollo"
+       ]
+      },
+      {
+       "nome": "fuso di pollo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fusi di pollo",
+        "fusetto di pollo",
+        "fusetti di pollo"
+       ]
+      },
+      {
+       "nome": "sovracoscia di pollo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sovracosce di pollo",
+        "sopracoscia di pollo",
+        "sopracosce di pollo"
+       ]
+      },
+      {
+       "nome": "ala di pollo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "ali di pollo",
+        "aletta di pollo",
+        "alette di pollo"
+       ]
+      },
+      {
+       "nome": "macinato di pollo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carne macinata di pollo",
+        "trita di pollo"
+       ]
+      },
+      {
+       "nome": "petto di pollo affettato",
+       "glutine": null,
+       "lattosio": true,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "petto di pollo arrosto affettato",
+        "affettato di pollo"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "tacchino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "tacchino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tacchini"
+       ]
+      },
+      {
+       "nome": "petto di tacchino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "petti di tacchino",
+        "fesa fresca di tacchino"
+       ]
+      },
+      {
+       "nome": "macinato di tacchino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carne macinata di tacchino",
+        "trita di tacchino"
+       ]
+      },
+      {
+       "nome": "fesa di tacchino",
+       "glutine": null,
+       "lattosio": true,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fesa di tacchino affettata",
+        "fesa di tacchino arrosto",
+        "affettato di tacchino"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "manzo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "manzo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carne di manzo"
+       ]
+      },
+      {
+       "nome": "macinato di manzo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carne macinata di manzo",
+        "trita di manzo"
+       ]
+      },
+      {
+       "nome": "fettina di manzo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fettine di manzo"
+       ]
+      },
+      {
+       "nome": "bistecca di manzo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "bistecche di manzo"
+       ]
+      },
+      {
+       "nome": "filetto di manzo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "filetti di manzo"
+       ]
+      },
+      {
+       "nome": "costata di manzo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "costate di manzo"
+       ]
+      },
+      {
+       "nome": "spezzatino di manzo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "bocconcino di manzo",
+        "bocconcini di manzo",
+        "manzo a cubetti"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "vitello",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "vitello",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carne di vitello"
+       ]
+      },
+      {
+       "nome": "fettina di vitello",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fettine di vitello"
+       ]
+      },
+      {
+       "nome": "ossobuco di vitello",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "ossibuchi di vitello",
+        "ossobuchi di vitello",
+        "osso buco di vitello"
+       ]
+      },
+      {
+       "nome": "girello di vitello",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "girelli di vitello",
+        "magatello di vitello"
+       ]
+      },
+      {
+       "nome": "macinato di vitello",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carne macinata di vitello",
+        "trita di vitello"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "maiale",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "maiale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carne di maiale",
+        "carne suina"
+       ]
+      },
+      {
+       "nome": "lonza di maiale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lonze di maiale",
+        "lombo di maiale disossato"
+       ]
+      },
+      {
+       "nome": "costina di maiale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "costine di maiale",
+        "costoletta di maiale",
+        "costolette di maiale",
+        "spuntatura di maiale",
+        "spuntature di maiale",
+        "puntina di maiale",
+        "puntine di maiale"
+       ]
+      },
+      {
+       "nome": "braciola di maiale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "braciole di maiale",
+        "bistecca di maiale con osso",
+        "bistecche di maiale con osso"
+       ]
+      },
+      {
+       "nome": "filetto di maiale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "filetti di maiale"
+       ]
+      },
+      {
+       "nome": "macinato di maiale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carne macinata di maiale",
+        "trita di maiale",
+        "macinato di suino"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "agnello",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "agnello",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "agnelli",
+        "carne di agnello"
+       ]
+      },
+      {
+       "nome": "costoletta di agnello",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "costolette di agnello",
+        "costoletta d'agnello",
+        "costolette d'agnello"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "coniglio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "coniglio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "conigli",
+        "carne di coniglio"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "prosciutto",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "prosciutto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "prosciutti"
+       ]
+      },
+      {
+       "nome": "prosciutto crudo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "prosciutti crudi"
+       ]
+      },
+      {
+       "nome": "prosciutto cotto",
+       "glutine": null,
+       "lattosio": true,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "prosciutti cotti"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pancetta",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "pancetta",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pancette"
+       ]
+      },
+      {
+       "nome": "pancetta dolce",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pancette dolci"
+       ]
+      },
+      {
+       "nome": "pancetta affumicata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pancette affumicate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "guanciale",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "guanciale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "guanciali",
+        "guanciale stagionato"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "salsiccia",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "salsiccia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "salsicce",
+        "salsiccia fresca",
+        "salsicce fresche"
+       ]
+      },
+      {
+       "nome": "salsiccia piccante",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "salsicce piccanti",
+        "salsiccia fresca piccante"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "mortadella",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "mortadella",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mortadelle"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "salame",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "salame",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "salami"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "bresaola",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "bresaola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "bresaole"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "speck",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "speck",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "würstel",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "würstel",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "wuerstel"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "macinato misto",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "macinato misto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carne macinata mista",
+        "trita mista",
+        "macinato misto di manzo e maiale"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "lardo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "lardo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lardo di colonnata"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cotechino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "cotechino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cotechini"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "anatra",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "anatra",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "anatre",
+        "anitra"
+       ]
+      },
+      {
+       "nome": "petto d'anatra",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "petti d'anatra",
+        "petto di anatra"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Pesce, molluschi e crostacei",
+   "famiglie": [
+    {
+     "nome": "acciuga",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "acciuga",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "acciughe",
+        "alice",
+        "alici"
+       ]
+      },
+      {
+       "nome": "acciuga sott'olio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "acciughe sott'olio",
+        "alici sott'olio",
+        "filetti di acciuga sott'olio"
+       ]
+      },
+      {
+       "nome": "acciuga sotto sale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "acciughe sotto sale",
+        "alici sotto sale",
+        "acciughe salate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "tonno",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "tonno",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tonni"
+       ]
+      },
+      {
+       "nome": "tonno sott'olio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tonni sott'olio",
+        "filetti di tonno sott'olio"
+       ]
+      },
+      {
+       "nome": "tonno al naturale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tonni al naturale",
+        "filetti di tonno al naturale"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "salmone",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "salmone",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "salmoni"
+       ]
+      },
+      {
+       "nome": "salmone affumicato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "salmoni affumicati"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "merluzzo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "merluzzo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "merluzzi"
+       ]
+      },
+      {
+       "nome": "baccalà",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "merluzzo sotto sale",
+        "merluzzo salato"
+       ]
+      },
+      {
+       "nome": "stoccafisso",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "stoccafissi",
+        "merluzzo essiccato"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "orata",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "orata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "orate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "branzino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "branzino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "branzini",
+        "spigola",
+        "spigole"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "sogliola",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "sogliola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sogliole"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pesce spada",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "pesce spada",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pesci spada"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "sgombro",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "sgombro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sgombri",
+        "maccarello",
+        "maccarelli"
+       ]
+      },
+      {
+       "nome": "sgombro sott'olio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sgombri sott'olio",
+        "filetti di sgombro sott'olio"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "sardina",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "sardina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sardine",
+        "sarda",
+        "sarde"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "trota",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "trota",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "trote"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "rana pescatrice",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "rana pescatrice",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "rane pescatrici"
+       ]
+      },
+      {
+       "nome": "coda di rospo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "code di rospo",
+        "coda di rana pescatrice"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "polpo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "polpo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "polpi"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "calamaro",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "calamaro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "calamari"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "seppia",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "seppia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "seppie"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cozza",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "cozza",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cozze",
+        "mitilo",
+        "mitili",
+        "muscolo",
+        "muscoli",
+        "peocio",
+        "peoci"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "vongola",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "vongola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "vongole"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "gambero",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "gambero",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "gamberi"
+       ]
+      },
+      {
+       "nome": "gamberone",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "gamberoni"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "scampo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "scampo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "scampi"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "moscardino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "moscardino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "moscardini"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "totano",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "totano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "totani"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Latte, latticini e uova",
+   "famiglie": [
+    {
+     "nome": "latte",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "latte",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "latte intero",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "latte parzialmente scremato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "latte senza lattosio",
+       "glutine": null,
+       "lattosio": false,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "latte delattosato"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "panna",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "panna",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "crema di latte"
+       ]
+      },
+      {
+       "nome": "panna fresca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "panna fresca liquida"
+       ]
+      },
+      {
+       "nome": "panna da cucina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "burro",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "burro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "yogurt",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "yogurt",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "yoghurt"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "uovo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "uovo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "uova"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "ricotta",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "ricotta",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "ricotte"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Formaggi",
+   "famiglie": [
+    {
+     "nome": "pecorino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "pecorino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pecorini"
+       ]
+      },
+      {
+       "nome": "pecorino romano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pecorini romani",
+        "pecorino romano dop"
+       ]
+      },
+      {
+       "nome": "pecorino sardo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pecorini sardi",
+        "pecorino sardo dop"
+       ]
+      },
+      {
+       "nome": "pecorino toscano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pecorini toscani",
+        "pecorino toscano dop"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "scamorza",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "scamorza",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "scamorze"
+       ]
+      },
+      {
+       "nome": "scamorza bianca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "scamorze bianche"
+       ]
+      },
+      {
+       "nome": "scamorza affumicata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "scamorze affumicate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "provolone",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "provolone",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "provoloni"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "gorgonzola",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "gorgonzola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "gorgonzola dop",
+        "zola"
+       ]
+      },
+      {
+       "nome": "gorgonzola dolce",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zola dolce"
+       ]
+      },
+      {
+       "nome": "gorgonzola piccante",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zola piccante"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "stracchino",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "stracchino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "stracchini"
+       ]
+      },
+      {
+       "nome": "crescenza",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "crescenze"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "squacquerone",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "squacquerone",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "squacqueroni",
+        "squaquerone"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "burrata",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "burrata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "burrate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "robiola",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "robiola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "robiole"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "mascarpone",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "mascarpone",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mascarponi"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "asiago",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "asiago",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "asiago dop"
+       ]
+      },
+      {
+       "nome": "asiago fresco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "asiago pressato"
+       ]
+      },
+      {
+       "nome": "asiago stagionato",
+       "glutine": null,
+       "lattosio": false,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "asiago d'allevo"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "emmental",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "emmental",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "emmentaler",
+        "emmenthal"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "feta",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "feta",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "feta greca"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "caciocavallo",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "caciocavallo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "caciocavalli"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "formaggio spalmabile",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "formaggio spalmabile",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "formaggi spalmabili",
+        "formaggio fresco spalmabile"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "primo sale",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "primo sale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "primosale",
+        "formaggio primo sale"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "formaggio",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "formaggio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "formaggi"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "parmigiano",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "parmigiano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "parmigiano reggiano"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "grana padano",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "grana padano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "grana"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "mozzarella",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "mozzarella",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mozzarelle"
+       ]
+      },
+      {
+       "nome": "mozzarella di bufala",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mozzarelle di bufala",
+        "bufala"
+       ]
+      },
+      {
+       "nome": "fiordilatte",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fior di latte",
+        "mozzarella fiordilatte"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "fontina",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "fontina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fontine"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "taleggio",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "taleggio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "provola",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "provola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "provole"
+       ]
+      },
+      {
+       "nome": "provola affumicata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "provole affumicate"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Cereali, farine e amidi",
+   "famiglie": [
+    {
+     "nome": "riso",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "riso",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "riso arborio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "arborio"
+       ]
+      },
+      {
+       "nome": "riso carnaroli",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carnaroli"
+       ]
+      },
+      {
+       "nome": "riso vialone nano",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "vialone nano"
+       ]
+      },
+      {
+       "nome": "riso basmati",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "basmati"
+       ]
+      },
+      {
+       "nome": "riso integrale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "farina",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "farina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "farine"
+       ]
+      },
+      {
+       "nome": "farina 00",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "farina tipo 00",
+        "farina di grano tenero tipo 00",
+        "farina doppio zero"
+       ]
+      },
+      {
+       "nome": "farina 0",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "farina tipo 0",
+        "farina di grano tenero tipo 0"
+       ]
+      },
+      {
+       "nome": "farina tipo 1",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "farina 1",
+        "farina di grano tenero tipo 1"
+       ]
+      },
+      {
+       "nome": "farina integrale di grano tenero",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "farina integrale",
+        "farina di grano tenero integrale"
+       ]
+      },
+      {
+       "nome": "farina manitoba",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "manitoba",
+        "farina di manitoba"
+       ]
+      },
+      {
+       "nome": "farina di mais",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "farina di granturco",
+        "farine di mais"
+       ]
+      },
+      {
+       "nome": "farina di riso",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "farine di riso"
+       ]
+      },
+      {
+       "nome": "farina di ceci",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "farine di ceci"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "semola",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "semola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "semole",
+        "semola di grano duro"
+       ]
+      },
+      {
+       "nome": "semola rimacinata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "semola rimacinata di grano duro",
+        "semola di grano duro rimacinata",
+        "semole rimacinate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "semolino",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "semolino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "semolini",
+        "semolino di grano"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "amido",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "amido",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "amidi"
+       ]
+      },
+      {
+       "nome": "amido di mais",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "amido di granturco",
+        "amidi di mais"
+       ]
+      },
+      {
+       "nome": "fecola di patate",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fecola",
+        "amido di patate",
+        "fecole di patate"
+       ]
+      },
+      {
+       "nome": "amido di riso",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "amidi di riso"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "farro",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "farro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "farro perlato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "orzo",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "orzo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "orzo perlato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "couscous",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "couscous",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cous cous",
+        "cous-cous",
+        "cuscus",
+        "cuscusu"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Pasta, riso e pane",
+   "famiglie": [
+    {
+     "nome": "pasta",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pasta",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pasta secca",
+        "pasta di semola"
+       ]
+      },
+      {
+       "nome": "spaghetti",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "penne rigate",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "fusilli",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "rigatoni",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "farfalle",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "linguine",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "bucatini",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "ditalini",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "mezze maniche",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "orecchiette",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "recchietelle"
+       ]
+      },
+      {
+       "nome": "trofie",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "trofiette"
+       ]
+      },
+      {
+       "nome": "paccheri",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "schiaffoni"
+       ]
+      },
+      {
+       "nome": "pasta integrale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "pasta senza glutine",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pasta gluten free"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pasta all'uovo",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "pasta all'uovo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "tagliatelle",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tagliatelle all'uovo"
+       ]
+      },
+      {
+       "nome": "lasagne all'uovo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sfoglia all'uovo per lasagne",
+        "sfoglie all'uovo per lasagne"
+       ]
+      },
+      {
+       "nome": "pappardelle",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pappardelle all'uovo"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pasta ripiena",
+     "glutine": true,
+     "lattosio": true,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "pasta ripiena",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "ravioli di ricotta e spinaci",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": false,
+       "origineAnimale": null,
+       "sinonimi": [
+        "ravioli ricotta e spinaci",
+        "ravioli con ricotta e spinaci"
+       ]
+      },
+      {
+       "nome": "tortellini di carne",
+       "glutine": null,
+       "lattosio": false,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tortellini alla carne",
+        "tortellini con ripieno di carne"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "gnocchi",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "gnocchi",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "gnocchi di patate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pane",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pane",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "pane casereccio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pane di casa"
+       ]
+      },
+      {
+       "nome": "pane integrale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "pane di segale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pane alla segale"
+       ]
+      },
+      {
+       "nome": "pane in cassetta",
+       "glutine": null,
+       "lattosio": true,
+       "carnePesce": null,
+       "origineAnimale": true,
+       "sinonimi": [
+        "pancarrè",
+        "pan carré",
+        "pane a cassetta"
+       ]
+      },
+      {
+       "nome": "pane al latte",
+       "glutine": null,
+       "lattosio": true,
+       "carnePesce": null,
+       "origineAnimale": true,
+       "sinonimi": [
+        "panino al latte",
+        "panini al latte"
+       ]
+      },
+      {
+       "nome": "pane senza glutine",
+       "glutine": false,
+       "lattosio": true,
+       "carnePesce": null,
+       "origineAnimale": true,
+       "sinonimi": [
+        "pane gluten free"
+       ]
+      },
+      {
+       "nome": "pane raffermo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pane vecchio"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pangrattato",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pangrattato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pane grattugiato",
+        "pan grattato"
+       ]
+      },
+      {
+       "nome": "pangrattato senza glutine",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pane grattugiato senza glutine"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "piadina",
+     "glutine": true,
+     "lattosio": true,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "piadina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "piadine",
+        "piada",
+        "piade"
+       ]
+      },
+      {
+       "nome": "piadina all'olio",
+       "glutine": null,
+       "lattosio": false,
+       "carnePesce": false,
+       "origineAnimale": false,
+       "sinonimi": [
+        "piadine all'olio",
+        "piada all'olio",
+        "piade all'olio"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pasta sfoglia",
+     "glutine": true,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "pasta sfoglia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pasta sfoglia pronta"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pasta brisée",
+     "glutine": true,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "pasta brisée",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pasta brisé",
+        "brisée"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pasta frolla",
+     "glutine": true,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "pasta frolla",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "frolla",
+        "pasta frolla pronta"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pasta per pizza",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pasta per pizza",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "impasto per pizza",
+        "pasta da pizza"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Legumi",
+   "famiglie": [
+    {
+     "nome": "fagiolo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "fagiolo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fagioli"
+       ]
+      },
+      {
+       "nome": "fagiolo borlotto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fagioli borlotti",
+        "borlotto",
+        "borlotti"
+       ]
+      },
+      {
+       "nome": "fagiolo cannellino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fagioli cannellini",
+        "cannellino",
+        "cannellini"
+       ]
+      },
+      {
+       "nome": "fagiolo di spagna",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fagioli di spagna",
+        "fagiolo bianco di spagna",
+        "fagioli bianchi di spagna"
+       ]
+      },
+      {
+       "nome": "fagioli in scatola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fagioli lessati",
+        "fagioli precotti"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cece",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cece",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "ceci"
+       ]
+      },
+      {
+       "nome": "ceci in scatola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "ceci lessati",
+        "ceci precotti"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "lenticchia",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "lenticchia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lenticchie"
+       ]
+      },
+      {
+       "nome": "lenticchia rossa decorticata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lenticchie rosse decorticate",
+        "lenticchie decorticate rosse"
+       ]
+      },
+      {
+       "nome": "lenticchie in scatola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lenticchie lessate",
+        "lenticchie precotte"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pisello",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pisello",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "piselli"
+       ]
+      },
+      {
+       "nome": "pisello surgelato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "piselli surgelati",
+        "piselli congelati"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "fava",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "fava",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fave"
+       ]
+      },
+      {
+       "nome": "fava secca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fave secche",
+        "fave essiccate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "lupino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "lupino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lupini"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Frutta secca e semi",
+   "famiglie": [
+    {
+     "nome": "mandorla",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "mandorla",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mandorle"
+       ]
+      },
+      {
+       "nome": "mandorla pelata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mandorle pelate",
+        "mandorla spellata",
+        "mandorle spellate"
+       ]
+      },
+      {
+       "nome": "mandorla a lamelle",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mandorle a lamelle",
+        "lamelle di mandorla",
+        "mandorle a scaglie"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "noce",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "noce",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "noci"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "nocciola",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "nocciola",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "nocciole"
+       ]
+      },
+      {
+       "nome": "nocciola tostata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "nocciole tostate"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pistacchio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pistacchio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pistacchi"
+       ]
+      },
+      {
+       "nome": "granella di pistacchio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "granella di pistacchi",
+        "pistacchio in granella",
+        "pistacchi in granella"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "pinoli",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "pinoli",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pinolo"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "anacardio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "anacardio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "anacardi",
+        "anacardo"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "arachide",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "arachide",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "arachidi",
+        "nocciolina americana",
+        "noccioline americane"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "seme di zucca",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "seme di zucca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "semi di zucca"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "seme di girasole",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "seme di girasole",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "semi di girasole"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "seme di sesamo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "seme di sesamo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "semi di sesamo",
+        "sesamo",
+        "giuggiulena"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "seme di lino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "seme di lino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "semi di lino"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Oli, grassi, aceti e condimenti",
+   "famiglie": [
+    {
+     "nome": "olio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "olio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "oli"
+       ]
+      },
+      {
+       "nome": "olio extravergine di oliva",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olio extravergine d'oliva",
+        "olio extra vergine di oliva",
+        "olio evo"
+       ]
+      },
+      {
+       "nome": "olio di oliva",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olio d'oliva"
+       ]
+      },
+      {
+       "nome": "olio di semi",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "olio di semi di girasole",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olio di girasole"
+       ]
+      },
+      {
+       "nome": "olio di semi di arachide",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olio di arachidi",
+        "olio di semi di arachidi"
+       ]
+      },
+      {
+       "nome": "olio di semi di mais",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olio di mais"
+       ]
+      },
+      {
+       "nome": "olio di sesamo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olio di semi di sesamo"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "aceto",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "aceto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "aceti"
+       ]
+      },
+      {
+       "nome": "aceto di vino bianco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "aceto di vino rosso",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "aceto di mele",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "aceto di sidro di mele"
+       ]
+      },
+      {
+       "nome": "aceto balsamico",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "aceti balsamici"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "strutto",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "strutto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sugna"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "margarina",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "margarina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "margarine"
+       ]
+      },
+      {
+       "nome": "margarina vegana",
+       "glutine": null,
+       "lattosio": false,
+       "carnePesce": null,
+       "origineAnimale": false,
+       "sinonimi": [
+        "margarine vegane"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "sale",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "sale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sale da cucina"
+       ]
+      },
+      {
+       "nome": "sale fino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "sale fine"
+       ]
+      },
+      {
+       "nome": "sale grosso",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "maionese",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "maionese",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "maionesi",
+        "mayonnaise"
+       ]
+      },
+      {
+       "nome": "maionese vegana",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": false,
+       "sinonimi": [
+        "maionesi vegane"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "senape",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "senape",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "salsa di senape",
+        "senapi"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "salsa di soia",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "salsa di soia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "salsa alla soia",
+        "salse di soia"
+       ]
+      },
+      {
+       "nome": "salsa di soia senza glutine",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "salse di soia senza glutine"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "ketchup",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "ketchup",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "salsa ketchup"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "brodo",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "brodo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "brodi"
+       ]
+      },
+      {
+       "nome": "brodo vegetale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": false,
+       "origineAnimale": false,
+       "sinonimi": [
+        "brodo di verdure"
+       ]
+      },
+      {
+       "nome": "brodo di carne",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "brodo di pollo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "dado",
+     "glutine": true,
+     "lattosio": true,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "dado",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "dadi",
+        "dado da brodo"
+       ]
+      },
+      {
+       "nome": "dado vegetale",
+       "glutine": null,
+       "lattosio": false,
+       "carnePesce": false,
+       "origineAnimale": false,
+       "sinonimi": [
+        "dado di verdure"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Conserve, sottoli e sottaceti",
+   "famiglie": [
+    {
+     "nome": "oliva",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "oliva",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olive"
+       ]
+      },
+      {
+       "nome": "oliva verde",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olive verdi"
+       ]
+      },
+      {
+       "nome": "oliva nera",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olive nere"
+       ]
+      },
+      {
+       "nome": "oliva denocciolata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olive denocciolate",
+        "oliva snocciolata",
+        "olive snocciolate"
+       ]
+      },
+      {
+       "nome": "oliva taggiasca",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "olive taggiasche"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "capperi",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "capperi",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cappero"
+       ]
+      },
+      {
+       "nome": "capperi sotto sale",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "capperi al sale"
+       ]
+      },
+      {
+       "nome": "capperi sott'aceto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "capperi in aceto"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cetriolino sott'aceto",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cetriolino sott'aceto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cetriolini sott'aceto",
+        "cetriolini in aceto"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cipollina sott'aceto",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cipollina sott'aceto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cipolline sott'aceto",
+        "cipolline in aceto"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "giardiniera",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "giardiniera",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "giardiniere",
+        "giardiniera di verdure",
+        "giardiniera sott'aceto"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "carciofino sott'olio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "carciofino sott'olio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "carciofini sott'olio",
+        "carciofi sott'olio"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "fungo sott'olio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "fungo sott'olio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "funghi sott'olio",
+        "funghetti sott'olio"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "melanzana sott'olio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "melanzana sott'olio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "melanzane sott'olio"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "peperone sott'olio",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "peperone sott'olio",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "peperoni sott'olio"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Dolci e pasticceria",
+   "famiglie": [
+    {
+     "nome": "zucchero",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "zucchero",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "zucchero semolato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "zucchero di canna",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "zucchero a velo",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zucchero al velo"
+       ]
+      },
+      {
+       "nome": "granella di zucchero",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "zucchero in granella"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cioccolato",
+     "glutine": false,
+     "lattosio": true,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "cioccolato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cioccolata"
+       ]
+      },
+      {
+       "nome": "cioccolato fondente",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cioccolata fondente"
+       ]
+      },
+      {
+       "nome": "cioccolato fondente senza latte",
+       "glutine": null,
+       "lattosio": false,
+       "carnePesce": null,
+       "origineAnimale": false,
+       "sinonimi": []
+      },
+      {
+       "nome": "cioccolato al latte",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cioccolata al latte"
+       ]
+      },
+      {
+       "nome": "cioccolato bianco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cioccolata bianca"
+       ]
+      },
+      {
+       "nome": "goccia di cioccolato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "gocce di cioccolato",
+        "gocce di cioccolata"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "cacao",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cacao",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cacao in polvere"
+       ]
+      },
+      {
+       "nome": "cacao amaro",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cacao amaro in polvere"
+       ]
+      },
+      {
+       "nome": "cacao zuccherato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cacao dolce",
+        "cacao dolce in polvere"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "vaniglia",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "vaniglia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "baccello di vaniglia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "baccelli di vaniglia",
+        "stecca di vaniglia",
+        "stecche di vaniglia"
+       ]
+      },
+      {
+       "nome": "estratto di vaniglia",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "vanillina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "lievito per dolci",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "lievito per dolci",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lievito istantaneo per dolci",
+        "lievito chimico per dolci"
+       ]
+      },
+      {
+       "nome": "lievito vanigliato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lievito vaniglinato",
+        "lievito vanigliato per dolci"
+       ]
+      },
+      {
+       "nome": "lievito per dolci senza glutine",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lievito istantaneo per dolci senza glutine"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "gelatina",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "gelatina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "gelatina alimentare"
+       ]
+      },
+      {
+       "nome": "gelatina in fogli",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "gelatina in foglio",
+        "foglio di gelatina",
+        "fogli di gelatina",
+        "colla di pesce"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "miele",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "miele",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "mieli"
+       ]
+      },
+      {
+       "nome": "miele millefiori",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "marmellata",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "marmellata",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "marmellate",
+        "confettura",
+        "confetture"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "lievito di birra",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "lievito di birra",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "lievito di birra fresco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lievito fresco",
+        "cubetto di lievito"
+       ]
+      },
+      {
+       "nome": "lievito di birra secco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "lievito secco",
+        "lievito di birra disidratato"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "lievito madre",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "lievito madre",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pasta madre",
+        "licoli"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "savoiardi",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "savoiardi",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "savoiardo"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "amaretti",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "amaretti",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "amaretto secco"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Vini e alcolici da cucina",
+   "famiglie": [
+    {
+     "nome": "vino",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "vino",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "vini"
+       ]
+      },
+      {
+       "nome": "vino bianco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "vini bianchi"
+       ]
+      },
+      {
+       "nome": "vino rosso",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "vini rossi"
+       ]
+      },
+      {
+       "nome": "marsala",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "vino marsala"
+       ]
+      },
+      {
+       "nome": "spumante",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "spumanti",
+        "vino spumante",
+        "vini spumanti"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "birra",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "birra",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "birre"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "rum",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "rum",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "rhum"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "brandy",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "brandy",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "categoria": "Dal mondo",
+   "famiglie": [
+    {
+     "nome": "avocado",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "avocado",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "mango",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "mango",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "latte di cocco",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "latte di cocco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "tofu",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "tofu",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      },
+      {
+       "nome": "tofu compatto",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tofu sodo"
+       ]
+      },
+      {
+       "nome": "tofu vellutato",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tofu setoso",
+        "tofu seta",
+        "silken tofu"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "quinoa",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "quinoa",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "edamame",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "edamame",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "fagioli di soia verde"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "tahina",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "tahina",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tahini",
+        "tahin",
+        "pasta di sesamo"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "miso",
+     "glutine": true,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "miso",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "pasta di miso"
+       ]
+      },
+      {
+       "nome": "miso di riso",
+       "glutine": false,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "kome miso"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "alga nori",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "alga nori",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "alghe nori",
+        "nori"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "tortilla",
+     "glutine": true,
+     "lattosio": true,
+     "carnePesce": true,
+     "origineAnimale": true,
+     "varianti": [
+      {
+       "nome": "tortilla",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tortillas"
+       ]
+      },
+      {
+       "nome": "tortilla di frumento",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "tortillas di frumento"
+       ]
+      },
+      {
+       "nome": "tortilla di solo mais",
+       "glutine": false,
+       "lattosio": false,
+       "carnePesce": false,
+       "origineAnimale": false,
+       "sinonimi": [
+        "tortillas di solo mais",
+        "tortilla 100% mais"
+       ]
+      }
+     ]
+    },
+    {
+     "nome": "sciroppo d'acero",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "sciroppo d'acero",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": []
+      }
+     ]
+    },
+    {
+     "nome": "cocco",
+     "glutine": false,
+     "lattosio": false,
+     "carnePesce": false,
+     "origineAnimale": false,
+     "varianti": [
+      {
+       "nome": "cocco",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "noce di cocco"
+       ]
+      },
+      {
+       "nome": "cocco rapè",
+       "glutine": null,
+       "lattosio": null,
+       "carnePesce": null,
+       "origineAnimale": null,
+       "sinonimi": [
+        "cocco grattugiato",
+        "farina di cocco"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

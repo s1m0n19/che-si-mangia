@@ -79,9 +79,9 @@ Regola: una riga ingrediente ha **o** quantità + unità **o** quantità_testo [
 ### 3.2 Ingredienti
 | Tabella | Campi principali |
 |---|---|
-| `ingredient_family` | id, nome, glutine, lattosio, carne_pesce, origine_animale (valori predefiniti) |
+| `ingredient_family` | id, nome, categoria [D89], glutine, lattosio, carne_pesce, origine_animale (valori predefiniti) |
 | `ingredient_variant` | id, family_id, nome, glutine / lattosio / carne_pesce / origine_animale (**nullabili: null = eredita dalla famiglia**) [D34], contatore_uso [D38] |
-| `ingredient_synonym` | id, variant_id *oppure* family_id, testo (es. "zucchina", "zucchino") [D69] |
+| `ingredient_synonym` | id, variant_id *oppure* family_id, testo (es. "zucchina", "zucchino") [D69]; l'elenco iniziale lega i sinonimi alle varianti [D89] |
 
 I 14 allergeni UE (Evoluzione) si aggiungeranno come ulteriori colonne o come tabella di proprietà [APERTA, da decidere quando servirà].
 

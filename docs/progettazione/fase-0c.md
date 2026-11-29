@@ -64,10 +64,14 @@ Scelte tecniche (Claude):
 - Pagina: https://claude.ai/artifact/KpoaNV3HJkVv2yMuajQt8S (modifiche nel database della pagina, raccolta `revisione`, un documento per categoria).
 - Pagina privata su claude.ai: per ogni categoria le famiglie con varianti, proprietà e sinonimi; si può correggere, eliminare, aggiungere e segnare la categoria come rivista. Le segnalazioni di Claude sono evidenziate.
 
-### 7. Importazione (Claude)
+### 7. Importazione (Claude) — fatto il 2026-11-29
+- Revisione dell'utente su 5 categorie, più le sue indicazioni (salumi e pangrattato senza lattosio, tranne prosciutto cotto e affettati di pollo e tacchino) e la correzione degli altri errori segnalati: `scripts/elenco-ingredienti/correzioni.ts`.
+- Elenco finale versionato in `scripts/elenco-ingredienti/elenco-finale.json`: **237 famiglie, 485 varianti, 731 sinonimi**, nessun problema ai controlli. Migrazione di dati `0003_elenco_ingredienti`, applicata al ramo `dev`.
+- Regole di classificazione decise in revisione portate anche nelle istruzioni della strutturazione [D90].
 - Lettura delle revisioni, controllo finale con le stesse regole, migrazione di dati con l'elenco; applicazione al ramo `dev`, poi in produzione con la pubblicazione.
 
-### 8. Chiusura (Claude + utente)
+### 8. Chiusura (Claude + utente) — fatto il 2026-11-29
+- Decisioni D89–D90; SPEC, ARCHITETTURA, CLAUDE.md aggiornati.
 - Decisioni nel registro, documenti aggiornati, push.
 
 ## Criteri di completamento
@@ -76,4 +80,4 @@ Scelte tecniche (Claude):
 - Build, lint e test verdi
 
 ## Stato
-- [x] 1 · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [~] 6 (revisione utente in corso) · [ ] 7 · [ ] 8
+- [x] 1 · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [x] 6 · [x] 7 · [x] 8 — **fase 0c completata il 2026-11-29** (in produzione con la pubblicazione)

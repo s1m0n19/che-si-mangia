@@ -254,6 +254,8 @@ Modello **concettuale** (non è uno schema di database).
   - di origine animale: carne/pesce (per "vegetariano")
   - di origine animale: qualsiasi (per "vegano")
   - [EVO] i 14 allergeni UE
+- Criteri di classificazione: formaggi naturalmente privi di lattosio senza lattosio [D86]; ingredienti ambigui nel caso più restrittivo [D87]; formaggi mai carne/pesce, salumi senza lattosio tranne prosciutto cotto e affettati di pollo e tacchino, pangrattato senza lattosio [D90].
+- Ogni ingrediente appartiene a una di 16 categorie (verdure, frutta, carne e salumi…) [D89].
 - **Sinonimi** e forme singolari/plurali ("zucchina", "zucchine", "zucchino") riconosciuti come lo stesso ingrediente [D69].
 - Frequenza d'uso, per ordinare l'autocompletamento [D38].
 - Elenco iniziale generato una volta dall'IA e rivisto dall'utente [D55].
