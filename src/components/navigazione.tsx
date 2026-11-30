@@ -21,8 +21,11 @@ function attiva(pathname: string, href: string) {
  * colonna laterale da tablet in su.
  */
 export function Navigazione() {
-  const pathname = usePathname();
+  return <NavigazioneBase pathname={usePathname()} />;
+}
 
+/** La stessa navigazione senza sezione evidenziata: segnaposto finché l'indirizzo non è noto. */
+export function NavigazioneBase({ pathname }: { pathname: string | null }) {
   return (
     <nav
       aria-label="Sezioni"
@@ -36,7 +39,7 @@ export function Navigazione() {
       </p>
       <ul className="grid grid-cols-4 px-2 pt-2 pb-3 md:flex md:flex-col md:gap-1 md:px-3 md:py-0">
         {sezioni.map(({ href, etichetta, Icona }) => {
-          const corrente = attiva(pathname, href);
+          const corrente = pathname !== null && attiva(pathname, href);
           return (
             <li key={href}>
               <Link

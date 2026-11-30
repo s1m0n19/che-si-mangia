@@ -6,6 +6,7 @@ import { useEffect, useId, useMemo, useRef, useState, useTransition } from "reac
 import { eliminaRicettaAzione, salvaRicettaAzione } from "@/app/(app)/ricette/azioni";
 import { Conferma } from "@/components/conferma";
 import { pulisciRicetta, type Origine } from "@/domain/archivio";
+import { NOMI_PORTATE } from "@/domain/formato";
 import { problemiRicetta } from "@/domain/regole";
 import {
   moduloDa,
@@ -36,15 +37,6 @@ export type ModoRevisione =
   | { tipo: "nuova"; origine: Origine; linkOrigine: string | null; ricettaDiPartenzaId: number | null }
   | { tipo: "modifica"; id: number };
 
-const NOMI_PORTATE: Record<(typeof PORTATE)[number], string> = {
-  antipasto: "Antipasto",
-  primo: "Primo",
-  secondo: "Secondo",
-  contorno: "Contorno",
-  "piatto unico": "Piatto unico",
-  dolce: "Dolce",
-  "lievitati e pane": "Lievitati e pane",
-};
 
 /** Problemi delle regole riscritti per chi compila: "ingrediente 3 (sale): …" resta comprensibile così com'è. */
 function problemiPerUtente(m: ModuloRicetta): string[] {

@@ -1,10 +1,13 @@
-import { Navigazione } from "@/components/navigazione";
+import { Suspense } from "react";
+import { Navigazione, NavigazioneBase } from "@/components/navigazione";
 
 /** Guscio dell'app (solo dopo l'accesso): navigazione a 4 sezioni e contenuto. */
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-full flex-1 flex-col md:flex-row">
-      <Navigazione />
+      <Suspense fallback={<NavigazioneBase pathname={null} />}>
+        <Navigazione />
+      </Suspense>
       <main className="flex-1 px-5 pt-8 pb-28 md:px-10 md:pb-10">
         <div className="mx-auto w-full max-w-3xl">{children}</div>
       </main>

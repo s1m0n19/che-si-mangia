@@ -53,6 +53,8 @@ Moduli in `src/` (ARCHITETTURA §2), con dipendenze a senso unico:
 
 Moduli ancora vuoti (con il solo README): `import`, `export`.
 
+Pagine con dati: il contenuto che legge il database sta in un componente async dentro `<Suspense>` e comincia con `await connection()` e `richiediSessione()`. La navigazione legge `usePathname()`, quindi nel layout è racchiusa in `<Suspense>` (con `NavigazioneBase` come segnaposto): senza, le route con parametri non passano la build.
+
 Ingredienti: tabelle `ingredient_family` (con categoria), `ingredient_variant` (proprietà nullabili = eredita dalla famiglia), `ingredient_synonym`; schema dell'elenco e regole in `domain/ingredienti.ts`. L'elenco iniziale è la migrazione di dati `0003_elenco_ingredienti.sql`, generata da `scripts/elenco-ingredienti/` a partire da `elenco-finale.json` [D89]: per modificarlo in seguito servono nuove migrazioni (o, dalla fase 2, l'interfaccia), non la riscrittura della 0003.
 
 Ricette: tabelle `recipe`, `recipe_ingredient` (ogni riga punta a una variante; vincolo "quantità + unità oppure quantità a testo"), `recipe_step`, `tag`, `recipe_tag`. Portata, unità e origine sono `text` con vincoli `check` costruiti dalle costanti di `domain/`: aggiungere un valore richiede una migrazione. La conversione `Ricetta` ↔ archivio (pulizia, risoluzione dei nomi in varianti con `indiceVarianti`) sta in `domain/archivio.ts`.
