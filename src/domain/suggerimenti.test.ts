@@ -53,3 +53,13 @@ describe("suggerisciIngredienti", () => {
     expect(suggerisciIngredienti(elenco, "o", 2)).toHaveLength(2);
   });
 });
+
+describe("nomiRiconosciuti", () => {
+  it("comprende nomi e sinonimi, senza accenti né maiuscole", async () => {
+    const { nomiRiconosciuti } = await import("./suggerimenti");
+    const nomi = nomiRiconosciuti(elenco);
+    expect(nomi.has("pomodori")).toBe(true);
+    expect(nomi.has("parmigiano-reggiano")).toBe(true);
+    expect(nomi.has("pecorino sardo")).toBe(false);
+  });
+});

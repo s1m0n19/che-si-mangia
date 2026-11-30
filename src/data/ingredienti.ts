@@ -4,25 +4,13 @@
 import "server-only";
 import { sql } from "drizzle-orm";
 import { indiceVarianti } from "@/domain/archivio";
-import type { Proprieta } from "@/domain/ingredienti";
 import { nomeIngrediente, problemiNuovoIngrediente, proprietaDaSalvare, type NuovoIngrediente } from "@/domain/nuovo-ingrediente";
-import type { VoceIngrediente } from "@/domain/suggerimenti";
+import type { ElencoPerRevisione, FamigliaPerRevisione, VoceIngrediente } from "@/domain/suggerimenti";
 import { normalizzaNome } from "@/domain/testo";
 import { db } from "./db";
 import { ingredientFamily, ingredientSynonym, ingredientVariant } from "./schema";
 
-export interface FamigliaPerRevisione {
-  id: number;
-  nome: string;
-  categoria: string;
-  proprieta: Record<Proprieta, boolean>;
-}
-
-/** Quanto serve alla revisione: le varianti per l'autocompletamento e le famiglie per classificare. */
-export interface ElencoPerRevisione {
-  voci: VoceIngrediente[];
-  famiglie: FamigliaPerRevisione[];
-}
+export type { ElencoPerRevisione, FamigliaPerRevisione };
 
 async function leggiTutto() {
   const [famiglie, varianti, sinonimi] = await Promise.all([

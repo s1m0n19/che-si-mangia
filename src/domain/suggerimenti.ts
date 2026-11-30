@@ -3,6 +3,7 @@
  * varianti e nei loro sinonimi; a parità di corrispondenza vengono prima i più usati.
  * Gira nel browser sull'elenco completo (poche centinaia di voci).
  */
+import type { Proprieta } from "./ingredienti";
 import { normalizzaNome } from "./testo";
 
 export interface VoceIngrediente {
@@ -13,6 +14,19 @@ export interface VoceIngrediente {
   /** Quante ricette lo usano (contatore_uso). */
   usi: number;
   sinonimi: string[];
+}
+
+export interface FamigliaPerRevisione {
+  id: number;
+  nome: string;
+  categoria: string;
+  proprieta: Record<Proprieta, boolean>;
+}
+
+/** Quanto serve alla revisione: le varianti per l'autocompletamento e le famiglie per classificare. */
+export interface ElencoPerRevisione {
+  voci: VoceIngrediente[];
+  famiglie: FamigliaPerRevisione[];
 }
 
 export interface Suggerimento {
@@ -73,4 +87,19 @@ export function suggerisciIngredienti(elenco: VoceIngrediente[], testo: string, 
       a.nome.localeCompare(b.nome, "it"),
   );
   return trovati.slice(0, massimo).map(({ punteggio, ...s }) => (void punteggio, s));
+}
+
+/**
+ * Nomi normalizzati che il server riconosce al salvataggio (come `indiceVarianti`):
+ * nomi e sinonimi delle varianti, e nomi delle famiglie che hanno la variante generica.
+ */
+export function nomiRiconosciuti(elenco: VoceIngrediente[]): Set<string> {
+  const nomi = new Set<string>();
+  for (const v of elenco) {
+    const n = normalizzaNome(v.nome);
+    nomi.add(n);
+    for (const s of v.sinonimi) nomi.add(normalizzaNome(s));
+    if (n === normalizzaNome(v.famiglia)) nomi.add(n);
+  }
+  return nomi;
 }

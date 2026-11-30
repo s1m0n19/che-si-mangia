@@ -27,8 +27,9 @@ export function problemiRicetta(r: Ricetta): string[] {
   const p: string[] = [];
   if (vuoto(r.titolo)) p.push("titolo mancante");
   if (!(r.porzioni >= 1)) p.push("porzioni non valide (almeno 1)");
-  if (r.tempoPreparazioneMin !== null && r.tempoPreparazioneMin < 0) p.push("tempo di preparazione negativo");
-  if (r.tempoCotturaMin !== null && r.tempoCotturaMin < 0) p.push("tempo di cottura negativo");
+  const minutiValidi = (t: number | null) => t === null || (Number.isInteger(t) && t >= 0);
+  if (!minutiValidi(r.tempoPreparazioneMin)) p.push("tempo di preparazione non valido");
+  if (!minutiValidi(r.tempoCotturaMin)) p.push("tempo di cottura non valido");
 
   if (r.ingredienti.length === 0) p.push("nessun ingrediente");
   r.ingredienti.forEach((riga, i) => p.push(...problemiRiga(riga, i + 1)));

@@ -61,7 +61,7 @@ Scritture composte: il driver `neon-http` non supporta `db.transaction`; si usa 
 
 Gli schemi Zod in `domain/ricetta.ts` sono inviati ai fornitori come formato obbligatorio della risposta: usare `z.strictObject`, campi sempre presenti con `.nullable()` (mai `.optional()`), nessun vincolo di contenuto nello schema; le regole vanno in `domain/regole.ts`.
 
-Pagine: quelle protette stanno nel gruppo `src/app/(app)/` (con la navigazione nel suo layout); `src/app/accesso/` è fuori dal gruppo. Il database usa `casing: "snake_case"`: proprietà camelCase in TypeScript, colonne snake_case in SQL.
+Pagine: quelle protette stanno nel gruppo `src/app/(app)/` (con la navigazione nel suo layout); le schermate a tutto schermo senza navigazione (revisione: `/aggiungi/manuale`, `/ricette/[id]/modifica`) nel gruppo `src/app/(revisione)/`; `src/app/accesso/` è fuori dai gruppi. La revisione è il componente `components/revisione/Revisione` (modello del modulo e conversioni in `domain/revisione.ts`), da riusare precompilato nelle fasi 5 e 6. Nei componenti non usare le chiavi delle righe (`nuovaChiave`) come `id` HTML: differiscono tra server e browser, usare `useId`. Il database usa `casing: "snake_case"`: proprietà camelCase in TypeScript, colonne snake_case in SQL.
 
 Ricerca per ingredienti e ricalcolo delle porzioni girano **nel browser** su una copia locale dei dati; il server legge e scrive e chiama l'IA (ARCHITETTURA §4).
 
