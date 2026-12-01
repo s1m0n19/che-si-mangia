@@ -32,6 +32,7 @@ npm run db:studio      # esplora il database
 npx tsx scripts/prova-ia/fumo.ts  # chiamata reale a entrambi i fornitori IA (costa qualche centesimo)
 npx tsx scripts/prova-ia/esegui-prova.ts  # ripete la prova completa di fase 0b (~1,5 $; risultati in scripts/prova-ia/risultati/, escluso da git)
 npm run icone          # rigenera le icone PWA provvisorie (scripts/genera-icone.mjs)
+npx tsx --conditions=react-server scripts/esempi/carica-esempi.ts [--scrivi]  # 10 ricette di esempio dalla prova 0b, SOLO nel ramo dev (senza --scrivi è una prova)
 ```
 
 I componenti shadcn/ui si aggiungono con `npx shadcn@latest add <nome>` (stile `base-nova`, basato su Base UI, non Radix).
