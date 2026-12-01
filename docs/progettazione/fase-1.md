@@ -51,4 +51,9 @@ Scelte tecniche (Claude):
 - Build, lint e test verdi; pubblicato in produzione
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-11-29: tavole "Fase 1 · Revisione ricetta") · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [x] 6 · [x] 7 · [ ] 8
+- [x] 1 (mockup approvato il 2026-11-29: tavole "Fase 1 · Revisione ricetta") · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [x] 6 · [x] 7 · [x] 8
+
+## Esito (2026-12-01)
+- Passi 1–8 completati; pubblicato in produzione (archivio vuoto). Collaudo dell'utente sul ramo `dev`: giro completo approvato.
+- Caricando le ricette di esempio sono emerse lacune nell'elenco ingredienti: migrazione `0005_elenco_integrazioni` (10 varianti, 2 famiglie nuove — bicarbonato, acqua tra i condimenti —, 27 sinonimi), approvata dall'utente.
+- Piccole differenze dal mockup decise in costruzione: "a parole…" come voce dell'elenco delle unità al posto della spunta; portata a pulsanti anche su tablet; "Togli gruppo" sposta le righe nel gruppo vicino.

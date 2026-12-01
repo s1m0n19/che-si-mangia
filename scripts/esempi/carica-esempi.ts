@@ -19,29 +19,16 @@ import type { RicettaStrutturata } from "../../src/domain/ricetta";
 config({ path: ".env.local", quiet: true });
 const scrivi = process.argv.includes("--scrivi");
 
-/** Nome scritto dall'IA → variante già nell'elenco con un altro nome. */
+/** Nome scritto dall'IA → variante già nell'elenco con un altro nome (gli altri li copre la migrazione 0005). */
 const RICOLLEGA: Record<string, string> = {
   "farina di frumento per tutti gli usi": "farina",
-  "burro non salato": "burro",
-  "zucchero di canna bruno": "zucchero di canna",
-  "goccia di cioccolato semifondente": "goccia di cioccolato",
-  "lievito in polvere per dolci": "lievito per dolci",
-  "giardiniera sott’olio": "giardiniera",
-  "tonno in scatola": "tonno",
 };
 
-/** Ingredienti davvero assenti: famiglia esistente (per nome) o nuova (con categoria). */
-const CREA: Record<string, { famiglia: string } | { categoria: Categoria }> = {
-  "scorza di limone": { famiglia: "limone" },
-  maccheroni: { famiglia: "pasta" },
-  "ricotta salata": { famiglia: "ricotta" },
-  tuorlo: { famiglia: "uovo" },
-  latticello: { famiglia: "latte" },
-  "riso parboiled": { famiglia: "riso" },
-  "marmellata di albicocche": { famiglia: "marmellata" },
-  acqua: { categoria: "Oli, grassi, aceti e condimenti" },
-  "bicarbonato di sodio": { categoria: "Dolci e pasticceria" },
-};
+/**
+ * Ingredienti assenti dall'elenco: famiglia esistente (per nome) o nuova (con categoria).
+ * Vuoto da quando la migrazione 0005 ha aggiunto quelli emersi dalle ricette di esempio.
+ */
+const CREA: Record<string, { famiglia: string } | { categoria: Categoria }> = {};
 
 async function main() {
   const { creaIngrediente, caricaIndiceVarianti, elencoPerRevisione } = await import("../../src/data/ingredienti");
