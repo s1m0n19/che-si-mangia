@@ -43,6 +43,13 @@
       "when": 1796132546494,
       "tag": "0005_elenco_integrazioni",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796202371106,
+      "tag": "0006_base_fissa",
+      "breakpoints": true
     }
   ]
 }

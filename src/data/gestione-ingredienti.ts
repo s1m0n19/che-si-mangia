@@ -21,7 +21,7 @@ import {
   type ModificaVariante,
 } from "@/domain/gestione-ingredienti";
 import { db } from "./db";
-import { ingredientFamily, ingredientSynonym, ingredientVariant, recipe, recipeIngredient } from "./schema";
+import { ingredientFamily, ingredientSynonym, ingredientVariant, pantryStaple, recipe, recipeIngredient } from "./schema";
 
 export type Esito<T = object> = ({ ok: true } & T) | { ok: false; problemi: string[] };
 
@@ -154,7 +154,10 @@ export async function unisciVarianti(daId: number, inId: number): Promise<Esito<
   const esito = unione(daId, inId, await datiElenco());
   if (!esito.ok) return esito;
   const { nuoviSinonimi, ricette } = esito.effetti;
+  // Se il doppione era nella base fissa, al suo posto entra l'ingrediente che resta [D92].
+  const inBase = (await db.select({ id: pantryStaple.id }).from(pantryStaple).where(eq(pantryStaple.variantId, daId))).length > 0;
   await db.batch([
+    ...(inBase ? [db.insert(pantryStaple).values({ variantId: inId }).onConflictDoNothing()] : []),
     db.update(recipeIngredient).set({ variantId: inId }).where(eq(recipeIngredient.variantId, daId)),
     db.delete(ingredientSynonym).where(eq(ingredientSynonym.variantId, daId)),
     db.delete(ingredientVariant).where(eq(ingredientVariant.id, daId)),
