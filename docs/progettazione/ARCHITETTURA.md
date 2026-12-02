@@ -88,7 +88,7 @@ I 14 allergeni UE (Evoluzione) si aggiungeranno come ulteriori colonne o come ta
 ### 3.3 Impostazioni e stato
 | Tabella | Contenuto |
 |---|---|
-| `pantry_staple` | Base fissa: elenco di variant_id o family_id [D37] |
+| `pantry_staple` | Base fissa: elenco di variant_id; la variante generica vale per tutta la famiglia [D37, D92] |
 | `settings` | Riga unica: testo sullo stile di cucina, tetto di spesa IA (3 €) [D59], data ultimo export (per il promemoria) |
 | `cooking_state` | recipe_id, giorno, porzioni scelte, ingredienti spuntati, passaggi spuntati [D31]. Valido solo per il giorno corrente |
 | `ai_idea` | Idee e ricette generate e non salvate, parametri della richiesta, creata_il; eliminate dopo 7 giorni [D56] |

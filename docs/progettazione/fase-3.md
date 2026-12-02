@@ -48,4 +48,9 @@ Scelte tecniche (Claude):
 - Build, lint e test verdi; pubblicato in produzione
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-02: tavole "Fase 3 · Ricerca per ingredienti"; regole D91, D92) · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [ ] 6
+- [x] 1 (mockup approvato il 2026-12-02: tavole "Fase 3 · Ricerca per ingredienti"; regole D91, D92) · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [x] 6
+
+## Esito (2026-12-02)
+- Passi 1–6 completati; collaudo dell'utente sul ramo `dev` superato; pubblicato in produzione con la migrazione 0006 (base fissa e proposta iniziale).
+- Decisioni nuove: D91 (riga generica coperta da qualsiasi variante, senza avviso), D92 (base fissa fatta di varianti, proposta di 15 basi).
+- Scelte prese in costruzione: con il filtro tempo attivo le ricette senza tempo non compaiono; un ingrediente escluso ma facoltativo si omette ("ometti: …") come per le restrizioni; sotto i 5 g/ml l'arrotondamento va all'intero; i risultati compaiono dopo il primo ingrediente scritto.

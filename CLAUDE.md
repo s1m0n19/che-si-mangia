@@ -67,7 +67,7 @@ Gli schemi Zod in `domain/ricetta.ts` sono inviati ai fornitori come formato obb
 
 Pagine: quelle protette stanno nel gruppo `src/app/(app)/` (con la navigazione nel suo layout); le schermate a tutto schermo senza navigazione (revisione: `/aggiungi/manuale`, `/ricette/[id]/modifica`) nel gruppo `src/app/(revisione)/`; `src/app/accesso/` è fuori dai gruppi. La revisione è il componente `components/revisione/Revisione` (modello del modulo e conversioni in `domain/revisione.ts`), da riusare precompilato nelle fasi 5 e 6. Nei componenti non usare le chiavi delle righe (`nuovaChiave`) come `id` HTML: differiscono tra server e browser, usare `useId`. Il database usa `casing: "snake_case"`: proprietà camelCase in TypeScript, colonne snake_case in SQL.
 
-Ricerca per ingredienti e ricalcolo delle porzioni girano **nel browser** su una copia locale dei dati; il server legge e scrive e chiama l'IA (ARCHITETTURA §4).
+Ricerca per ingredienti e ricalcolo delle porzioni girano **nel browser** su una copia locale dei dati; il server legge e scrive e chiama l'IA (ARCHITETTURA §4). La ricerca è `domain/ricerca.ts` (§11, con D91: riga generica coperta da qualsiasi variante) e il ricalcolo `domain/porzioni.ts`; la copia dei dati la prepara `data/ricerca.ts` e la usa `components/ricerca/cosa-cucino.tsx` (`/cosa-cucino`), che ricorda la ricerca in `localStorage` per la giornata. Base fissa: tabella `pantry_staple` (solo varianti; la generica vale per la famiglia, D92), proposta iniziale nella migrazione 0006, pagina `/impostazioni/base-fissa`.
 
 ## Stile e interfaccia
 
