@@ -97,6 +97,8 @@ I suggerimenti di Claude **non** sono requisiti finché non compaiono in "Confer
 | D88 | Fornitore IA predefinito: **OpenAI `gpt-6.2-sol`**, scelto dall'utente pur con esito della prova via API favorevole a Claude Sonnet 5.5 (parità sulla griglia, preferenze 9 a 4 e strutturazione 1 vs 6 correzioni per Claude). Fornitore e modello cambiabili in ogni momento senza modifiche al codice (variabili `AI_FORNITORE`, `AI_MODELLO`); l'adattatore mantiene entrambe le implementazioni. Chiude Q-02 | Fase 0b |
 | D89 | Elenco ingredienti: categoria registrata sulla famiglia (16 categorie); ogni famiglia ha una variante generica con lo stesso nome; sinonimi legati alle varianti; elenco iniziale caricato come migrazione di dati versionata (237 famiglie, 485 varianti, 731 sinonimi) | Fase 0c |
 | D90 | Classificazione (integra D86–D87): i formaggi non sono mai carne/pesce (ammessi per "vegetariano"); pecorino senza lattosio; salumi senza lattosio tranne prosciutto cotto e affettati di pollo e tacchino; pangrattato senza lattosio | Fase 0c |
+| D91 | Ricerca: una riga che chiede la variante generica di una famiglia ("olio", "pomodoro") è coperta senza avviso da qualsiasi variante disponibile di quella famiglia; l'avviso "variante diversa" resta per le righe che chiedono una variante precisa (integra SPEC §11.2) | Fase 3 |
+| D92 | Base fissa: registra solo varianti; la variante generica vale per tutta la famiglia. Proposta iniziale di 15 basi (olio extravergine, olio di semi, sale, pepe nero, aglio, cipolla, farina 00, zucchero, pasta, riso, aceto, dado vegetale, passata di pomodoro, pangrattato, origano), modificabile in Impostazioni | Fase 3 |
 
 ## 🟡 Preferenze espresse (non definitive)
 

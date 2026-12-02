@@ -1,6 +1,6 @@
 # Che si mangia? — Specifiche funzionali
 
-> **Versione** 1.5 · **Data** 2026-11-27 · **Stato**: sviluppo avviato (fasi 0 e 0b completate); nessuna questione aperta di progettazione
+> **Versione** 1.6 · **Data** 2026-12-02 · **Stato**: sviluppo avviato (fasi 0–2 completate); nessuna questione aperta di progettazione
 >
 > Fonti: `docs/esplorazione/01…09-*.md` (dettaglio di ogni fase), `docs/esplorazione/DECISIONI.md` (registro delle decisioni) e `docs/verifiche/01-verifiche-preliminari.md` (costi IA, hosting, schermo sempre acceso).
 >
@@ -10,6 +10,8 @@
 >
 > **Novità v1.3**: architettura approvata (`docs/progettazione/ARCHITETTURA.md` v1.0): chiuse Q-01 (Next.js, Better Auth, Drizzle, Tailwind) e Q-06 (export JSON versionato). Q-02 ora prevede un confronto Claude vs OpenAI sull'affidabilità culinaria (`docs/progettazione/kit-prova-ia.md`).
 > **Novità v1.4**: struttura della ricetta precisata in vista dell'IA (D82–D85): pezzi con nome tra le unità, gruppi di ingredienti facoltativi, nota di preparazione per riga, note della ricetta.
+> **Novità v1.6**: ricetta che chiede la variante generica coperta da qualsiasi variante della famiglia (§11.2, D91); base fissa fatta di varianti, con proposta iniziale (D92).
+>
 > **Novità v1.5**: classificazione degli ingredienti (lattosio naturale, casi ambigui: D86–D87); chiusa Q-02, fornitore IA OpenAI cambiabile da configurazione [D88].
 > Mockup esplorativi: tavola "Che si mangia? – Confronto stili" (privata) — https://claude.ai/artifact/2gQt3xTAEEGKi2qbDF4X3D
 >
@@ -343,6 +345,8 @@ Una riga ingrediente con variante **V** (famiglia **F**) è **coperta** se:
 1. **V** è tra i disponibili, oppure
 2. l'utente ha dichiarato la famiglia **F** in forma generica (es. "pomodoro"), oppure
 3. è disponibile un'altra variante di **F**: la riga è coperta **con avviso** "variante diversa" (es. hai ciliegini, la ricetta chiede pelati) [D11].
+
+Se **V** è la variante generica di **F** (la ricetta dice solo "olio", "pomodoro"), qualsiasi variante disponibile di **F** la copre **senza avviso** [D91].
 
 ### 11.3 Classificazione dei risultati
 - Le righe **facoltative** non contano mai come mancanti.
