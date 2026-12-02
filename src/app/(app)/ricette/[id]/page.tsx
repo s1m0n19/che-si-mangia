@@ -9,10 +9,11 @@ import { EliminaRicetta } from "@/components/ricette/elimina-ricetta";
 import { SegnaAperta } from "@/components/ricette/segna-aperta";
 import { leggiRicetta } from "@/data/ricette";
 import { formattaMinuti, formattaPersone, formattaQuantita, NOMI_PORTATE } from "@/domain/formato";
+import { righePerPersone } from "@/domain/porzioni";
 import type { RigaIngrediente } from "@/domain/ricetta";
 
 /** Scheda in sola lettura [fase 1]; porzioni e modalità cucina arrivano con la fase 4. */
-export default function SchedaPage({ params }: PageProps<"/ricette/[id]">) {
+export default function SchedaPage({ params, searchParams }: PageProps<"/ricette/[id]">) {
   return (
     <div className="flex flex-col gap-6">
       <Link href="/ricette" className="-ml-2 flex min-h-11 w-fit items-center gap-1 px-2 text-base font-semibold text-primary">
@@ -20,15 +21,15 @@ export default function SchedaPage({ params }: PageProps<"/ricette/[id]">) {
         Ricette
       </Link>
       <Suspense fallback={<Caricamento />}>
-        <Scheda params={params} />
+        <Scheda params={params} searchParams={searchParams} />
       </Suspense>
     </div>
   );
 }
 
 /** Righe raggruppate in ordine, con il nome del gruppo (null = nessun gruppo) [D83]. */
-function perGruppo(righe: RigaIngrediente[]) {
-  const gruppi: { nome: string | null; righe: RigaIngrediente[] }[] = [];
+function perGruppo<R extends RigaIngrediente>(righe: R[]) {
+  const gruppi: { nome: string | null; righe: R[] }[] = [];
   for (const r of righe) {
     const ultimo = gruppi.at(-1);
     if (ultimo && ultimo.nome === r.gruppo) ultimo.righe.push(r);
@@ -37,7 +38,13 @@ function perGruppo(righe: RigaIngrediente[]) {
   return gruppi;
 }
 
-async function Scheda({ params }: { params: PageProps<"/ricette/[id]">["params"] }) {
+async function Scheda({
+  params,
+  searchParams,
+}: {
+  params: PageProps<"/ricette/[id]">["params"];
+  searchParams: PageProps<"/ricette/[id]">["searchParams"];
+}) {
   await connection();
   await richiediSessione();
   const id = Number((await params).id);
@@ -45,10 +52,15 @@ async function Scheda({ params }: { params: PageProps<"/ricette/[id]">["params"]
   const archiviata = await leggiRicetta(id);
   if (!archiviata) notFound();
   const { ricetta: r } = archiviata;
+  // Persone scelte nella ricerca: dosi ricalcolate con gli arrotondamenti da cucina [RF-24, §11.5].
+  const richieste = Number((await searchParams).persone);
+  const persone = Number.isInteger(richieste) && richieste >= 1 && richieste <= 99 ? richieste : r.porzioni;
+  const ricalcolata = persone !== r.porzioni;
+  const righe = righePerPersone(r.ingredienti, r.porzioni, persone);
 
   const dati = [
     NOMI_PORTATE[r.portata],
-    formattaPersone(r.porzioni),
+    formattaPersone(persone),
     r.tempoPreparazioneMin !== null ? `preparazione ${formattaMinuti(r.tempoPreparazioneMin)}` : null,
     r.tempoCotturaMin !== null ? `cottura ${formattaMinuti(r.tempoCotturaMin)}` : null,
   ].filter(Boolean);
@@ -85,13 +97,28 @@ async function Scheda({ params }: { params: PageProps<"/ricette/[id]">["params"]
         <h2 id="scheda-ingredienti" className="text-2xl font-medium">
           Ingredienti
         </h2>
-        {perGruppo(r.ingredienti).map((g, i) => (
+        {ricalcolata && (
+          <p className="-mt-1 text-sm text-muted-foreground">
+            Dosi per {formattaPersone(persone)}: la ricetta è per {formattaPersone(r.porzioni)}.{" "}
+            <Link href={`/ricette/${id}`} className="font-semibold text-primary underline-offset-4 hover:underline">
+              Dosi originali
+            </Link>
+          </p>
+        )}
+        {perGruppo(righe).map((g, i) => (
           <div key={i} className="flex flex-col gap-1">
             {g.nome && <h3 className="mt-2 font-heading text-lg text-primary italic">{g.nome}</h3>}
             <ul className="flex flex-col">
               {g.righe.map((riga, j) => (
                 <li key={j} className="flex gap-3 border-b border-dashed border-input py-2.5 text-[17px] last:border-b-0">
-                  <span className="w-24 shrink-0 font-semibold">{formattaQuantita(riga)}</span>
+                  <span className="w-24 shrink-0 font-semibold">
+                    {formattaQuantita(riga)}
+                    {riga.arrotondato && (
+                      <sup title="Arrotondato" className="ml-0.5 text-xs font-normal text-muted-foreground">
+                        ≈<span className="sr-only"> arrotondato</span>
+                      </sup>
+                    )}
+                  </span>
                   <span className="flex flex-1 flex-col">
                     <span>
                       {riga.ingrediente}
