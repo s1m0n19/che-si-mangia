@@ -46,4 +46,4 @@ Scelte tecniche (Claude):
 - Build, lint e test verdi; pubblicato in produzione
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-01: tavole "Fase 2 · Gestione ingredienti") · [x] 2 · [ ] 3 · [ ] 4 · [ ] 5
+- [x] 1 (mockup approvato il 2026-12-01: tavole "Fase 2 · Gestione ingredienti") · [x] 2 · [x] 3 · [ ] 4 · [ ] 5
