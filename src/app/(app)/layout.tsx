@@ -9,7 +9,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <Navigazione />
       </Suspense>
       <main className="flex-1 px-5 pt-8 pb-28 md:px-10 md:pb-10">
-        <div className="mx-auto w-full max-w-3xl">{children}</div>
+        <div className="mx-auto w-full max-w-3xl has-[[data-largo]]:max-w-6xl">{children}</div>
       </main>
     </div>
   );

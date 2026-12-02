@@ -134,3 +134,14 @@ describe("eliminazione", () => {
     expect(problemiEliminazioneFamiglia(3, dati)).toEqual([]);
   });
 });
+
+describe("vista dell'elenco", () => {
+  it("raggruppa per categoria nell'ordine stabilito, con la generica per prima", async () => {
+    const { vistaElenco } = await import("./gestione-ingredienti");
+    const v = vistaElenco(dati, { 1: 5 });
+    expect(v.map((c) => c.categoria)).toEqual(["Verdure e ortaggi", "Formaggi", "Oli, grassi, aceti e condimenti"]);
+    expect(v[0].famiglie[0]).toMatchObject({ nome: "pomodoro", usi: 5 });
+    expect(v[0].famiglie[0].varianti.map((x) => x.nome)).toEqual(["pomodoro", "pelati", "pelati in scatola", "sugo pronto"]);
+    expect(v[0].famiglie[0].varianti[0].generica).toBe(true);
+  });
+});

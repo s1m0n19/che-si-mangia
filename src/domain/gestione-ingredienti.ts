@@ -251,3 +251,58 @@ export function problemiEliminazioneFamiglia(famigliaId: number, d: DatiElenco):
     ? [`${usate.length === 1 ? "una sua variante è usata" : `${usate.length} sue varianti sono usate`} in ricette (${usate.map((v) => v.nome).join(", ")})`]
     : [];
 }
+
+// --- Vista dell'elenco (pagina Ingredienti) ---
+
+export interface VarianteVista {
+  id: number;
+  nome: string;
+  generica: boolean;
+  usi: number;
+}
+
+export interface FamigliaVista {
+  id: number;
+  nome: string;
+  usi: number;
+  /** La generica per prima, poi in ordine alfabetico. */
+  varianti: VarianteVista[];
+}
+
+export interface CategoriaVista {
+  categoria: string;
+  famiglie: FamigliaVista[];
+}
+
+/** Elenco per categoria (nell'ordine delle 16 categorie), famiglie in ordine alfabetico. */
+export function vistaElenco(d: DatiElenco, usiFamiglia: Record<number, number>): CategoriaVista[] {
+  const perNome = (a: { nome: string }, b: { nome: string }) => a.nome.localeCompare(b.nome, "it");
+  return CATEGORIE.map((categoria) => ({
+    categoria,
+    famiglie: d.famiglie
+      .filter((f) => f.categoria === categoria)
+      .sort(perNome)
+      .map((f) => ({
+        id: f.id,
+        nome: f.nome,
+        usi: usiFamiglia[f.id] ?? 0,
+        varianti: d.varianti
+          .filter((v) => v.familyId === f.id)
+          .map((v) => ({ id: v.id, nome: v.nome, generica: eGenerica(v, d.famiglie), usi: v.usi }))
+          .sort((a, b) => Number(b.generica) - Number(a.generica) || perNome(a, b)),
+      })),
+  })).filter((c) => c.famiglie.length > 0);
+}
+
+/** Voci per la ricerca (stessa forma dell'autocompletamento della revisione). */
+export function vociRicerca(d: DatiElenco) {
+  const famiglia = new Map(d.famiglie.map((f) => [f.id, f]));
+  return d.varianti.map((v) => ({
+    id: v.id,
+    nome: v.nome,
+    famiglia: famiglia.get(v.familyId)?.nome ?? "",
+    categoria: famiglia.get(v.familyId)?.categoria ?? "",
+    usi: v.usi,
+    sinonimi: d.sinonimi.filter((s) => s.variantId === v.id).map((s) => s.testo),
+  }));
+}

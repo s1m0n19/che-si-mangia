@@ -1,18 +1,70 @@
+import { Archive, ChevronRight, Download, PenLine, Sprout } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { richiediSessione } from "@/auth/sessione";
 import { Esci } from "@/components/esci";
-import { Segnaposto } from "@/components/segnaposto";
+import { datiElenco } from "@/data/gestione-ingredienti";
 
 export const metadata: Metadata = { title: "Impostazioni · Che si mangia?" };
 
+const IN_ARRIVO = [
+  { Icona: Archive, titolo: "Base fissa", descrizione: "Ciò che in casa c'è sempre", fase: "fase 3" },
+  { Icona: PenLine, titolo: "Stile di cucina e IA", descrizione: "Testo per l'IA, consumo del mese", fase: "fase 6" },
+  { Icona: Download, titolo: "Export e ripristino", descrizione: "Copia di sicurezza dell'archivio", fase: "fase 7" },
+] as const;
+
+/** Impostazioni [SPEC §6.7, §10.1]: le sezioni non ancora sviluppate mostrano la loro fase. */
 export default function ImpostazioniPage() {
   return (
-    <div className="flex flex-col gap-8">
-      <Segnaposto
-        titolo="Impostazioni"
-        descrizione="Base fissa, restrizioni, preferenze ed esportazione dei dati."
-        fase="fase 2"
-      />
-      <Esci />
+    <div className="flex flex-col gap-7">
+      <header className="flex flex-col gap-1.5">
+        <p className="text-[13px] tracking-[0.14em] text-muted-foreground uppercase">Che si mangia?</p>
+        <h1 className="text-4xl leading-tight font-semibold">Impostazioni</h1>
+      </header>
+
+      <nav aria-label="Impostazioni" className="flex flex-col overflow-hidden rounded-2xl border bg-card">
+        <Link href="/impostazioni/ingredienti" className="flex min-h-16 items-center gap-3.5 border-b px-4 py-3.5 hover:bg-secondary/50">
+          <Sprout aria-hidden className="size-6 shrink-0 text-primary" strokeWidth={1.8} />
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-heading text-[19px] font-semibold">Ingredienti</span>
+            <span className="text-sm text-muted-foreground">
+              <Suspense fallback="Famiglie, varianti, sinonimi e proprietà">
+                <Conteggi />
+              </Suspense>
+            </span>
+          </span>
+          <ChevronRight aria-hidden className="size-5 text-muted-foreground" />
+        </Link>
+        {IN_ARRIVO.map(({ Icona, titolo, descrizione, fase }, i) => (
+          <div key={titolo} className={`flex min-h-16 items-center gap-3.5 px-4 py-3.5 text-muted-foreground ${i < IN_ARRIVO.length - 1 ? "border-b" : ""}`}>
+            <Icona aria-hidden className="size-6 shrink-0" strokeWidth={1.8} />
+            <span className="flex flex-1 flex-col gap-0.5">
+              <span className="font-heading text-[19px] text-foreground/75">{titolo}</span>
+              <span className="text-sm">{descrizione}</span>
+            </span>
+            <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[13px] font-semibold">{fase}</span>
+          </div>
+        ))}
+      </nav>
+
+      <section aria-labelledby="account" className="flex flex-col gap-2">
+        <h2 id="account" className="text-xl font-medium">
+          Account
+        </h2>
+        <div className="flex items-center gap-3 rounded-2xl border bg-card px-4 py-3.5">
+          <span className="flex-1 text-[15px] text-muted-foreground">Accesso con Google</span>
+          <Esci />
+        </div>
+      </section>
     </div>
   );
+}
+
+async function Conteggi() {
+  await connection();
+  await richiediSessione();
+  const d = await datiElenco();
+  return `${d.famiglie.length} famiglie · ${d.varianti.length} varianti · ${d.sinonimi.length} sinonimi`;
 }

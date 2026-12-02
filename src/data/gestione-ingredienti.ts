@@ -61,6 +61,16 @@ export async function datiElenco(): Promise<DatiElenco> {
   };
 }
 
+/** Ricette (distinte) che usano almeno una variante di ciascuna famiglia. */
+export async function usiPerFamiglia(): Promise<Record<number, number>> {
+  const righe = await db
+    .select({ id: ingredientVariant.familyId, n: sql<number>`count(distinct ${recipeIngredient.recipeId})::int` })
+    .from(recipeIngredient)
+    .innerJoin(ingredientVariant, eq(ingredientVariant.id, recipeIngredient.variantId))
+    .groupBy(ingredientVariant.familyId);
+  return Object.fromEntries(righe.map((r) => [r.id, r.n]));
+}
+
 /** Ricette che usano una variante, per la scheda. */
 export async function ricetteConVariante(variantId: number): Promise<{ id: number; titolo: string }[]> {
   return db
