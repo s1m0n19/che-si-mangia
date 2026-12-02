@@ -46,4 +46,8 @@ Scelte tecniche (Claude):
 - Build, lint e test verdi; pubblicato in produzione
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-01: tavole "Fase 2 · Gestione ingredienti") · [x] 2 · [x] 3 · [x] 4 · [ ] 5
+- [x] 1 (mockup approvato il 2026-12-01: tavole "Fase 2 · Gestione ingredienti") · [x] 2 · [x] 3 · [x] 4 · [x] 5
+
+## Esito (2026-12-02)
+- Passi 1–5 completati; collaudo dell'utente sul ramo `dev` superato; pubblicato in produzione.
+- Scelte prese in costruzione: salvataggio esplicito ("Salva modifiche") nelle schede, così il cambio di una proprietà di famiglia passa sempre dall'avviso sulle varianti che la ereditano; su telefono le varianti compaiono come etichette sotto la famiglia; da schermo grande elenco e scheda affiancati.
