@@ -1,9 +1,10 @@
 /**
  * Impostazioni e stato (ARCHITETTURA §3.3).
  */
-import { relations } from "drizzle-orm";
-import { integer, pgTable, serial, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { relations, sql } from "drizzle-orm";
+import { date, index, integer, pgTable, serial, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 import { ingredientVariant } from "./ingredienti";
+import { recipe } from "./ricette";
 
 /**
  * Base fissa [D37, D92]: ciò che in casa c'è sempre. Solo varianti: la variante generica
@@ -23,4 +24,28 @@ export const pantryStaple = pgTable(
 
 export const pantryStapleRelations = relations(pantryStaple, ({ one }) => ({
   variante: one(ingredientVariant, { fields: [pantryStaple.variantId], references: [ingredientVariant.id] }),
+}));
+
+/**
+ * Stato di cottura del giorno [D31, RF-45]: persone e spunte (per posizione) di una ricetta in modalità cucina.
+ * Una riga per ricetta e giorno (fuso di Roma); le righe dei giorni passati non contano e si puliscono.
+ */
+export const cookingState = pgTable(
+  "cooking_state",
+  {
+    id: serial().primaryKey(),
+    recipeId: integer()
+      .notNull()
+      .references(() => recipe.id, { onDelete: "cascade" }),
+    giorno: date({ mode: "string" }).notNull(),
+    persone: integer().notNull(),
+    ingredientiSpuntati: integer().array().notNull().default(sql`'{}'::integer[]`),
+    passaggiSpuntati: integer().array().notNull().default(sql`'{}'::integer[]`),
+    aggiornatoIl: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex("cooking_state_ricetta_giorno_uq").on(t.recipeId, t.giorno), index("cooking_state_giorno_idx").on(t.giorno)],
+);
+
+export const cookingStateRelations = relations(cookingState, ({ one }) => ({
+  ricetta: one(recipe, { fields: [cookingState.recipeId], references: [recipe.id] }),
 }));

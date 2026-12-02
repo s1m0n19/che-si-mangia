@@ -12,7 +12,7 @@ import type { Portata, Ricetta, Unita } from "@/domain/ricetta";
 import { normalizzaNome } from "@/domain/testo";
 import { db } from "./db";
 import { caricaIndiceVarianti } from "./ingredienti";
-import { ingredientVariant, recipe, recipeIngredient, recipeStep, recipeTag, tag } from "./schema";
+import { cookingState, ingredientVariant, recipe, recipeIngredient, recipeStep, recipeTag, tag } from "./schema";
 
 export type ModoSalvataggio =
   | { tipo: "nuova"; origine: Origine; linkOrigine: string | null; ricettaDiPartenzaId: number | null }
@@ -112,6 +112,8 @@ export async function salvaRicetta(dati: Ricetta, modo: ModoSalvataggio): Promis
           db.delete(recipeIngredient).where(eq(recipeIngredient.recipeId, id)),
           db.delete(recipeStep).where(eq(recipeStep.recipeId, id)),
           db.delete(recipeTag).where(eq(recipeTag.recipeId, id)),
+          // Le spunte di oggi si riferiscono alle posizioni di prima: lo stato di cottura si azzera.
+          db.delete(cookingState).where(eq(cookingState.recipeId, id)),
         ] as const)
       : ([
           db.insert(recipe).values({

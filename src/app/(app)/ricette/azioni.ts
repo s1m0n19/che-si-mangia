@@ -7,6 +7,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { richiediSessione } from "@/auth/sessione";
+import { salvaStatoCottura } from "@/data/cucina";
 import { creaIngrediente, type EsitoNuovoIngrediente } from "@/data/ingredienti";
 import { eliminaRicetta, impostaPreferito, salvaRicetta, segnaAperta, type EsitoSalvataggio } from "@/data/ricette";
 import { ORIGINI } from "@/domain/archivio";
@@ -63,4 +64,19 @@ export async function creaIngredienteAzione(dati: unknown): Promise<EsitoNuovoIn
   const n = NuovoIngrediente.safeParse(dati);
   if (!n.success) return { ok: false, problemi: ["dati non validi"] };
   return creaIngrediente(n.data);
+}
+
+const StatoCottura = z.object({
+  persone: z.number().int().min(1).max(99),
+  ingredientiSpuntati: z.array(z.number().int().min(0)).max(200),
+  passaggiSpuntati: z.array(z.number().int().min(0)).max(200),
+});
+
+/** Apre o aggiorna lo stato di cottura di oggi ("In corso oggi") [RF-45]. Non ricarica la pagina. */
+export async function salvaStatoCotturaAzione(id: unknown, stato: unknown): Promise<boolean> {
+  await richiediSessione();
+  const i = Id.safeParse(id);
+  const s = StatoCottura.safeParse(stato);
+  if (!i.success || !s.success) return false;
+  return salvaStatoCottura(i.data, s.data);
 }
