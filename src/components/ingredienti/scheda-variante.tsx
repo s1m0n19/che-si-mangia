@@ -3,7 +3,7 @@
 import { ArrowRight, ChevronLeft, GitMerge, Trash2, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useMemo, useState, useTransition } from "react";
 import {
   eliminaVarianteAzione,
   salvaVarianteAzione,
@@ -11,6 +11,7 @@ import {
   unisciVariantiAzione,
 } from "@/app/(app)/impostazioni/ingredienti/azioni";
 import { Conferma } from "@/components/conferma";
+import { Foglio } from "@/components/foglio";
 import { campo, etichetta } from "@/components/revisione/stili";
 import {
   eGenerica,
@@ -266,33 +267,6 @@ export function SchedaVariante({
         />
       )}
     </article>
-  );
-}
-
-/** Foglio dal basso su telefono, finestra centrata da tablet in su. */
-function Foglio({ titolo, sopra, children, onChiudi }: { titolo: string; sopra: string; children: React.ReactNode; onChiudi: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    ref.current?.showModal();
-  }, []);
-  return (
-    <dialog
-      ref={ref}
-      aria-labelledby="foglio-titolo"
-      onClose={onChiudi}
-      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none rounded-t-3xl bg-card p-0 text-foreground shadow-2xl backdrop:bg-foreground/45 md:m-auto md:max-w-lg md:rounded-3xl"
-    >
-      <div className="flex flex-col gap-4 px-5 pt-2.5 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:p-6">
-        <span aria-hidden className="h-1.5 w-10 self-center rounded-full bg-input md:hidden" />
-        <header className="flex flex-col gap-0.5">
-          <p className="text-[13px] tracking-[0.12em] text-muted-foreground uppercase">{sopra}</p>
-          <h2 id="foglio-titolo" className="text-2xl font-semibold">
-            {titolo}
-          </h2>
-        </header>
-        {children}
-      </div>
-    </dialog>
   );
 }
 
