@@ -51,4 +51,8 @@ Scelte tecniche (Claude):
 - Build, lint e test verdi; pubblicato in produzione
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-02: tavole "Fase 4 · Pagina ricetta e modalità cucina") · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [ ] 6
+- [x] 1 (mockup approvato il 2026-12-02: tavole "Fase 4 · Pagina ricetta e modalità cucina") · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [x] 6
+
+## Esito (2026-12-03)
+- Passi 1–6 completati; collaudo dell'utente in locale superato; pubblicato in produzione con la migrazione 0007 (`cooking_state`). Le prove su due dispositivi (CA-12) e dello schermo acceso su telefono reale (CA-13) si fanno in produzione.
+- Scelte prese in costruzione: in modalità cucina sul telefono gli ingredienti stanno sopra i passaggi in un'unica pagina; il facoltativo da omettere non ha casella; le persone della pagina ricetta partono da quelle della ricerca, poi da quelle della cottura di oggi, poi dalla ricetta; "Esci" riporta alla pagina ricetta con le stesse persone.
