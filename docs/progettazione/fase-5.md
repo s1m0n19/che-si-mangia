@@ -49,4 +49,10 @@ Scelte tecniche (Claude):
 - Build, lint e test verdi; chiavi IA configurate; pubblicato in produzione
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-03: tavole "Fase 5 · Inserimento da testo e da link"; D93–D95) · [x] 2 · [x] 3 · [x] 4 · [ ] 5 · [ ] 6
+- [x] 1 (mockup approvato il 2026-12-03: tavole "Fase 5 · Inserimento da testo e da link"; D93–D95) · [x] 2 · [x] 3 · [x] 4 · [x] 5 · [x] 6
+
+## Esito (2026-12-03)
+- Passi 1–6 completati; chiavi IA configurate su Vercel dall'utente; pubblicato in produzione.
+- Decisioni nuove: D93 (tetto anticipato), D94 (IA anche sui dati schema.org, CA-09 aggiornato), D95 (riepilogo degli ingredienti nuovi), D96 (link dei social: tentativo e istruzioni; "da foto o screenshot" tra le proposte future).
+- Prove reali in sviluppo: testo (paccheri alla 'nduja, 25 s, 2 proposte di ingredienti nuovi) e link (carbonara di GialloZafferano, 23 s, passaggi ripuliti); spesa complessiva sotto i 5 centesimi.
+- Correzioni emerse: apostrofo tipografico uniformato nei nomi; conversione senza IA anche con la quantità in fondo alla riga; riquadri a tutta larghezza della revisione spostati sopra la griglia (su tablet sparivano, anche nella fase 1).
