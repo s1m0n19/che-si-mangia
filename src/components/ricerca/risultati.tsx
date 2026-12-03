@@ -4,13 +4,15 @@ import { ArrowLeftRight, Check, Heart, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { formattaMinuti, NOMI_PORTATE } from "@/domain/formato";
 import { NOMI_RESTRIZIONI, type Esito, type Restrizione, type Risultato } from "@/domain/ricerca";
+import { AVVISO_ETICHETTE as AVVISO_SICUREZZA } from "@/components/ricette/corpo-ricetta";
 import { cn } from "@/lib/utils";
-
-export const AVVISO_SICUREZZA = "Indicazione basata sugli ingredienti: verifica le etichette dei prodotti confezionati e le contaminazioni.";
 
 function Voce({ r, persone, restrizioni, ultima }: { r: Risultato; persone: number | null; restrizioni: Restrizione[]; ultima: boolean }) {
   const { ricetta } = r;
-  const href = `/ricette/${ricetta.id}${persone !== null ? `?persone=${persone}` : ""}`;
+  const parametri = new URLSearchParams({ da: "cerca" });
+  if (persone !== null) parametri.set("persone", String(persone));
+  if (restrizioni.length) parametri.set("senza", restrizioni.join(","));
+  const href = `/ricette/${ricetta.id}?${parametri}`;
   const omettiTesto = restrizioni.length ? `${restrizioni.map((x) => NOMI_RESTRIZIONI[x]).join(" e ")} se ometti: ` : "ometti: ";
   return (
     <li className={cn(!ultima && "border-b border-dashed border-input")}>

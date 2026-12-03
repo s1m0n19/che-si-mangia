@@ -7,6 +7,7 @@ import "server-only";
 import { desc, eq, inArray, sql } from "drizzle-orm";
 import { daArchivio, pulisciRicetta, versoArchivio, type Origine, type RigaLetta } from "@/domain/archivio";
 import { tempoTotale, type VoceArchivio } from "@/domain/filtri";
+import { proprietaEffettive, type Proprieta4 } from "@/domain/gestione-ingredienti";
 import { problemiRicetta } from "@/domain/regole";
 import type { Portata, Ricetta, Unita } from "@/domain/ricetta";
 import { normalizzaNome } from "@/domain/testo";
@@ -30,6 +31,8 @@ export interface RicettaArchiviata {
   ricettaDiPartenza: { id: number; titolo: string } | null;
   creataIl: Date;
   modificataIl: Date;
+  /** Proprietà effettive di ogni riga ingrediente, nello stesso ordine di `ricetta.ingredienti`. */
+  proprietaRighe: Proprieta4[];
   ricetta: Ricetta;
 }
 
@@ -183,14 +186,24 @@ export async function leggiRicetta(id: number): Promise<RicettaArchiviata | null
   const r = await db.query.recipe.findFirst({
     where: eq(recipe.id, id),
     with: {
-      ingredienti: { with: { variante: { columns: { nome: true } } } },
+      ingredienti: {
+        with: {
+          variante: {
+            columns: { nome: true, glutine: true, lattosio: true, carnePesce: true, origineAnimale: true },
+            with: { famiglia: { columns: { glutine: true, lattosio: true, carnePesce: true, origineAnimale: true } } },
+          },
+        },
+      },
       passaggi: true,
       tag: { with: { tag: { columns: { nome: true } } } },
       ricettaDiPartenza: { columns: { id: true, titolo: true } },
     },
   });
   if (!r) return null;
-  const ingredienti: RigaLetta[] = r.ingredienti.map((x) => ({
+  const ordinati = [...r.ingredienti].sort((a, b) => a.posizione - b.posizione);
+  // Proprietà effettive di ogni riga, nell'ordine degli ingredienti (per i facoltativi da omettere) [D34].
+  const proprietaRighe = ordinati.map((x) => proprietaEffettive(x.variante.famiglia, x.variante));
+  const ingredienti: RigaLetta[] = ordinati.map((x) => ({
     posizione: x.posizione,
     gruppo: x.gruppo,
     ingrediente: x.variante.nome,
@@ -209,6 +222,7 @@ export async function leggiRicetta(id: number): Promise<RicettaArchiviata | null
     ricettaDiPartenza: r.ricettaDiPartenza ?? null,
     creataIl: r.creataIl,
     modificataIl: r.modificataIl,
+    proprietaRighe,
     ricetta: daArchivio({
       titolo: r.titolo,
       portata: r.portata as Portata,

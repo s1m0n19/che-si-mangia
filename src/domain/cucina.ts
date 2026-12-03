@@ -2,6 +2,8 @@
  * Modalità cucina e "In corso oggi" (SPEC §6.5, RF-42, RF-45, D29, D31).
  * Logica pura: giorno di riferimento, spunte, passaggio corrente, avanzamento.
  */
+import type { Proprieta } from "./ingredienti";
+import { PROPRIETA_VIETATA, RESTRIZIONI, type Restrizione } from "./ricerca";
 
 /** Fuso di riferimento del "giorno" di cottura: uguale per tutti i dispositivi (fase 4). */
 export const FUSO_ORARIO = "Europe/Rome";
@@ -46,4 +48,26 @@ export function avanzamento(totale: number, spuntati: number[]): Avanzamento {
     finita: totale > 0 && c === null,
     quota: totale === 0 ? 0 : validi.length / totale,
   };
+}
+
+/**
+ * Righe facoltative da omettere per rispettare le restrizioni arrivate dalla ricerca [RF-46, D62, CA-17].
+ * Restituisce le posizioni (indici) delle righe; gli essenziali non si omettono mai.
+ */
+export function daOmettere(
+  righe: { facoltativo: boolean; proprieta: Record<Proprieta, boolean> }[],
+  restrizioni: Restrizione[],
+): Set<number> {
+  const vietate = restrizioni.map((r) => PROPRIETA_VIETATA[r]);
+  const out = new Set<number>();
+  righe.forEach((r, i) => {
+    if (r.facoltativo && vietate.some((p) => r.proprieta[p])) out.add(i);
+  });
+  return out;
+}
+
+/** Restrizioni passate nell'indirizzo (`?senza=glutine,lattosio`): solo quelle conosciute. */
+export function leggiRestrizioni(valore: string | string[] | undefined): Restrizione[] {
+  const testo = Array.isArray(valore) ? valore.join(",") : (valore ?? "");
+  return RESTRIZIONI.filter((r) => testo.split(",").includes(r));
 }

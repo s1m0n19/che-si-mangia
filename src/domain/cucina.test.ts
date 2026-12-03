@@ -36,3 +36,25 @@ describe("passaggio corrente e avanzamento", () => {
     expect(avanzamento(2, [0, 5])).toEqual({ corrente: 2, totale: 2, finita: false, quota: 0.5 });
   });
 });
+
+describe("facoltativi da omettere (CA-17)", () => {
+  it("barra solo i facoltativi che violano una restrizione attiva", async () => {
+    const { daOmettere } = await import("./cucina");
+    const no = { glutine: false, lattosio: false, carnePesce: false, origineAnimale: false };
+    const righe = [
+      { facoltativo: false, proprieta: no },
+      { facoltativo: true, proprieta: { ...no, glutine: true } }, // crostini
+      { facoltativo: true, proprieta: { ...no, lattosio: true, origineAnimale: true } }, // parmigiano
+      { facoltativo: false, proprieta: { ...no, glutine: true } }, // essenziale: non si omette
+    ];
+    expect([...daOmettere(righe, ["glutine"])]).toEqual([1]);
+    expect([...daOmettere(righe, ["glutine", "vegano"])]).toEqual([1, 2]);
+    expect([...daOmettere(righe, [])]).toEqual([]);
+  });
+
+  it("legge le restrizioni dall'indirizzo ignorando quelle sconosciute", async () => {
+    const { leggiRestrizioni } = await import("./cucina");
+    expect(leggiRestrizioni("glutine,pippo,vegano")).toEqual(["glutine", "vegano"]);
+    expect(leggiRestrizioni(undefined)).toEqual([]);
+  });
+});
