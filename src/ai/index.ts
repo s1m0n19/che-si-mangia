@@ -18,7 +18,9 @@ import {
   type Filtri,
 } from "./istruzioni";
 import { promptElencoIngredienti } from "./istruzioni-ingredienti";
-import { registraUso } from "./registro";
+import { registraUso, spesaDelMeseUsd } from "./registro";
+import { quandoRiapre } from "@/domain/tetto";
+import { controllaTetto, statoDaSpesa } from "./tetto";
 import type { Fornitore, NomeFornitore, RegistrazioneUso } from "./tipi";
 
 export { ErroreIA } from "./tipi";
@@ -28,6 +30,13 @@ export interface Opzioni {
   /** Fornitore da usare al posto di quello predefinito (es. nella prova). */
   fornitore?: NomeFornitore | Fornitore;
   registra?: (r: RegistrazioneUso) => Promise<void>;
+  /** Spesa del mese in dollari, per il tetto [D93]; predefinita: somma di ai_usage. */
+  spesaDelMese?: () => Promise<number>;
+}
+
+/** Controlla il tetto di spesa prima di chiamare il fornitore. */
+async function primaDiChiamare(o: Opzioni): Promise<void> {
+  controllaTetto(await (o.spesaDelMese ?? spesaDelMeseUsd)());
 }
 
 function scegli(o: Opzioni): Fornitore {
@@ -36,7 +45,8 @@ function scegli(o: Opzioni): Fornitore {
   return f === "anthropic" ? fornitoreAnthropic() : fornitoreOpenAI();
 }
 
-export function strutturaRicetta(testo: string, nomiInArchivio: string[] = [], o: Opzioni = {}) {
+export async function strutturaRicetta(testo: string, nomiInArchivio: string[] = [], o: Opzioni = {}) {
+  await primaDiChiamare(o);
   return eseguiCompito({
     ...promptStrutturaRicetta(testo, nomiInArchivio),
     fornitore: scegli(o),
@@ -48,7 +58,8 @@ export function strutturaRicetta(testo: string, nomiInArchivio: string[] = [], o
   });
 }
 
-export function proponiIdee(contesto: Contesto, filtri: Filtri, ideeDaEvitare: string[] = [], o: Opzioni = {}) {
+export async function proponiIdee(contesto: Contesto, filtri: Filtri, ideeDaEvitare: string[] = [], o: Opzioni = {}) {
+  await primaDiChiamare(o);
   return eseguiCompito({
     ...promptProponiIdee(contesto, filtri, ideeDaEvitare),
     fornitore: scegli(o),
@@ -60,7 +71,8 @@ export function proponiIdee(contesto: Contesto, filtri: Filtri, ideeDaEvitare: s
   });
 }
 
-export function generaRicetta(contesto: Contesto, filtri: Filtri, idea: string, o: Opzioni = {}) {
+export async function generaRicetta(contesto: Contesto, filtri: Filtri, idea: string, o: Opzioni = {}) {
+  await primaDiChiamare(o);
   return eseguiCompito({
     ...promptGeneraRicetta(contesto, filtri, idea),
     fornitore: scegli(o),
@@ -72,7 +84,8 @@ export function generaRicetta(contesto: Contesto, filtri: Filtri, idea: string, 
   });
 }
 
-export function creaVariante(contesto: Contesto, ricetta: Ricetta, richiesta: string, o: Opzioni = {}) {
+export async function creaVariante(contesto: Contesto, ricetta: Ricetta, richiesta: string, o: Opzioni = {}) {
+  await primaDiChiamare(o);
   return eseguiCompito({
     ...promptCreaVariante(contesto, ricetta, richiesta),
     fornitore: scegli(o),
@@ -105,4 +118,10 @@ export async function generaElencoIngredienti(
     registra: o.registra ?? registraUso,
   });
   return { ...r, dati: normalizzaElenco(r.dati) };
+}
+
+/** Stato del tetto di spesa del mese, per l'interfaccia (avviso all'80%, blocco al 100%) [D93]. */
+export async function statoTettoDelMese() {
+  const adesso = new Date();
+  return { ...statoDaSpesa(await spesaDelMeseUsd(adesso)), riapre: quandoRiapre(adesso) };
 }

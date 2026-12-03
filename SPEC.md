@@ -1,6 +1,6 @@
 # Che si mangia? — Specifiche funzionali
 
-> **Versione** 1.6 · **Data** 2026-12-02 · **Stato**: sviluppo avviato (fasi 0–2 completate); nessuna questione aperta di progettazione
+> **Versione** 1.7 · **Data** 2026-12-03 · **Stato**: sviluppo avviato (fasi 0–4 completate); nessuna questione aperta di progettazione
 >
 > Fonti: `docs/esplorazione/01…09-*.md` (dettaglio di ogni fase), `docs/esplorazione/DECISIONI.md` (registro delle decisioni) e `docs/verifiche/01-verifiche-preliminari.md` (costi IA, hosting, schermo sempre acceso).
 >
@@ -10,6 +10,8 @@
 >
 > **Novità v1.3**: architettura approvata (`docs/progettazione/ARCHITETTURA.md` v1.0): chiuse Q-01 (Next.js, Better Auth, Drizzle, Tailwind) e Q-06 (export JSON versionato). Q-02 ora prevede un confronto Claude vs OpenAI sull'affidabilità culinaria (`docs/progettazione/kit-prova-ia.md`).
 > **Novità v1.4**: struttura della ricetta precisata in vista dell'IA (D82–D85): pezzi con nome tra le unità, gruppi di ingredienti facoltativi, nota di preparazione per riga, note della ricetta.
+> **Novità v1.7**: tetto di spesa anticipato (D93); import da link con IA anche sui dati schema.org, CA-09 aggiornato (D94); ingredienti nuovi in un riepilogo unico (D95).
+>
 > **Novità v1.6**: ricetta che chiede la variante generica coperta da qualsiasi variante della famiglia (§11.2, D91); base fissa fatta di varianti, con proposta iniziale (D92).
 >
 > **Novità v1.5**: classificazione degli ingredienti (lattosio naturale, casi ambigui: D86–D87); chiusa Q-02, fornitore IA OpenAI cambiabile da configurazione [D88].
@@ -534,7 +536,7 @@ Import + variante in un passo (candidata all'Evoluzione).
 ### CA-09 Import da link
 - **Dato** l'URL di una pagina con dati schema.org/Recipe,
 - **quando** lo incollo,
-- **allora** la revisione si apre precompilata senza chiamate all'IA e il link d'origine viene salvato con la ricetta.
+- **allora** la revisione si apre precompilata e il link d'origine viene salvato con la ricetta. I dati della pagina passano all'IA per strutturare righe e unità; se l'IA non è disponibile si ottiene comunque una revisione precompilata da correggere a mano [D94].
 
 ### CA-10 Generazione
 - **Dato** ingredienti e filtri impostati,

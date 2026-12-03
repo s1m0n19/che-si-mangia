@@ -48,7 +48,7 @@ export interface RegistrazioneUso {
 export class ErroreIA extends Error {
   constructor(
     message: string,
-    readonly motivo: "non_disponibile" | "risposta_non_valida",
+    readonly motivo: "non_disponibile" | "risposta_non_valida" | "tetto_raggiunto",
     readonly problemi: string[] = [],
   ) {
     super(message);

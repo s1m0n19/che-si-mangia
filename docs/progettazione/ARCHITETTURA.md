@@ -125,7 +125,7 @@ Si esegue a ogni tasto: con centinaia di ricette richiede pochi millisecondi.
 
 ### 4.4 Import da link [D79]
 1. Il server scarica la pagina con limiti di tempo e dimensione.
-2. Cerca i dati strutturati schema.org/Recipe (JSON-LD). Se li trova, li converte senza IA.
+2. Cerca i dati strutturati schema.org/Recipe (JSON-LD). Se li trova, li passa a `strutturaRicetta` (pochi token, righe e unità strutturate meglio); se l'IA non è disponibile, li converte con regole semplici da correggere in revisione [D94].
 3. Altrimenti estrae il testo principale della pagina e lo passa a `strutturaRicetta`.
 4. Il risultato va in revisione, con il link d'origine.
 

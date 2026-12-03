@@ -99,6 +99,9 @@ I suggerimenti di Claude **non** sono requisiti finché non compaiono in "Confer
 | D90 | Classificazione (integra D86–D87): i formaggi non sono mai carne/pesce (ammessi per "vegetariano"); pecorino senza lattosio; salumi senza lattosio tranne prosciutto cotto e affettati di pollo e tacchino; pangrattato senza lattosio | Fase 0c |
 | D91 | Ricerca: una riga che chiede la variante generica di una famiglia ("olio", "pomodoro") è coperta senza avviso da qualsiasi variante disponibile di quella famiglia; l'avviso "variante diversa" resta per le righe che chiedono una variante precisa (integra SPEC §11.2) | Fase 3 |
 | D92 | Base fissa: registra solo varianti; la variante generica vale per tutta la famiglia. Proposta iniziale di 15 basi (olio extravergine, olio di semi, sale, pepe nero, aglio, cipolla, farina 00, zucchero, pasta, riso, aceto, dado vegetale, passata di pomodoro, pangrattato, origano), modificabile in Impostazioni | Fase 3 |
+| D93 | Tetto di spesa IA anticipato alla fase 5 (prime funzioni IA in produzione): spesa del mese da `ai_usage`, avviso all'80%, blocco al 100% con ripiego manuale; la pagina del consumo resta alla fase 6 | Fase 5 |
+| D94 | Import da link: anche i dati schema.org/Recipe passano all'IA (pochi token), che struttura le righe e converte le unità; senza IA (tetto o guasto) conversione semplice da correggere a mano. Aggiorna CA-09 e ARCHITETTURA §4.4 | Fase 5 |
+| D95 | Ingredienti nuovi proposti dall'IA: riepilogo unico in cima alla revisione, da confermare tutti insieme o uno alla volta (con il foglio "Ingrediente nuovo" precompilato) | Fase 5 |
 
 ## 🟡 Preferenze espresse (non definitive)
 

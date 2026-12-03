@@ -68,3 +68,9 @@ export function modelloDi(fornitore: NomeFornitore, env: Ambiente = process.env)
 export function prezziDi(modello: string): Prezzi | undefined {
   return PREZZI[modello];
 }
+
+/**
+ * Tetto di spesa mensile [D53, D59, D93]: 3 € al mese, avviso all'80%, blocco al 100%.
+ * I costi in ai_usage sono in dollari: il cambio è una stima prudente, da aggiornare se cambia molto.
+ */
+export const TETTO = { tettoEur: 3, cambioEurPerUsd: 0.95, sogliaAvviso: 0.8 } as const;

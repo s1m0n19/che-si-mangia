@@ -1,4 +1,6 @@
+import { gte, sql } from "drizzle-orm";
 import { db } from "@/data/db";
+import { inizioMese } from "@/domain/tetto";
 import { aiUsage } from "@/data/schema";
 import type { RegistrazioneUso } from "./tipi";
 
@@ -20,4 +22,13 @@ export async function registraUso(r: RegistrazioneUso): Promise<void> {
   } catch (errore) {
     console.error("Registrazione ai_usage non riuscita", errore);
   }
+}
+
+/** Spesa stimata del mese in corso (fuso di Roma), in dollari [D53]. */
+export async function spesaDelMeseUsd(adesso = new Date()): Promise<number> {
+  const [r] = await db
+    .select({ totale: sql<number>`coalesce(sum(${aiUsage.costoUsd}), 0)::float` })
+    .from(aiUsage)
+    .where(gte(aiUsage.creatoIl, inizioMese(adesso)));
+  return r?.totale ?? 0;
 }
