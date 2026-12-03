@@ -48,4 +48,4 @@ Scelte tecniche (Claude):
 - Build, lint e test verdi; chiavi IA configurate; pubblicato in produzione
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-03: tavole "Fase 5 · Inserimento da testo e da link"; D93–D95) · [x] 2 · [ ] 3 · [ ] 4 · [ ] 5 · [ ] 6
+- [x] 1 (mockup approvato il 2026-12-03: tavole "Fase 5 · Inserimento da testo e da link"; D93–D95) · [x] 2 · [x] 3 · [ ] 4 · [ ] 5 · [ ] 6

@@ -24,7 +24,7 @@ export type Proprieta4 = Record<Proprieta, boolean>;
 
 /** Nome come si salva: minuscolo, spazi singoli. */
 export function nomeIngrediente(nome: string): string {
-  return nome.replace(/\s+/g, " ").trim().toLocaleLowerCase("it");
+  return nome.replace(/\s+/g, " ").trim().toLocaleLowerCase("it").replace(/[’‘]/g, "'");
 }
 
 /**

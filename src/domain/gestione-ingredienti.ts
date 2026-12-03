@@ -50,7 +50,7 @@ export const NOMI_PROPRIETA: Record<Proprieta, string> = {
 };
 
 /** Nome come si salva: minuscolo, spazi singoli. */
-export const nomePulito = (s: string) => s.replace(/\s+/g, " ").trim().toLocaleLowerCase("it");
+export const nomePulito = (s: string) => s.replace(/\s+/g, " ").trim().toLocaleLowerCase("it").replace(/[’‘]/g, "'");
 
 export function eGenerica(v: Pick<VarianteDati, "nome" | "familyId">, famiglie: FamigliaDati[]): boolean {
   const f = famiglie.find((x) => x.id === v.familyId);

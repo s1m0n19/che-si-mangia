@@ -34,3 +34,16 @@ describe("nuovo ingrediente", () => {
     expect(proprietaDaSalvare(famiglia, scelte)).toEqual({ glutine: null, lattosio: false, carnePesce: null, origineAnimale: null });
   });
 });
+
+describe("apostrofi", () => {
+  it("uniforma l'apostrofo tipografico dei nomi scritti dall'IA", async () => {
+    const { nomeIngrediente } = await import("./nuovo-ingrediente");
+    const { pulisciRicetta } = await import("./archivio");
+    expect(nomeIngrediente("’Nduja")).toBe("'nduja");
+    const r = pulisciRicetta({
+      titolo: "x", portata: "primo", tag: [], porzioni: 1, tempoPreparazioneMin: null, tempoCotturaMin: null, note: null, passaggi: ["a"],
+      ingredienti: [{ gruppo: null, ingrediente: "’nduja", quantita: 1, unita: "cucchiaio", quantitaTesto: null, valoreOriginale: null, nota: null, facoltativo: false }],
+    });
+    expect(r.ingredienti[0].ingrediente).toBe("'nduja");
+  });
+});

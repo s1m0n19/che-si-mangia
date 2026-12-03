@@ -76,7 +76,7 @@ function pulisciRiga(r: RigaIngrediente): RigaIngrediente {
   const quantitaTesto = testoONull(r.quantitaTesto);
   return {
     gruppo: testoONull(r.gruppo),
-    ingrediente: (testoONull(r.ingrediente) ?? "").toLocaleLowerCase("it"),
+    ingrediente: (testoONull(r.ingrediente) ?? "").toLocaleLowerCase("it").replace(/[’‘]/g, "'"),
     quantita: quantitaTesto === null ? r.quantita : null,
     unita: quantitaTesto === null ? r.unita : null,
     quantitaTesto,
