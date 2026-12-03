@@ -1,8 +1,10 @@
 import { ChevronRight, CookingPot } from "lucide-react";
 import Link from "next/link";
+import { Suspense } from "react";
+import { SezioniHome } from "@/components/home/sezioni";
 import { Saluto } from "@/components/saluto";
 
-/** Home [RF-50, D43]: il grande pulsante "Cosa cucino?". "In corso oggi" e "Aperte di recente" arrivano con la fase 4. */
+/** Home [RF-50, D43]: il grande pulsante "Cosa cucino?", poi "In corso oggi" e "Aperte di recente". */
 export default function CucinoPage() {
   return (
     <div className="flex flex-col gap-7">
@@ -23,6 +25,9 @@ export default function CucinoPage() {
         </span>
         <ChevronRight aria-hidden className="size-5.5 shrink-0" strokeWidth={2} />
       </Link>
+      <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-muted" aria-busy="true" />}>
+        <SezioniHome />
+      </Suspense>
     </div>
   );
 }
