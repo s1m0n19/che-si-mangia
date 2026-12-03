@@ -102,6 +102,7 @@ I suggerimenti di Claude **non** sono requisiti finché non compaiono in "Confer
 | D93 | Tetto di spesa IA anticipato alla fase 5 (prime funzioni IA in produzione): spesa del mese da `ai_usage`, avviso all'80%, blocco al 100% con ripiego manuale; la pagina del consumo resta alla fase 6 | Fase 5 |
 | D94 | Import da link: anche i dati schema.org/Recipe passano all'IA (pochi token), che struttura le righe e converte le unità; senza IA (tetto o guasto) conversione semplice da correggere a mano. Aggiorna CA-09 e ARCHITETTURA §4.4 | Fase 5 |
 | D95 | Ingredienti nuovi proposti dall'IA: riepilogo unico in cima alla revisione, da confermare tutti insieme o uno alla volta (con il foglio "Ingrediente nuovo" precompilato) | Fase 5 |
+| D96 | Link di social (Instagram, TikTok, Facebook): tentativo di leggere la didascalia dalla pagina; se manca o è incompleta, istruzioni per copiarla in "Incolla testo", con il link annotato come fonte. Niente API di Meta né servizi non ufficiali; i reel con la ricetta solo nel video non si leggono dal link | Fase 5 |
 
 ## 🟡 Preferenze espresse (non definitive)
 
@@ -128,6 +129,7 @@ I suggerimenti di Claude **non** sono requisiti finché non compaiono in "Confer
 |----------|---------|------|
 | Import + variante in un passo | Fase 4 | Candidata all'Evoluzione |
 | Ricerca "per ospiti" valorizzata nell'interfaccia | Fase 6 | Già coperta dalle decisioni |
+| Inserimento "Da foto o screenshot" (didascalie, fotogrammi dei reel, pagine di libri) letto dall'IA; in seguito forse trascrizione di un video o audio caricato | Fase 5 (D96) | Da progettare dopo l'MVP |
 
 ## ❌ Scartate
 

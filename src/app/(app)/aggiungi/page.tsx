@@ -79,14 +79,24 @@ async function IngressiIA() {
         </Link>
       )}
 
-      <div aria-disabled="true" className={`${carta} border-dashed border-input text-muted-foreground`}>
-        <Link2 aria-hidden className="size-7 shrink-0" strokeWidth={1.7} />
-        <span className="flex flex-1 flex-col gap-0.5">
-          <span className="font-heading text-xl font-semibold text-foreground/70">Incolla link</span>
-          <span className="text-[15px]">Da una pagina web di ricette</span>
-        </span>
-        <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-[13px] font-semibold">In arrivo</span>
-      </div>
+      {bloccato ? (
+        <div aria-disabled="true" className={`${carta} border-dashed border-input text-muted-foreground`}>
+          <Link2 aria-hidden className="size-7 shrink-0" strokeWidth={1.7} />
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-heading text-xl font-semibold text-foreground/70">Incolla link</span>
+            <span className="text-[15px]">Non disponibile fino {tetto.riapre.replace(/^il /, "al ")}</span>
+          </span>
+        </div>
+      ) : (
+        <Link href="/aggiungi/link" className={`${carta} hover:border-primary`}>
+          <Link2 aria-hidden className="size-7 shrink-0 text-primary" strokeWidth={1.7} />
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-heading text-xl font-semibold">Incolla link</span>
+            <span className="text-[15px] text-muted-foreground">Da una pagina web di ricette (per i social: la didascalia)</span>
+          </span>
+          <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+        </Link>
+      )}
     </div>
   );
 }

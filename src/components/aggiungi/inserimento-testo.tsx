@@ -38,7 +38,7 @@ export function RigaCosto({ tetto }: { tetto: TettoVisibile }) {
   );
 }
 
-function Intestazione({ titolo }: { titolo: string }) {
+export function Intestazione({ titolo }: { titolo: string }) {
   return (
     <header className="sticky top-0 z-20 flex items-center gap-2 border-b bg-card py-3 pr-3 pl-2 pt-[max(0.75rem,env(safe-area-inset-top))]">
       <Link href="/aggiungi" className="flex min-h-11 items-center gap-1 px-2 text-base font-semibold text-primary">
@@ -52,7 +52,19 @@ function Intestazione({ titolo }: { titolo: string }) {
 }
 
 /** "Incolla testo" [RF-10, RF-11, CA-07]: testo → IA → revisione precompilata; nulla si salva senza conferma. */
-export function InserimentoTesto({ elenco, tagUsati, tetto }: { elenco: ElencoPerRevisione; tagUsati: { nome: string; ricette: number }[]; tetto: TettoVisibile }) {
+export function InserimentoTesto({
+  elenco,
+  tagUsati,
+  tetto,
+  fonte = null,
+}: {
+  elenco: ElencoPerRevisione;
+  tagUsati: { nome: string; ricette: number }[];
+  tetto: TettoVisibile;
+  /** Link da cui viene il testo (es. un post copiato da un social, D96): resta con la ricetta. */
+  fonte?: string | null;
+}) {
+  const sitoFonte = fonte ? new URL(fonte).hostname.replace(/^www\./, "") : null;
   const [testo, setTesto] = useState("");
   const [fase, setFase] = useState<"testo" | "attesa">("testo");
   const [esito, setEsito] = useState<EsitoStrutturazione | null>(null);
@@ -61,12 +73,12 @@ export function InserimentoTesto({ elenco, tagUsati, tetto }: { elenco: ElencoPe
     return (
       <Revisione
         iniziale={esito.ricetta}
-        modo={{ tipo: "nuova", origine: "manuale", linkOrigine: null, ricettaDiPartenzaId: null }}
+        modo={fonte ? { tipo: "nuova", origine: "web", linkOrigine: fonte, ricettaDiPartenzaId: null } : { tipo: "nuova", origine: "manuale", linkOrigine: null, ricettaDiPartenzaId: null }}
         elenco={elenco}
         tagUsati={tagUsati}
         indietro="/aggiungi"
         proposte={esito.proposte}
-        avviso="Preparata dall'IA dal testo che hai incollato: controlla quantità e ingredienti prima di salvare."
+        avviso={`Preparata dall'IA dal testo che hai incollato: controlla quantità e ingredienti prima di salvare.${sitoFonte ? ` Il link (${sitoFonte}) resterà con la ricetta.` : ""}`}
       />
     );
 
@@ -89,6 +101,11 @@ export function InserimentoTesto({ elenco, tagUsati, tetto }: { elenco: ElencoPe
           <p className="text-[15px] leading-relaxed text-muted-foreground">
             Incolla una ricetta da un messaggio, una nota o un libro. Va bene anche scritta di fretta: l&apos;IA la mette in ordine e tu la controlli prima di salvare.
           </p>
+          {sitoFonte && (
+            <p className="rounded-xl bg-secondary px-3.5 py-2.5 text-sm text-muted-foreground">
+              Fonte: <strong className="text-foreground">{sitoFonte}</strong> · il link resterà con la ricetta
+            </p>
+          )}
           <label htmlFor="testo-ricetta" className="sr-only">
             Testo della ricetta
           </label>

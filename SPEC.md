@@ -10,7 +10,7 @@
 >
 > **Novità v1.3**: architettura approvata (`docs/progettazione/ARCHITETTURA.md` v1.0): chiuse Q-01 (Next.js, Better Auth, Drizzle, Tailwind) e Q-06 (export JSON versionato). Q-02 ora prevede un confronto Claude vs OpenAI sull'affidabilità culinaria (`docs/progettazione/kit-prova-ia.md`).
 > **Novità v1.4**: struttura della ricetta precisata in vista dell'IA (D82–D85): pezzi con nome tra le unità, gruppi di ingredienti facoltativi, nota di preparazione per riga, note della ricetta.
-> **Novità v1.7**: tetto di spesa anticipato (D93); import da link con IA anche sui dati schema.org, CA-09 aggiornato (D94); ingredienti nuovi in un riepilogo unico (D95).
+> **Novità v1.7**: tetto di spesa anticipato (D93); import da link con IA anche sui dati schema.org, CA-09 aggiornato (D94); ingredienti nuovi in un riepilogo unico (D95); link di social con tentativo e istruzioni, foto come proposta futura (D96).
 >
 > **Novità v1.6**: ricetta che chiede la variante generica coperta da qualsiasi variante della famiglia (§11.2, D91); base fissa fatta di varianti, con proposta iniziale (D92).
 >
@@ -489,7 +489,7 @@ Regole comuni:
 Stagionalità · più ricette "in corso" contemporaneamente.
 
 ### Proposte non ancora classificate
-Import + variante in un passo (candidata all'Evoluzione).
+Import + variante in un passo (candidata all'Evoluzione). Inserimento "da foto o screenshot" letto dall'IA (didascalie social, fotogrammi dei reel, pagine di libri) [D96].
 
 ## 17. Criteri di accettazione
 

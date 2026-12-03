@@ -34,6 +34,7 @@ Scelte tecniche (Claude):
 
 ### 4. Incolla link (Claude)
 - Modulo `import/` (scaricamento sicuro, JSON-LD `Recipe`, testo principale) con test; pagina "Incolla link" → revisione precompilata con il link d'origine [CA-09].
+- Link di social (Instagram, TikTok, Facebook) [D96]: tentativo di leggere la didascalia dalla pagina; se manca o è incompleta, istruzioni per copiarla e passaggio a "Incolla testo" con il link come fonte.
 
 ### 5. Chiavi IA in produzione (utente, guidato da Claude)
 - Variabili `OPENAI_API_KEY` (e, se si vuole poter cambiare fornitore, `ANTHROPIC_API_KEY`) su Vercel, solo lato server; prova reale in produzione.
