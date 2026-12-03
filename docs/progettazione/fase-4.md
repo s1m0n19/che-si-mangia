@@ -51,4 +51,4 @@ Scelte tecniche (Claude):
 - Build, lint e test verdi; pubblicato in produzione
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-02: tavole "Fase 4 · Pagina ricetta e modalità cucina") · [x] 2 · [x] 3 · [ ] 4 · [ ] 5 · [ ] 6
+- [x] 1 (mockup approvato il 2026-12-02: tavole "Fase 4 · Pagina ricetta e modalità cucina") · [x] 2 · [x] 3 · [x] 4 · [ ] 5 · [ ] 6
