@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { creaIngredienteAzione } from "@/app/(app)/ricette/azioni";
 import { CATEGORIE, type Categoria, type Proprieta } from "@/domain/ingredienti";
+import type { PropostaIngrediente } from "@/domain/proposte";
 import { famigliaProbabile } from "@/domain/revisione";
 import type { FamigliaPerRevisione, VoceIngrediente } from "@/domain/suggerimenti";
 import { cn } from "@/lib/utils";
@@ -24,6 +25,7 @@ const NESSUNA: Record<Proprieta, boolean> = { glutine: false, lattosio: false, c
  */
 export function FoglioIngrediente({
   nome: nomeIniziale,
+  propostaIA,
   famiglie,
   onChiudi,
   onCreato,
@@ -32,14 +34,17 @@ export function FoglioIngrediente({
   famiglie: FamigliaPerRevisione[];
   onChiudi: () => void;
   onCreato: (voce: VoceIngrediente) => void;
+  /** Classificazione proposta dall'IA, come punto di partenza [D95]. */
+  propostaIA?: PropostaIngrediente;
 }) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const proposta = useMemo(() => famigliaProbabile(nomeIniziale, famiglie), [nomeIniziale, famiglie]);
   const [nome, setNome] = useState(nomeIniziale);
-  const [tipo, setTipo] = useState<"esistente" | "nuova">(proposta ? "esistente" : "nuova");
-  const [famigliaId, setFamigliaId] = useState<number | null>(proposta?.id ?? null);
-  const [categoria, setCategoria] = useState<Categoria>("Verdure e ortaggi");
-  const [proprieta, setProprieta] = useState<Record<Proprieta, boolean>>(proposta?.proprieta ?? NESSUNA);
+  const fIA = propostaIA?.famiglia;
+  const [tipo, setTipo] = useState<"esistente" | "nuova">(fIA ? fIA.tipo : proposta ? "esistente" : "nuova");
+  const [famigliaId, setFamigliaId] = useState<number | null>(fIA?.tipo === "esistente" ? fIA.id : (proposta?.id ?? null));
+  const [categoria, setCategoria] = useState<Categoria>(fIA?.tipo === "nuova" ? fIA.categoria : "Verdure e ortaggi");
+  const [proprieta, setProprieta] = useState<Record<Proprieta, boolean>>(propostaIA?.proprieta ?? proposta?.proprieta ?? NESSUNA);
   const [problemi, setProblemi] = useState<string[]>([]);
   const [inCorso, avvia] = useTransition();
 

@@ -1,18 +1,18 @@
 import { ChevronRight, ClipboardPaste, Link2, PenLine } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
+import { statoTettoDelMese } from "@/ai";
+import { richiediSessione } from "@/auth/sessione";
+import { formattaEuro } from "@/domain/tetto";
 
 export const metadata: Metadata = { title: "Aggiungi · Che si mangia?" };
 
-const IN_ARRIVO = [
-  { Icona: ClipboardPaste, titolo: "Incolla testo", descrizione: "Da un messaggio, una nota o un libro: la struttura la prepara l'IA" },
-  { Icona: Link2, titolo: "Incolla link", descrizione: "Da una pagina web di ricette" },
-] as const;
-
-/** Tre ingressi verso la revisione [RF-10, D57]; testo e link arrivano con la fase 5. */
+/** Tre ingressi verso la revisione [RF-10, D57]; testo e link usano l'IA, entro il tetto di spesa [D93]. */
 export default function AggiungiPage() {
   return (
-    <section className="flex flex-col gap-6">
+    <section className="flex flex-col gap-5">
       <header className="flex flex-col gap-1.5">
         <p className="text-[13px] tracking-[0.14em] text-muted-foreground uppercase">Che si mangia?</p>
         <h1 className="text-4xl leading-tight font-semibold">Aggiungi</h1>
@@ -30,18 +30,63 @@ export default function AggiungiPage() {
         <ChevronRight aria-hidden className="size-5.5 shrink-0" strokeWidth={2} />
       </Link>
 
-      <ul className="flex flex-col gap-3">
-        {IN_ARRIVO.map(({ Icona, titolo, descrizione }) => (
-          <li key={titolo} className="flex items-center gap-4 rounded-2xl border border-dashed border-input bg-card px-5 py-4 text-muted-foreground">
-            <Icona aria-hidden className="size-7 shrink-0" strokeWidth={1.7} />
-            <span className="flex flex-1 flex-col gap-0.5">
-              <span className="font-heading text-xl font-semibold text-foreground/70">{titolo}</span>
-              <span className="text-[15px]">{descrizione}</span>
-            </span>
-            <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-[13px] font-semibold">In arrivo</span>
-          </li>
-        ))}
-      </ul>
+      <Suspense fallback={<div className="h-44 animate-pulse rounded-2xl bg-muted" aria-busy="true" />}>
+        <IngressiIA />
+      </Suspense>
     </section>
+  );
+}
+
+const carta = "flex items-center gap-4 rounded-2xl border bg-card px-5 py-4";
+
+async function IngressiIA() {
+  await connection();
+  await richiediSessione();
+  const tetto = await statoTettoDelMese();
+  const bloccato = tetto.livello === "bloccato";
+
+  return (
+    <div className="flex flex-col gap-3">
+      {bloccato ? (
+        <p role="status" className="rounded-xl bg-secondary px-4 py-3 text-sm leading-snug text-muted-foreground">
+          <strong className="text-foreground">Tetto di spesa IA raggiunto</strong> ({formattaEuro(tetto.spesaEur)} questo mese). Testo e link tornano disponibili {tetto.riapre}; intanto puoi
+          compilare a mano.
+        </p>
+      ) : (
+        tetto.livello === "avviso" && (
+          <p role="status" className="rounded-xl bg-secondary px-4 py-3 text-sm text-foreground">
+            Hai usato {formattaEuro(tetto.spesaEur)} dei {formattaEuro(tetto.tettoEur)} di spesa IA di questo mese.
+          </p>
+        )
+      )}
+
+      {bloccato ? (
+        <div aria-disabled="true" className={`${carta} border-dashed border-input text-muted-foreground`}>
+          <ClipboardPaste aria-hidden className="size-7 shrink-0" strokeWidth={1.7} />
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-heading text-xl font-semibold text-foreground/70">Incolla testo</span>
+            <span className="text-[15px]">Non disponibile fino {tetto.riapre.replace(/^il /, "al ")}</span>
+          </span>
+        </div>
+      ) : (
+        <Link href="/aggiungi/testo" className={`${carta} hover:border-primary`}>
+          <ClipboardPaste aria-hidden className="size-7 shrink-0 text-primary" strokeWidth={1.7} />
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-heading text-xl font-semibold">Incolla testo</span>
+            <span className="text-[15px] text-muted-foreground">Da un messaggio, una nota o un libro: la struttura la prepara l&apos;IA</span>
+          </span>
+          <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+        </Link>
+      )}
+
+      <div aria-disabled="true" className={`${carta} border-dashed border-input text-muted-foreground`}>
+        <Link2 aria-hidden className="size-7 shrink-0" strokeWidth={1.7} />
+        <span className="flex flex-1 flex-col gap-0.5">
+          <span className="font-heading text-xl font-semibold text-foreground/70">Incolla link</span>
+          <span className="text-[15px]">Da una pagina web di ricette</span>
+        </span>
+        <span className="shrink-0 rounded-full bg-secondary px-2.5 py-1 text-[13px] font-semibold">In arrivo</span>
+      </div>
+    </div>
   );
 }

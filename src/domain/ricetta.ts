@@ -8,6 +8,7 @@
  * `problemiRicetta()` (regole.ts), controllate dal server.
  */
 import { z } from "zod";
+import { CATEGORIE } from "./ingredienti";
 
 export const PORTATE = [
   "antipasto",
@@ -70,6 +71,7 @@ export type Ricetta = z.infer<typeof Ricetta>;
 export const ClassificazioneIngrediente = z.strictObject({
   ingrediente: z.string().describe("Lo stesso nome usato nella riga ingrediente"),
   famiglia: z.string().describe('Concetto generico, es. "pomodoro" per "pelati"'),
+  categoria: z.enum(CATEGORIE).describe("Categoria della famiglia nell'elenco degli ingredienti"),
   glutine: z.boolean(),
   lattosio: z.boolean(),
   carnePesce: z.boolean(),

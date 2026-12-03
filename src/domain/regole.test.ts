@@ -69,7 +69,7 @@ describe("problemiRicetta", () => {
 describe("problemiStrutturata", () => {
   it("vuole una classificazione per ogni ingrediente", () => {
     const classificazione = [
-      { ingrediente: "Spaghetti", famiglia: "pasta", glutine: true, lattosio: false, carnePesce: false, origineAnimale: false },
+      { ingrediente: "Spaghetti", famiglia: "pasta", categoria: "Pasta, riso e pane" as const, glutine: true, lattosio: false, carnePesce: false, origineAnimale: false },
     ];
     expect(problemiStrutturata({ ricetta: ricetta(), classificazione })).toEqual(["ingrediente non classificato: sale"]);
   });

@@ -1,11 +1,12 @@
 "use client";
 
-import { GripVertical, Plus, Trash2, X } from "lucide-react";
+import { GripVertical, Plus, Sparkles, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
 import { eliminaRicettaAzione, salvaRicettaAzione } from "@/app/(app)/ricette/azioni";
 import { Conferma } from "@/components/conferma";
 import { pulisciRicetta, type Origine } from "@/domain/archivio";
+import type { PropostaIngrediente } from "@/domain/proposte";
 import { NOMI_PORTATE } from "@/domain/formato";
 import { problemiRicetta } from "@/domain/regole";
 import {
@@ -29,6 +30,7 @@ import { normalizzaNome } from "@/domain/testo";
 import { cn } from "@/lib/utils";
 import { CampoTag } from "./campo-tag";
 import { FoglioIngrediente } from "./foglio-ingrediente";
+import { RiepilogoNuovi } from "./riepilogo-nuovi";
 import { RigaIngrediente } from "./riga-ingrediente";
 import { campo, casella, etichetta, pulsanteIcona, pulsanteTratteggiato, titoloSezione } from "./stili";
 import { useRiordino } from "./usa-riordino";
@@ -55,6 +57,8 @@ export function Revisione({
   elenco,
   tagUsati,
   indietro,
+  proposte = [],
+  avviso,
 }: {
   iniziale: Ricetta | null;
   modo: ModoRevisione;
@@ -62,13 +66,17 @@ export function Revisione({
   tagUsati: { nome: string; ricette: number }[];
   /** Dove torna "Annulla". */
   indietro: string;
+  /** Classificazioni proposte dall'IA per gli ingredienti nuovi (fase 5) [D95]. */
+  proposte?: PropostaIngrediente[];
+  /** Avviso in cima, es. "Preparata dall'IA…" (fase 5). */
+  avviso?: string;
 }) {
   const router = useRouter();
   const [modulo, setModulo] = useState<ModuloRicetta>(() => (iniziale ? moduloDa(iniziale) : moduloVuoto()));
   const [partenza] = useState(() => JSON.stringify(ricettaDa(modulo)));
   const [voci, setVoci] = useState<VoceIngrediente[]>(elenco.voci);
   const [aperte, setAperte] = useState<Set<string>>(new Set());
-  const [nuovo, setNuovo] = useState<{ nome: string; riga: string } | null>(null);
+  const [nuovo, setNuovo] = useState<{ nome: string; riga: string | null; proposta?: PropostaIngrediente } | null>(null);
   const [problemi, setProblemi] = useState<string[]>([]);
   const [chiedi, setChiedi] = useState<"uscita" | "eliminazione" | null>(null);
   const [inCorso, avvia] = useTransition();
@@ -77,7 +85,14 @@ export function Revisione({
 
   const riconosciuti = useMemo(() => nomiRiconosciuti(voci), [voci]);
   const nonRiconosciuto = (r: RigaModulo) => r.ingrediente.trim() !== "" && !riconosciuti.has(normalizzaNome(r.ingrediente));
-  const modificato = JSON.stringify(ricettaDa(modulo)) !== partenza;
+  const propostaPer = (nome: string) => proposte.find((p) => normalizzaNome(p.nome) === normalizzaNome(nome));
+  // Proposte ancora da confermare: ingrediente presente in qualche riga e non ancora nell'elenco.
+  const righeTutte = modulo.gruppi.flatMap((g) => g.righe);
+  const proposteAperte = proposte.filter(
+    (p) => !riconosciuti.has(normalizzaNome(p.nome)) && righeTutte.some((r) => normalizzaNome(r.ingrediente) === normalizzaNome(p.nome)),
+  );
+  // Una ricetta nuova già precompilata (IA, link) andrebbe persa uscendo: conta come modificata.
+  const modificato = (modo.tipo === "nuova" && iniziale !== null) || JSON.stringify(ricettaDa(modulo)) !== partenza;
 
   useEffect(() => {
     if (!modificato) return;
@@ -148,8 +163,10 @@ export function Revisione({
   function ingredienteCreato(voce: VoceIngrediente) {
     setVoci((v) => [...v, voce]);
     if (nuovo) {
-      const riga = nuovo.riga;
-      cambiaGruppi((gs) => gs.map((g) => ({ ...g, righe: g.righe.map((r) => (r.chiave === riga ? { ...r, ingrediente: voce.nome } : r)) })));
+      // La riga da cui si è partiti e tutte quelle con lo stesso nome prendono il nome confermato.
+      const { riga, nome } = nuovo;
+      const stesso = (r: RigaModulo) => r.chiave === riga || normalizzaNome(r.ingrediente) === normalizzaNome(nome);
+      cambiaGruppi((gs) => gs.map((g) => ({ ...g, righe: g.righe.map((r) => (stesso(r) ? { ...r, ingrediente: voce.nome } : r)) })));
     }
   }
 
@@ -236,9 +253,25 @@ export function Revisione({
         <div className="hidden gap-2.5 lg:flex">{pulsanti}</div>
       </header>
 
-      <div className="mx-auto grid w-full max-w-6xl flex-1 gap-x-10 gap-y-7 px-5 pt-5 pb-32 lg:grid-cols-[360px_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr] lg:px-8 lg:pt-6 lg:pb-10">
+      <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-7 px-5 pt-5 pb-32 lg:px-8 lg:pt-6 lg:pb-10">
+        {/* Riquadri a tutta larghezza: sopra la griglia, così non si scontrano con le colonne */}
+        {avviso && (
+          <p className="flex items-start gap-2.5 rounded-xl bg-secondary px-4 py-3 text-[15px] leading-snug text-muted-foreground">
+            <Sparkles aria-hidden className="mt-0.5 size-4.5 shrink-0 text-primary" />
+            <span>{avviso}</span>
+          </p>
+        )}
+        {proposteAperte.length > 0 && (
+          <div>
+            <RiepilogoNuovi
+              proposte={proposteAperte}
+              onCambia={(p) => setNuovo({ nome: p.nome, riga: righeTutte.find((r) => normalizzaNome(r.ingrediente) === normalizzaNome(p.nome))?.chiave ?? null, proposta: p })}
+              onCreati={(nuove) => setVoci((v) => [...v, ...nuove])}
+            />
+          </div>
+        )}
         {problemi.length > 0 && (
-          <div ref={avvisi} role="alert" className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 lg:col-span-2">
+          <div ref={avvisi} role="alert" className="rounded-xl border border-destructive/40 bg-destructive/10 p-4">
             <p className="font-semibold text-destructive">Prima di salvare sistema queste cose:</p>
             <ul className="mt-1 list-disc pl-5 text-[15px]">
               {problemi.map((p) => (
@@ -248,6 +281,7 @@ export function Revisione({
           </div>
         )}
 
+        <div className="grid gap-x-10 gap-y-7 lg:grid-cols-[360px_minmax(0,1fr)] lg:grid-rows-[auto_auto_auto_1fr]">
         {/* Dati principali */}
         <section aria-label="Dati principali" className="flex flex-col gap-4 lg:col-start-1">
           <div className="flex flex-col gap-1.5">
@@ -375,7 +409,7 @@ export function Revisione({
                   })
                 }
                 onCambia={(r, p) => cambiaRiga(g.chiave, r, p)}
-                onNuovo={(r, nome) => nome && setNuovo({ nome, riga: r })}
+                onNuovo={(r, nome) => nome && setNuovo({ nome, riga: r, proposta: propostaPer(nome) })}
                 onElimina={(r) => eliminaRiga(g.chiave, r)}
                 onSposta={(da, a) => cambiaRighe(g.chiave, (rs) => sposta(rs, da, a))}
                 onSpostaInGruppo={(r, a) => spostaInGruppo(g.chiave, r, a)}
@@ -425,6 +459,7 @@ export function Revisione({
             </button>
           </div>
         )}
+        </div>
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-20 flex gap-2.5 border-t bg-card px-4 pt-3 pb-[max(1.1rem,env(safe-area-inset-bottom))] shadow-[0_-6px_18px_rgb(0_0_0/0.06)] lg:hidden">
@@ -432,7 +467,7 @@ export function Revisione({
       </div>
 
       {nuovo && (
-        <FoglioIngrediente key={nuovo.nome} nome={nuovo.nome} famiglie={elenco.famiglie} onChiudi={() => setNuovo(null)} onCreato={ingredienteCreato} />
+        <FoglioIngrediente key={nuovo.nome} nome={nuovo.nome} propostaIA={nuovo.proposta} famiglie={elenco.famiglie} onChiudi={() => setNuovo(null)} onCreato={ingredienteCreato} />
       )}
       {chiedi === "uscita" && (
         <Conferma

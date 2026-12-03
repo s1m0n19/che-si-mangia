@@ -105,7 +105,8 @@ Fedeltà al testo
 
 ${FORMATO}
 
-${CLASSIFICAZIONE}`;
+${CLASSIFICAZIONE}
+Indica anche la categoria della famiglia, una tra quelle ammesse dal formato (es. "Formaggi" per il pecorino, "Carne e salumi" per la 'nduja).`;
 
   const archivio = nomiInArchivio.length
     ? `\n\nIngredienti già in archivio: se uno degli ingredienti corrisponde a uno di questi, usa esattamente lo stesso nome.\n${nomiInArchivio.join(", ")}`
