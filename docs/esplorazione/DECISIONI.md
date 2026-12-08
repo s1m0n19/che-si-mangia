@@ -103,6 +103,9 @@ I suggerimenti di Claude **non** sono requisiti finché non compaiono in "Confer
 | D94 | Import da link: anche i dati schema.org/Recipe passano all'IA (pochi token), che struttura le righe e converte le unità; senza IA (tetto o guasto) conversione semplice da correggere a mano. Aggiorna CA-09 e ARCHITETTURA §4.4 | Fase 5 |
 | D95 | Ingredienti nuovi proposti dall'IA: riepilogo unico in cima alla revisione, da confermare tutti insieme o uno alla volta (con il foglio "Ingrediente nuovo" precompilato) | Fase 5 |
 | D96 | Link di social (Instagram, TikTok, Facebook): tentativo di leggere la didascalia dalla pagina; se manca o è incompleta, istruzioni per copiarla in "Incolla testo", con il link annotato come fonte. Niente API di Meta né servizi non ufficiali; i reel con la ricetta solo nel video non si leggono dal link | Fase 5 |
+| D97 | Ricetta generata non salvata: si può cucinare subito; spunte e persone restano sul dispositivo (niente "In corso oggi"); resta in "Idee recenti" e si può salvare dopo | Fase 6 |
+| D98 | Idee IA: campo facoltativo di richiesta libera ("qualcosa di leggero per stasera"); si possono chiedere idee anche senza ingredienti | Fase 6 |
+| D99 | Tetto di spesa modificabile da Impostazioni (pagina "Stile di cucina e IA", con il consumo del mese), 0–20 € a passi di 1 €, predefinito 3 € | Fase 6 |
 
 ## 🟡 Preferenze espresse (non definitive)
 

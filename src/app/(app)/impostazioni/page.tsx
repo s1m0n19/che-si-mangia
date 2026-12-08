@@ -10,7 +10,6 @@ import { datiElenco } from "@/data/gestione-ingredienti";
 export const metadata: Metadata = { title: "Impostazioni · Che si mangia?" };
 
 const IN_ARRIVO = [
-  { Icona: PenLine, titolo: "Stile di cucina e IA", descrizione: "Testo per l'IA, consumo del mese", fase: "fase 6" },
   { Icona: Download, titolo: "Export e ripristino", descrizione: "Copia di sicurezza dell'archivio", fase: "fase 7" },
 ] as const;
 
@@ -41,6 +40,14 @@ export default function ImpostazioniPage() {
           <span className="flex flex-1 flex-col gap-0.5">
             <span className="font-heading text-[19px] font-semibold">Base fissa</span>
             <span className="text-sm text-muted-foreground">Ciò che in casa c&apos;è sempre</span>
+          </span>
+          <ChevronRight aria-hidden className="size-5 text-muted-foreground" />
+        </Link>
+        <Link href="/impostazioni/stile-ia" className="flex min-h-16 items-center gap-3.5 border-b px-4 py-3.5 hover:bg-secondary/50">
+          <PenLine aria-hidden className="size-6 shrink-0 text-primary" strokeWidth={1.8} />
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-heading text-[19px] font-semibold">Stile di cucina e IA</span>
+            <span className="text-sm text-muted-foreground">Testo per l&apos;IA, consumo del mese, tetto di spesa</span>
           </span>
           <ChevronRight aria-hidden className="size-5 text-muted-foreground" />
         </Link>

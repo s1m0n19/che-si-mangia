@@ -22,3 +22,12 @@ describe("controllo del tetto prima delle chiamate", () => {
     }
   });
 });
+
+describe("tetto dalle impostazioni [D99]", () => {
+  it("usa il tetto indicato al posto di quello predefinito", () => {
+    const usd = 2.01 / TETTO.cambioEurPerUsd; // poco più di 2 €
+    expect(statoDaSpesa(usd, 3).livello).toBe("ok");
+    expect(statoDaSpesa(usd, 2).livello).toBe("bloccato");
+    expect(() => controllaTetto(0, 0)).toThrow(ErroreIA); // tetto a zero: IA spenta
+  });
+});

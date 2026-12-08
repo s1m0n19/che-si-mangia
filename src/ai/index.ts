@@ -18,7 +18,7 @@ import {
   type Filtri,
 } from "./istruzioni";
 import { promptElencoIngredienti } from "./istruzioni-ingredienti";
-import { registraUso, spesaDelMeseUsd } from "./registro";
+import { registraUso, spesaDelMeseUsd, tettoImpostatoEur } from "./registro";
 import { quandoRiapre } from "@/domain/tetto";
 import { controllaTetto, statoDaSpesa } from "./tetto";
 import type { Fornitore, NomeFornitore, RegistrazioneUso } from "./tipi";
@@ -32,11 +32,14 @@ export interface Opzioni {
   registra?: (r: RegistrazioneUso) => Promise<void>;
   /** Spesa del mese in dollari, per il tetto [D93]; predefinita: somma di ai_usage. */
   spesaDelMese?: () => Promise<number>;
+  /** Tetto in euro [D99]; predefinito: quello delle impostazioni. */
+  tetto?: () => Promise<number>;
 }
 
 /** Controlla il tetto di spesa prima di chiamare il fornitore. */
 async function primaDiChiamare(o: Opzioni): Promise<void> {
-  controllaTetto(await (o.spesaDelMese ?? spesaDelMeseUsd)());
+  const [spesa, tetto] = await Promise.all([(o.spesaDelMese ?? spesaDelMeseUsd)(), (o.tetto ?? tettoImpostatoEur)()]);
+  controllaTetto(spesa, tetto);
 }
 
 function scegli(o: Opzioni): Fornitore {
@@ -123,5 +126,6 @@ export async function generaElencoIngredienti(
 /** Stato del tetto di spesa del mese, per l'interfaccia (avviso all'80%, blocco al 100%) [D93]. */
 export async function statoTettoDelMese() {
   const adesso = new Date();
-  return { ...statoDaSpesa(await spesaDelMeseUsd(adesso)), riapre: quandoRiapre(adesso) };
+  const [spesa, tetto] = await Promise.all([spesaDelMeseUsd(adesso), tettoImpostatoEur()]);
+  return { ...statoDaSpesa(spesa, tetto), riapre: quandoRiapre(adesso) };
 }

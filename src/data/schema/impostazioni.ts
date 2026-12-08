@@ -2,7 +2,7 @@
  * Impostazioni e stato (ARCHITETTURA §3.3).
  */
 import { relations, sql } from "drizzle-orm";
-import { date, index, integer, pgTable, serial, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
+import { check, date, index, integer, pgTable, serial, text, timestamp, uniqueIndex } from "drizzle-orm/pg-core";
 import { ingredientVariant } from "./ingredienti";
 import { recipe } from "./ricette";
 
@@ -49,3 +49,18 @@ export const cookingState = pgTable(
 export const cookingStateRelations = relations(cookingState, ({ one }) => ({
   ricetta: one(recipe, { fields: [cookingState.recipeId], references: [recipe.id] }),
 }));
+
+/**
+ * Impostazioni a riga unica (ARCHITETTURA §3.3): testo sullo stile di cucina per l'IA [D35, RF-61]
+ * e tetto di spesa mensile in euro [D59, D99]. La riga ha sempre id 1.
+ */
+export const settings = pgTable(
+  "settings",
+  {
+    id: integer().primaryKey().default(1),
+    stileCucina: text().notNull().default(""),
+    tettoEur: integer().notNull().default(3),
+    aggiornatoIl: timestamp({ withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [check("settings_riga_unica", sql`${t.id} = 1`), check("settings_tetto", sql`${t.tettoEur} between 0 and 20`)],
+);

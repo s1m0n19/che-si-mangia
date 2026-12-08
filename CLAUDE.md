@@ -9,7 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Documenti di riferimento, da consultare prima di decidere qualcosa di funzionale o tecnico:
 - `SPEC.md` — *cosa* fa l'app (criteri di accettazione CA-xx).
 - `docs/progettazione/ARCHITETTURA.md` — *come* è costruita: stack, moduli, modello dati, flussi, piano a fasi.
-- `docs/esplorazione/DECISIONI.md` — registro delle decisioni (D1–D96), citate come [Dn] negli altri documenti.
+- `docs/esplorazione/DECISIONI.md` — registro delle decisioni (D1–D99), citate come [Dn] negli altri documenti.
 - `docs/progettazione/fase-*.md` — roadmap e checklist di ciascuna fase.
 
 Lo sviluppo procede **per fasi** (ARCHITETTURA §10). Non anticipare funzionalità di fasi successive; le pagine non ancora sviluppate usano il componente `Segnaposto`.
