@@ -65,12 +65,12 @@ async function main() {
     const o = { fornitore: f };
     const lavori: (() => Promise<unknown>)[] = [
       ...STRUTTURAZIONE.map((s) => () => prova(f, s.id, () => ai.strutturaRicetta(s.testo, [], o))),
-      ...CLASSICI.map((c) => () => prova(f, c.id, () => ai.generaRicetta(CONTESTO, c.filtri, c.piatto, o))),
+      ...CLASSICI.map((c) => () => prova(f, c.id, () => ai.generaRicetta(CONTESTO, c.filtri, c.piatto, [], o))),
       ...IDEE.map((i) => async () => {
         const idee = await prova(f, `${i.id}a`, () => ai.proponiIdee(CONTESTO, i.filtri, [], o));
         if (idee.errore) return;
         const prima = (idee.dati as { idee: { titolo: string; descrizione: string }[] }).idee[0];
-        await prova(f, `${i.id}b`, () => ai.generaRicetta(CONTESTO, i.filtri, `${prima.titolo} — ${prima.descrizione}`, o));
+        await prova(f, `${i.id}b`, () => ai.generaRicetta(CONTESTO, i.filtri, `${prima.titolo} — ${prima.descrizione}`, [], o));
       }),
       ...VARIANTI.filter((v) => v.ricetta).map((v) => () => prova(f, v.id, () => ai.creaVariante(CONTESTO, v.ricetta!, v.richiesta, o))),
     ];

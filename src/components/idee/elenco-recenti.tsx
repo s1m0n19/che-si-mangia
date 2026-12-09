@@ -61,7 +61,7 @@ export function ElencoRecenti({ richieste: tutte, adesso }: { richieste: Richies
 function Voce({ id, v, ultima }: { id: number; v: VoceRecente; ultima: boolean }) {
   return (
     <li className={cn(!ultima && "border-b border-dashed border-input")}>
-      <Link href={`/idee/${id}/${v.indice}`} className="flex items-center gap-2.5 px-3.5 py-3 hover:text-primary">
+      <Link href={`/idee/${id}/${v.indice}?da=recenti`} className="flex items-center gap-2.5 px-3.5 py-3 hover:text-primary">
         <span className="flex flex-1 flex-col gap-0.5">
           <span className="font-heading text-[17px] leading-snug">{v.idea.titolo}</span>
           <span className="text-[13px] text-muted-foreground">{[NOMI_PORTATE[v.idea.portata], formattaMinuti(v.idea.tempoTotaleMin)].join(" · ")}</span>

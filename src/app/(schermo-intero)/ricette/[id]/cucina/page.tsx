@@ -34,7 +34,8 @@ async function Contenuto({ params, searchParams }: Pick<Props, "params" | "searc
     <>
       <title>{`${r.titolo} · In cucina · Che si mangia?`}</title>
       <ModalitaCucina
-        id={id}
+        salvataggio={{ tipo: "archivio", id }}
+        uscita={`/ricette/${id}`}
         ricetta={r}
         proprietaRighe={archiviata.proprietaRighe}
         restrizioni={leggiRestrizioni(sp.senza)}

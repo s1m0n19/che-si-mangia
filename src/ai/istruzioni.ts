@@ -106,12 +106,9 @@ Fedeltà al testo
 ${FORMATO}
 
 ${CLASSIFICAZIONE}
-Indica anche la categoria della famiglia, una tra quelle ammesse dal formato (es. "Formaggi" per il pecorino, "Carne e salumi" per la 'nduja).`;
+${CATEGORIA}`;
 
-  const archivio = nomiInArchivio.length
-    ? `\n\nIngredienti già in archivio: se uno degli ingredienti corrisponde a uno di questi, usa esattamente lo stesso nome.\n${nomiInArchivio.join(", ")}`
-    : "";
-  return { istruzioni, messaggio: `Testo della ricetta:\n"""\n${testo.trim()}\n"""${archivio}` };
+  return { istruzioni, messaggio: `Testo della ricetta:\n"""\n${testo.trim()}\n"""${testoArchivio(nomiInArchivio)}` };
 }
 
 export function promptProponiIdee(contesto: Contesto, filtri: Filtri, ideeDaEvitare: string[] = []): Prompt {
@@ -130,7 +127,16 @@ ${REGOLE_VINCOLI}`;
   return { istruzioni, messaggio: `${testoContesto(contesto)}\n\n${testoFiltri(filtri)}${evitare}` };
 }
 
-export function promptGeneraRicetta(contesto: Contesto, filtri: Filtri, idea: string): Prompt {
+/** Elenco dei nomi già in archivio, perché l'IA li riusi tali e quali (va nel messaggio, non nelle istruzioni). */
+function testoArchivio(nomiInArchivio: string[]) {
+  return nomiInArchivio.length
+    ? `\n\nIngredienti già in archivio: se uno degli ingredienti corrisponde a uno di questi, usa esattamente lo stesso nome.\n${nomiInArchivio.join(", ")}`
+    : "";
+}
+
+const CATEGORIA = `Indica anche la categoria della famiglia, una tra quelle ammesse dal formato (es. "Formaggi" per il pecorino, "Carne e salumi" per la 'nduja).`;
+
+export function promptGeneraRicetta(contesto: Contesto, filtri: Filtri, idea: string, nomiInArchivio: string[] = []): Prompt {
   const istruzioni = `${RUOLO}
 
 Il tuo compito: scrivere la ricetta completa di un piatto, precisa al punto da poterla seguire alla lettera, per il numero di persone indicato e nel rispetto dei vincoli.
@@ -139,9 +145,15 @@ ${PRECISIONE}
 
 ${REGOLE_VINCOLI}
 
-${FORMATO}`;
+${FORMATO}
 
-  return { istruzioni, messaggio: `${testoContesto(contesto)}\n\n${testoFiltri(filtri)}\n\nPiatto da preparare: ${idea}` };
+${CLASSIFICAZIONE}
+${CATEGORIA}`;
+
+  return {
+    istruzioni,
+    messaggio: `${testoContesto(contesto)}\n\n${testoFiltri(filtri)}\n\nPiatto da preparare: ${idea}${testoArchivio(nomiInArchivio)}`,
+  };
 }
 
 export function promptCreaVariante(contesto: Contesto, ricetta: Ricetta, richiesta: string): Prompt {

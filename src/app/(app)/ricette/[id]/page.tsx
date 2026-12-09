@@ -72,7 +72,7 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
         )}
       </header>
 
-      <CorpoRicetta id={id} ricetta={r} proprietaRighe={archiviata.proprietaRighe} personeIniziali={persone} restrizioni={restrizioni} />
+      <CorpoRicetta cucina={`/ricette/${id}/cucina`} ricetta={r} proprietaRighe={archiviata.proprietaRighe} personeIniziali={persone} restrizioni={restrizioni} />
 
       <footer className="flex flex-col gap-4 border-t pt-5">
         <div className="flex items-center gap-3">

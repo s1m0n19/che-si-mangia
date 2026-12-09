@@ -8,6 +8,7 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { richiediSessione } from "@/auth/sessione";
 import { salvaStatoCottura } from "@/data/cucina";
+import { segnaIdeaSalvata } from "@/data/idee";
 import { creaIngrediente, type EsitoNuovoIngrediente } from "@/data/ingredienti";
 import { eliminaRicetta, impostaPreferito, salvaRicetta, segnaAperta, type EsitoSalvataggio } from "@/data/ricette";
 import { ORIGINI } from "@/domain/archivio";
@@ -22,6 +23,8 @@ const Modo = z.discriminatedUnion("tipo", [
     origine: z.enum(ORIGINI),
     linkOrigine: z.string().url().nullable(),
     ricettaDiPartenzaId: Id.nullable(),
+    /** Idea dell'IA da cui viene la ricetta: dopo il salvataggio esce da "Idee recenti" [D56]. */
+    idea: z.strictObject({ id: Id, indice: z.number().int().min(0).max(9) }).optional(),
   }),
   z.object({ tipo: z.literal("aggiorna"), id: Id }),
 ]);
@@ -34,8 +37,15 @@ export async function salvaRicettaAzione(ricetta: unknown, modo: unknown): Promi
   const r = Ricetta.safeParse(ricetta);
   const m = Modo.safeParse(modo);
   if (!r.success || !m.success) return datiNonValidi;
-  const esito = await salvaRicetta(r.data, m.data);
-  if (esito.ok) revalidatePath("/ricette", "layout");
+  const { idea, ...modoArchivio } = m.data.tipo === "nuova" ? m.data : { ...m.data, idea: undefined };
+  const esito = await salvaRicetta(r.data, modoArchivio);
+  if (esito.ok) {
+    revalidatePath("/ricette", "layout");
+    if (idea) {
+      await segnaIdeaSalvata(idea.id, idea.indice, esito.id);
+      revalidatePath("/idee", "layout");
+    }
+  }
   return esito;
 }
 

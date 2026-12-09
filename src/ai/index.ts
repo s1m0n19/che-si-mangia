@@ -4,7 +4,7 @@
  */
 import { ElencoCategoria, normalizzaElenco, problemiElenco } from "@/domain/ingredienti";
 import { Idee, RicettaStrutturata, Ricetta, Variante } from "@/domain/ricetta";
-import { problemiIdee, problemiRicetta, problemiStrutturata, problemiVariante } from "@/domain/regole";
+import { problemiIdee, problemiStrutturata, problemiVariante } from "@/domain/regole";
 import { fornitorePredefinito, RAGIONAMENTO } from "./config";
 import { eseguiCompito } from "./esegui";
 import { fornitoreAnthropic } from "./fornitori/anthropic";
@@ -74,14 +74,15 @@ export async function proponiIdee(contesto: Contesto, filtri: Filtri, ideeDaEvit
   });
 }
 
-export async function generaRicetta(contesto: Contesto, filtri: Filtri, idea: string, o: Opzioni = {}) {
+/** Ricetta completa da un'idea [RF-31], con la classificazione degli ingredienti per il riepilogo dei nuovi [D95]. */
+export async function generaRicetta(contesto: Contesto, filtri: Filtri, idea: string, nomiInArchivio: string[] = [], o: Opzioni = {}) {
   await primaDiChiamare(o);
   return eseguiCompito({
-    ...promptGeneraRicetta(contesto, filtri, idea),
+    ...promptGeneraRicetta(contesto, filtri, idea, nomiInArchivio),
     fornitore: scegli(o),
     compito: "generaRicetta",
-    schema: Ricetta,
-    problemi: problemiRicetta,
+    schema: RicettaStrutturata,
+    problemi: problemiStrutturata,
     ragionamento: RAGIONAMENTO.generaRicetta,
     registra: o.registra ?? registraUso,
   });

@@ -36,7 +36,7 @@ import { campo, casella, etichetta, pulsanteIcona, pulsanteTratteggiato, titoloS
 import { useRiordino } from "./usa-riordino";
 
 export type ModoRevisione =
-  | { tipo: "nuova"; origine: Origine; linkOrigine: string | null; ricettaDiPartenzaId: number | null }
+  | { tipo: "nuova"; origine: Origine; linkOrigine: string | null; ricettaDiPartenzaId: number | null; idea?: { id: number; indice: number } }
   | { tipo: "modifica"; id: number };
 
 

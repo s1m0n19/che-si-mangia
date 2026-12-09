@@ -2,7 +2,7 @@
 
 import { CookingPot } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import type { Proprieta4 } from "@/domain/gestione-ingredienti";
 import { daOmettere } from "@/domain/cucina";
 import { formattaPersone, formattaQuantita } from "@/domain/formato";
@@ -56,17 +56,23 @@ export function Porzioni({ persone, onCambia, riferimento }: { persone: number; 
  * pulsante "Cucina", avviso e facoltativi da omettere se si arriva con restrizioni [RF-46, RNF-15].
  */
 export function CorpoRicetta({
-  id,
+  cucina,
+  etichettaCucina = "Cucina",
   ricetta: r,
   proprietaRighe,
   personeIniziali,
   restrizioni,
+  children,
 }: {
-  id: number;
+  /** Indirizzo della modalità cucina (senza parametri). */
+  cucina: string;
+  etichettaCucina?: string;
   ricetta: Ricetta;
   proprietaRighe: Proprieta4[];
   personeIniziali: number;
   restrizioni: Restrizione[];
+  /** Altro sotto il pulsante della cucina (es. "Salva nel ricettario" per una ricetta generata). */
+  children?: ReactNode;
 }) {
   const [persone, setPersone] = useState(personeIniziali);
   const righe = righePerPersone(r.ingredienti, r.porzioni, persone);
@@ -82,12 +88,13 @@ export function CorpoRicetta({
         <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4">
           <Porzioni persone={persone} onCambia={setPersone} riferimento={r.porzioni} />
           <Link
-            href={`/ricette/${id}/cucina?${parametri}`}
+            href={`${cucina}?${parametri}`}
             className="flex min-h-14 items-center justify-center gap-2.5 rounded-xl bg-primary font-heading text-[22px] font-semibold text-primary-foreground shadow-md hover:opacity-95"
           >
             <CookingPot aria-hidden className="size-6" strokeWidth={1.8} />
-            Cucina
+            {etichettaCucina}
           </Link>
+          {children}
         </div>
 
         {restrizioni.length > 0 && (

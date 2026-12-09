@@ -4,7 +4,7 @@
  */
 import "server-only";
 import { and, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
-import { contaIdeeRecenti, GIORNI_IDEE, type ParametriIdee, type RichiestaIdee } from "@/domain/idee";
+import { contaIdeeRecenti, GIORNI_IDEE, type ParametriIdee, type RicettaGenerata, type RichiestaIdee } from "@/domain/idee";
 import type { Idea } from "@/domain/ricetta";
 import { leggiBaseFissa } from "./base-fissa";
 import { db } from "./db";
@@ -55,4 +55,20 @@ export async function richiesteRecenti(): Promise<RichiestaIdee[]> {
 export async function numeroIdeeRecenti(): Promise<number> {
   const righe = await db.select({ idee: aiIdea.idee, ricette: aiIdea.ricette, creataIl: aiIdea.creataIl }).from(aiIdea).where(gte(aiIdea.creataIl, limite));
   return contaIdeeRecenti(righe, new Date());
+}
+
+/** Conserva la ricetta generata da un'idea (per posizione), senza toccare le altre. */
+export async function salvaRicettaGenerata(id: number, indice: number, generata: RicettaGenerata): Promise<void> {
+  await db
+    .update(aiIdea)
+    .set({ ricette: sql`${aiIdea.ricette} || jsonb_build_object(${String(indice)}::text, ${JSON.stringify(generata)}::jsonb)` })
+    .where(eq(aiIdea.id, id));
+}
+
+/** Dopo il salvataggio nel ricettario l'idea esce da "Idee recenti" [D56]. */
+export async function segnaIdeaSalvata(id: number, indice: number, recipeId: number): Promise<void> {
+  await db
+    .update(aiIdea)
+    .set({ ricette: sql`jsonb_set(${aiIdea.ricette}, array[${String(indice)}::text, 'salvataCome'], to_jsonb(${recipeId}::int))` })
+    .where(and(eq(aiIdea.id, id), sql`${aiIdea.ricette} ? ${String(indice)}::text`));
 }

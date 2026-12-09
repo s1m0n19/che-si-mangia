@@ -6,7 +6,14 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 /** Attesa mentre l'IA struttura la ricetta (20–60 secondi, come nella prova della fase 0b). */
-export function AttesaIA({ tappe }: { tappe: [string, string, string] }) {
+export function AttesaIA({
+  tappe,
+  annulla = { href: "/aggiungi/manuale", testo: "Annulla e compila a mano" },
+}: {
+  tappe: [string, string, string];
+  /** Uscita durante l'attesa; null per non mostrarla. */
+  annulla?: { href: string; testo: string } | null;
+}) {
   const [tappa, setTappa] = useState(1);
   useEffect(() => {
     const t = setTimeout(() => setTappa(2), 1500);
@@ -38,9 +45,11 @@ export function AttesaIA({ tappe }: { tappe: [string, string, string] }) {
         })}
       </ol>
       <span className="flex-1" />
-      <Link href="/aggiungi/manuale" className="flex min-h-11 items-center text-[15px] font-semibold text-primary">
-        Annulla e compila a mano
-      </Link>
+      {annulla && (
+        <Link href={annulla.href} className="flex min-h-11 items-center text-[15px] font-semibold text-primary">
+          {annulla.testo}
+        </Link>
+      )}
     </div>
   );
 }

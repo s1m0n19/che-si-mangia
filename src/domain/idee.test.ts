@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { avvisoScadenza, contaIdeeRecenti, descriviRichiesta, etichettaGiorno, ideeDaEvitare, MASSIMO_DA_EVITARE, scaduta, vociRecenti, type ParametriIdee, type RicettaGenerata } from "./idee";
+import { avvisoScadenza, contaIdeeRecenti, dataScadenza, proprietaDaClassificazione, descriviRichiesta, etichettaGiorno, ideeDaEvitare, MASSIMO_DA_EVITARE, scaduta, vociRecenti, type ParametriIdee, type RicettaGenerata } from "./idee";
 import type { Idea } from "./ricetta";
 
 const idea = (titolo: string): Idea => ({ titolo, descrizione: "x", portata: "primo", tempoTotaleMin: 30 });
@@ -59,5 +59,21 @@ describe("Idee recenti per 7 giorni [RF-33, D56, CA-10]", () => {
       ["D", false],
     ]);
     expect(contaIdeeRecenti([{ ...r, creataIl: creata }, { ...r, creataIl: new Date("2026-11-01") }], new Date("2026-12-09T10:00:00Z"))).toBe(3);
+  });
+});
+
+describe("ricetta generata [RF-31, RF-32]", () => {
+  it("resta in cronologia fino a 7 giorni dopo", () => {
+    expect(dataScadenza(new Date("2026-12-04T23:30:00Z"))).toBe("12 dicembre"); // 5 dicembre a Roma
+  });
+
+  it("ricava le proprietà delle righe dalla classificazione, prudente se manca", () => {
+    const riga = (ingrediente: string) => ({ gruppo: null, ingrediente, quantita: 1, unita: "pezzo" as const, quantitaTesto: null, valoreOriginale: null, nota: null, facoltativo: false });
+    const ricetta = { titolo: "x", portata: "primo" as const, tag: [], porzioni: 4, tempoPreparazioneMin: null, tempoCotturaMin: null, ingredienti: [riga("Ricotta"), riga("menta")], passaggi: ["x"], note: null };
+    const classificazione = [{ ingrediente: "ricotta", famiglia: "formaggio", categoria: "Formaggi" as const, glutine: false, lattosio: true, carnePesce: false, origineAnimale: true }];
+    expect(proprietaDaClassificazione(ricetta, classificazione)).toEqual([
+      { glutine: false, lattosio: true, carnePesce: false, origineAnimale: true },
+      { glutine: true, lattosio: true, carnePesce: true, origineAnimale: true },
+    ]);
   });
 });

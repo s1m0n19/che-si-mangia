@@ -2,10 +2,12 @@
  * Idee dell'IA e "Idee recenti" (SPEC §6.4, RF-30…33, RF-36, D26, D56, D69). Logica pura, con test:
  * parametri della richiesta, idee da evitare con "Altre idee", scadenza a 7 giorni, voci della cronologia.
  */
-import { giornoDi } from "./cucina";
+import { FUSO_ORARIO, giornoDi } from "./cucina";
+import type { Proprieta4 } from "./gestione-ingredienti";
 import { NOMI_PORTATE } from "./formato";
 import { NOMI_RESTRIZIONI, type Restrizione } from "./ricerca";
 import type { ClassificazioneIngrediente, Idea, Portata, Ricetta } from "./ricetta";
+import { normalizzaNome } from "./testo";
 
 /** Le idee non salvate restano 7 giorni [D56]. */
 export const GIORNI_IDEE = 7;
@@ -114,4 +116,35 @@ export function vociRecenti(r: Pick<RichiestaIdee, "idee" | "ricette">): VoceRec
 /** Numero di idee in "Idee recenti" (per il pulsante in "Cosa cucino?"). */
 export function contaIdeeRecenti(richieste: Pick<RichiestaIdee, "idee" | "ricette" | "creataIl">[], adesso: Date): number {
   return richieste.filter((r) => !scaduta(r.creataIl, adesso)).reduce((n, r) => n + vociRecenti(r).length, 0);
+}
+
+/** Fino a quando resta in "Idee recenti": "11 dicembre". */
+export function dataScadenza(creataIl: Date): string {
+  return new Intl.DateTimeFormat("it-IT", { timeZone: FUSO_ORARIO, day: "numeric", month: "long" }).format(new Date(creataIl.getTime() + GIORNI_IDEE * GIORNO_MS));
+}
+
+/** Testo dell'idea per la generazione della ricetta: titolo e descrizione. */
+export function testoIdea(idea: Idea): string {
+  return `${idea.titolo} — ${idea.descrizione}`;
+}
+
+/**
+ * Proprietà di ogni riga di una ricetta generata, dalla classificazione dell'IA (per i facoltativi da
+ * omettere con le restrizioni, RF-46). Se manca la classificazione si assume il caso più restrittivo.
+ */
+export function proprietaDaClassificazione(ricetta: Ricetta, classificazione: ClassificazioneIngrediente[]): Proprieta4[] {
+  const per = new Map(classificazione.map((c) => [normalizzaNome(c.ingrediente), c]));
+  return ricetta.ingredienti.map((r) => {
+    const c = per.get(normalizzaNome(r.ingrediente));
+    return c
+      ? { glutine: c.glutine, lattosio: c.lattosio, carnePesce: c.carnePesce, origineAnimale: c.origineAnimale }
+      : { glutine: true, lattosio: true, carnePesce: true, origineAnimale: true };
+  });
+}
+
+/** Posizione di un'idea dall'indirizzo (`/idee/[id]/[n]`), o null se non valida. */
+export function posizioneIdea(p: { id: string; n: string }): { id: number; indice: number } | null {
+  const id = Number(p.id);
+  const indice = Number(p.n);
+  return Number.isInteger(id) && id > 0 && Number.isInteger(indice) && indice >= 0 && indice <= 9 ? { id, indice } : null;
 }

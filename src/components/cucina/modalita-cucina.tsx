@@ -45,22 +45,55 @@ function useSchermoAcceso(): StatoSchermo {
   return stato;
 }
 
+export interface StatoCucina {
+  persone: number;
+  ingredientiSpuntati: number[];
+  passaggiSpuntati: number[];
+}
+
+/** Dove va lo stato: sul server per le ricette dell'archivio, solo su questo dispositivo per le generate [D97]. */
+export type Salvataggio = { tipo: "archivio"; id: number } | { tipo: "locale"; chiave: string };
+
+const oggi = () => new Date().toLocaleDateString("sv-SE");
+
+/** Stato salvato su questo dispositivo, solo se è di oggi (come lo stato del giorno sul server). */
+export function statoLocale(chiave: string): StatoCucina | null {
+  try {
+    const x = JSON.parse(localStorage.getItem(chiave) ?? "null") as { giorno: string; stato: StatoCucina } | null;
+    return x && x.giorno === oggi() ? x.stato : null;
+  } catch {
+    return null;
+  }
+}
+
+async function salva(s: Salvataggio, stato: StatoCucina): Promise<boolean> {
+  if (s.tipo === "archivio") return salvaStatoCotturaAzione(s.id, stato);
+  try {
+    localStorage.setItem(s.chiave, JSON.stringify({ giorno: oggi(), stato }));
+  } catch {}
+  return true;
+}
+
 /**
  * Modalità cucina [SPEC §6.5]: testo grande, spunte, passaggio corrente evidenziato, porzioni
- * con pulsanti grandi, schermo sempre acceso. Lo stato si salva sul server (con un breve ritardo)
- * e si ritrova sugli altri dispositivi fino a mezzanotte [RF-45, CA-12].
+ * con pulsanti grandi, schermo sempre acceso. Per le ricette dell'archivio lo stato si salva sul server
+ * (con un breve ritardo) e si ritrova sugli altri dispositivi fino a mezzanotte [RF-45, CA-12];
+ * per una ricetta generata e non salvata resta su questo dispositivo [D97].
  */
 export function ModalitaCucina({
-  id,
+  salvataggio,
+  uscita: indirizzoUscita,
   ricetta: r,
   proprietaRighe,
   iniziale,
   restrizioni,
 }: {
-  id: number;
+  salvataggio: Salvataggio;
+  /** Pagina a cui torna "Esci" (senza parametri). */
+  uscita: string;
   ricetta: Ricetta;
   proprietaRighe: Proprieta4[];
-  iniziale: { persone: number; ingredientiSpuntati: number[]; passaggiSpuntati: number[] };
+  iniziale: StatoCucina;
   restrizioni: Restrizione[];
 }) {
   const [persone, setPersone] = useState(iniziale.persone);
@@ -75,12 +108,12 @@ export function ModalitaCucina({
     const ritardo = primo.current ? 0 : 600;
     primo.current = false;
     const t = setTimeout(() => {
-      salvaStatoCotturaAzione(id, { persone, ingredientiSpuntati: ingredienti, passaggiSpuntati: passaggi })
+      salva(salvataggio, { persone, ingredientiSpuntati: ingredienti, passaggiSpuntati: passaggi })
         .then((ok) => setNonSalvato(!ok))
         .catch(() => setNonSalvato(true));
     }, ritardo);
     return () => clearTimeout(t);
-  }, [id, persone, ingredienti, passaggi]);
+  }, [salvataggio, persone, ingredienti, passaggi]);
 
   const righe = righePerPersone(r.ingredienti, r.porzioni, persone);
   const omettere = daOmettere(r.ingredienti.map((x, i) => ({ facoltativo: x.facoltativo, proprieta: proprietaRighe[i] })), restrizioni);
@@ -92,7 +125,7 @@ export function ModalitaCucina({
     <div className="flex min-h-dvh flex-col">
       <header className="sticky top-0 z-20 flex flex-col gap-2 border-b bg-card px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 lg:flex-row lg:items-center lg:gap-5 lg:px-8 lg:py-4">
         <div className="flex items-center gap-2 lg:contents">
-          <Link href={`/ricette/${id}?${uscita}`} className="-ml-1.5 flex min-h-11 items-center gap-1 px-1.5 text-base font-semibold text-primary lg:order-first">
+          <Link href={`${indirizzoUscita}?${uscita}`} className="-ml-1.5 flex min-h-11 items-center gap-1 px-1.5 text-base font-semibold text-primary lg:order-first">
             <ChevronLeft aria-hidden className="size-5" />
             Esci
           </Link>
@@ -187,7 +220,11 @@ export function ModalitaCucina({
             })}
           </ol>
           <p className="mt-4 text-center text-[13px] text-muted-foreground" aria-live="polite">
-            {nonSalvato ? "Non riesco a salvare le spunte: controlla la connessione." : "Spunte e persone si ritrovano anche sugli altri dispositivi fino a mezzanotte."}
+            {nonSalvato
+              ? "Non riesco a salvare le spunte: controlla la connessione."
+              : salvataggio.tipo === "archivio"
+                ? "Spunte e persone si ritrovano anche sugli altri dispositivi fino a mezzanotte."
+                : "Ricetta non salvata: spunte e persone restano su questo dispositivo fino a mezzanotte."}
           </p>
         </section>
       </div>
