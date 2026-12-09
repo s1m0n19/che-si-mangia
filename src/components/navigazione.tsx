@@ -13,7 +13,8 @@ const sezioni = [
 ] as const;
 
 function attiva(pathname: string, href: string) {
-  return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  // "Cosa cucino?" e "Idee recenti" appartengono alla sezione della home.
+  return href === "/" ? pathname === "/" || pathname.startsWith("/cosa-cucino") || pathname.startsWith("/idee") : pathname.startsWith(href);
 }
 
 /**

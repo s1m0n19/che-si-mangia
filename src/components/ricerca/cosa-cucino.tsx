@@ -10,8 +10,10 @@ import type { DatiRicerca } from "@/data/ricerca";
 import { NOMI_PORTATE } from "@/domain/formato";
 import { cerca, NOMI_RESTRIZIONI, type Restrizione } from "@/domain/ricerca";
 import type { Portata } from "@/domain/ricetta";
+import type { TettoVisibile } from "@/components/aggiungi/inserimento-testo";
 import { cn } from "@/lib/utils";
 import { chip, ControlliEsclusioni, ControlliPersone, ControlliPortata, ControlliRestrizioni, ControlliTempo, etichettaTempo } from "./controlli";
+import { IdeeNuove, type IdeeMostrate } from "./idee-nuove";
 import { Risultati } from "./risultati";
 
 interface StatoRicerca {
@@ -22,9 +24,12 @@ interface StatoRicerca {
   persone: number | null;
   esclusi: number[];
   restrizioni: Restrizione[];
+  /** Richiesta libera per l'IA e ultime idee ricevute [D98]: restano per la giornata, come la ricerca. */
+  richiesta: string;
+  idee: IdeeMostrate | null;
 }
 
-const VUOTO: StatoRicerca = { dichiarati: [], staseraManca: [], tempoMax: null, portata: null, persone: null, esclusi: [], restrizioni: [] };
+const VUOTO: StatoRicerca = { dichiarati: [], staseraManca: [], tempoMax: null, portata: null, persone: null, esclusi: [], restrizioni: [], richiesta: "", idee: null };
 const CHIAVE = "che-si-mangia:ricerca";
 const oggi = () => new Date().toLocaleDateString("sv-SE"); // AAAA-MM-GG nell'ora locale
 
@@ -44,16 +49,24 @@ function statoSalvato(): StatoRicerca {
 const nessunAbbonamento = () => () => {};
 
 /** Monta la ricerca solo nel browser: lo stato iniziale viene dalla memoria locale. */
-export function CosaCucino({ dati }: { dati: DatiRicerca }) {
-  const nelBrowser = useSyncExternalStore(nessunAbbonamento, () => true, () => false);
-  if (!nelBrowser) return <div className="h-96 animate-pulse rounded-2xl bg-muted" aria-busy="true" />;
-  return <Ricerca dati={dati} />;
+interface Proprieta {
+  dati: DatiRicerca;
+  tetto: TettoVisibile;
+  /** Numero di idee in "Idee recenti". */
+  recenti: number;
 }
 
-function Ricerca({ dati }: { dati: DatiRicerca }) {
+export function CosaCucino(p: Proprieta) {
+  const nelBrowser = useSyncExternalStore(nessunAbbonamento, () => true, () => false);
+  if (!nelBrowser) return <div className="h-96 animate-pulse rounded-2xl bg-muted" aria-busy="true" />;
+  return <Ricerca {...p} />;
+}
+
+function Ricerca({ dati, tetto, recenti }: Proprieta) {
   const router = useRouter();
   const [stato, setStato] = useState<StatoRicerca>(statoSalvato);
   const [foglio, setFoglio] = useState<"filtri" | "senza" | "manca" | null>(null);
+  const [mostraRisultati, setMostraRisultati] = useState(false);
   const cambia = (p: Partial<StatoRicerca>) => setStato((s) => ({ ...s, ...p }));
 
   const catalogo = useMemo(() => new Map(dati.catalogo.map((i) => [i.variantId, i])), [dati.catalogo]);
@@ -178,14 +191,42 @@ function Ricerca({ dati }: { dati: DatiRicerca }) {
         </div>
       </div>
 
-      <div className="lg:pt-2">
+      <div className="flex flex-col gap-5 lg:pt-2">
         {stato.dichiarati.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-input p-6 text-center text-base text-muted-foreground">
-            Scrivi gli ingredienti che hai: le ricette compaiono mentre scrivi.
+            Scrivi gli ingredienti che hai: le ricette compaiono mentre scrivi. Oppure chiedi qualche idea all&apos;IA.
+          </p>
+        ) : stato.idee && !mostraRisultati ? (
+          // Con le idee in vista i risultati si riducono a una riga, per non allungare la pagina.
+          <p className="text-[15px] text-muted-foreground">
+            Fattibili subito ({esito.fattibili.length}) · Manca qualcosa ({esito.mancaQualcosa.length}){" "}
+            <button type="button" onClick={() => setMostraRisultati(true)} className="min-h-10 font-semibold text-primary underline-offset-4 hover:underline">
+              mostra
+            </button>
           </p>
         ) : (
           <Risultati esito={esito} persone={stato.persone} restrizioni={stato.restrizioni} />
         )}
+        <IdeeNuove
+          filtri={{
+            dichiarati: stato.dichiarati,
+            staseraManca: stato.staseraManca.filter((id) => base.includes(id)),
+            esclusi: stato.esclusi,
+            restrizioni: stato.restrizioni,
+            tempoMax: stato.tempoMax,
+            portata: stato.portata,
+            persone: stato.persone,
+          }}
+          richiesta={stato.richiesta}
+          idee={stato.idee}
+          onRichiesta={(richiesta) => cambia({ richiesta })}
+          onIdee={(idee) => {
+            cambia({ idee });
+            setMostraRisultati(false);
+          }}
+          tetto={tetto}
+          recenti={recenti}
+        />
       </div>
 
       {foglio === "filtri" && (

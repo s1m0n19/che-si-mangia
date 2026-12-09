@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeftRight, Check, Heart, Sparkles } from "lucide-react";
+import { ArrowLeftRight, Check, Heart } from "lucide-react";
 import Link from "next/link";
 import { formattaMinuti, NOMI_PORTATE } from "@/domain/formato";
 import { NOMI_RESTRIZIONI, type Esito, type Restrizione, type Risultato } from "@/domain/ricerca";
@@ -79,13 +79,6 @@ export function Risultati({ esito, persone, restrizioni }: { esito: Esito; perso
         </>
       )}
       {restrizioni.length > 0 && <p className="rounded-lg bg-secondary px-3 py-2.5 text-[13px] leading-snug text-muted-foreground">{AVVISO_SICUREZZA}</p>}
-      <div className="flex flex-col gap-1.5 rounded-2xl border-[1.5px] border-dashed border-input bg-card p-3.5 md:flex-row md:items-center md:gap-4">
-        <div aria-disabled="true" className="flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-muted font-semibold text-muted-foreground md:justify-start md:bg-transparent">
-          <Sparkles aria-hidden className="size-4.5" />
-          Proponimi qualcosa di nuovo
-        </div>
-        <p className="text-center text-[13px] text-muted-foreground">Con l&apos;IA, in arrivo nella fase 6</p>
-      </div>
     </div>
   );
 }
