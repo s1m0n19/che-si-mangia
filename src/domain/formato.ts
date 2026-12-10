@@ -23,6 +23,11 @@ const PLURALI: Partial<Record<Unita, string>> = {
   pizzico: "pizzichi",
 };
 
+/** Nome dell'unità al singolare o al plurale: 1 cucchiaio, 2 cucchiai. */
+export function nomeUnita(unita: Unita, quantita: number): string {
+  return quantita > 1 ? (PLURALI[unita] ?? unita) : unita;
+}
+
 /** 1.5 → "1,5"; al massimo due decimali. */
 export function formattaNumero(n: number): string {
   return new Intl.NumberFormat("it-IT", { maximumFractionDigits: 2 }).format(n);
@@ -37,8 +42,7 @@ export function formattaQuantita(r: Pick<RigaIngrediente, "quantita" | "unita" |
   if (r.quantita === null || r.unita === null) return "";
   const n = formattaNumero(r.quantita);
   if (r.unita === "pezzo") return n;
-  const unita = r.quantita > 1 ? (PLURALI[r.unita] ?? r.unita) : r.unita;
-  return `${n} ${unita}`;
+  return `${n} ${nomeUnita(r.unita, r.quantita)}`;
 }
 
 /** 40 → "40 min"; null → null. */

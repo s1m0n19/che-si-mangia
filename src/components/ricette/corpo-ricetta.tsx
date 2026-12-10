@@ -6,6 +6,7 @@ import { useState, type ReactNode } from "react";
 import type { Proprieta4 } from "@/domain/gestione-ingredienti";
 import { daOmettere } from "@/domain/cucina";
 import { formattaPersone, formattaQuantita } from "@/domain/formato";
+import { passaggiPerPersone, type PezzoPassaggio } from "@/domain/passaggi";
 import { righePerPersone } from "@/domain/porzioni";
 import { NOMI_RESTRIZIONI, type Restrizione } from "@/domain/ricerca";
 import type { Ricetta, RigaIngrediente } from "@/domain/ricetta";
@@ -22,6 +23,33 @@ export function perGruppo<R extends Pick<RigaIngrediente, "gruppo">>(righe: R[])
     else gruppi.push({ nome: riga.gruppo, righe: [{ riga, indice }] });
   });
   return gruppi;
+}
+
+/** Testo di un passaggio con le quantità ricalcolate in evidenza (solo se le persone sono cambiate). */
+export function TestoPassaggio({ pezzi, evidenzia }: { pezzi: PezzoPassaggio[]; evidenzia: boolean }) {
+  return pezzi.map((p, i) =>
+    p.ricalcolata && evidenzia ? (
+      <strong key={i} className="font-semibold text-primary">
+        {p.testo}
+        {p.arrotondato && (
+          <sup title="Arrotondato" className="ml-0.5 text-xs font-normal text-muted-foreground">
+            ≈<span className="sr-only"> arrotondato</span>
+          </sup>
+        )}
+      </strong>
+    ) : (
+      <span key={i}>{p.testo}</span>
+    ),
+  );
+}
+
+/** Avviso per le quantità dei passaggi che non si sono potute ricalcolare. */
+export function AvvisoPassaggi({ porzioni, nessunaRicalcolata }: { porzioni: number; nessunaRicalcolata: boolean }) {
+  return (
+    <p className="rounded-lg bg-secondary px-3 py-2 text-[14px] leading-snug text-muted-foreground">
+      {nessunaRicalcolata ? "Le quantità" : "Le altre quantità"} scritte nei passaggi sono per {formattaPersone(porzioni)}.
+    </p>
+  );
 }
 
 /** Selettore delle persone con pulsanti grandi [D46]. */
@@ -81,6 +109,7 @@ export function CorpoRicetta({
   const parametri = new URLSearchParams({ persone: String(persone) });
   if (restrizioni.length) parametri.set("senza", restrizioni.join(","));
   const nomiOmessi = [...omettere].map((i) => r.ingredienti[i].ingrediente);
+  const passi = passaggiPerPersone(r.passaggi, r.ingredienti, r.porzioni, persone);
 
   return (
     <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start lg:gap-10">
@@ -155,13 +184,16 @@ export function CorpoRicetta({
           <h2 id="ric-passaggi" className="text-2xl font-medium">
             Passaggi
           </h2>
+          {ricalcolata && passi.altreQuantita && <AvvisoPassaggi porzioni={r.porzioni} nessunaRicalcolata={!passi.passaggi.flat().some((p) => p.ricalcolata)} />}
           <ol className="flex flex-col gap-4">
-            {r.passaggi.map((p, i) => (
+            {passi.passaggi.map((p, i) => (
               <li key={i} className="flex gap-3.5">
                 <span aria-hidden className="w-6 shrink-0 font-heading text-xl font-semibold text-primary">
                   {i + 1}
                 </span>
-                <p className="flex-1 text-[17px] leading-relaxed whitespace-pre-line">{p}</p>
+                <p className="flex-1 text-[17px] leading-relaxed whitespace-pre-line">
+                  <TestoPassaggio pezzi={p} evidenzia={ricalcolata} />
+                </p>
               </li>
             ))}
           </ol>

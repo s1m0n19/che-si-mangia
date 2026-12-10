@@ -106,6 +106,7 @@ I suggerimenti di Claude **non** sono requisiti finché non compaiono in "Confer
 | D97 | Ricetta generata non salvata: si può cucinare subito; spunte e persone restano sul dispositivo (niente "In corso oggi"); resta in "Idee recenti" e si può salvare dopo | Fase 6 |
 | D98 | Idee IA: campo facoltativo di richiesta libera ("qualcosa di leggero per stasera"); si possono chiedere idee anche senza ingredienti | Fase 6 |
 | D99 | Tetto di spesa modificabile da Impostazioni (pagina "Stile di cucina e IA", con il consumo del mese), 0–20 € a passi di 1 €, predefinito 3 € | Fase 6 |
+| D100 | Quantità nei passaggi ricalcolate con le persone (anticipo di D29): solo quelle con unità che corrispondono a una riga della ricetta, più l'equivalenza tra parentesi che le segue; le altre restano con l'avviso "sono per N persone". L'IA non ripete le dosi nei passaggi | Fase 6 (dopo il collaudo) |
 
 ## 🟡 Preferenze espresse (non definitive)
 

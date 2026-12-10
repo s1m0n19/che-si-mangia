@@ -4,10 +4,11 @@ import { ChevronLeft, Sun, SunDim } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { salvaStatoCotturaAzione } from "@/app/(app)/ricette/azioni";
-import { perGruppo, Porzioni } from "@/components/ricette/corpo-ricetta";
+import { AvvisoPassaggi, perGruppo, Porzioni, TestoPassaggio } from "@/components/ricette/corpo-ricetta";
 import { alternaSpunta, daOmettere, passaggioCorrente } from "@/domain/cucina";
 import type { Proprieta4 } from "@/domain/gestione-ingredienti";
 import { formattaQuantita } from "@/domain/formato";
+import { passaggiPerPersone } from "@/domain/passaggi";
 import { righePerPersone } from "@/domain/porzioni";
 import type { Restrizione } from "@/domain/ricerca";
 import type { Ricetta } from "@/domain/ricetta";
@@ -118,6 +119,8 @@ export function ModalitaCucina({
   const righe = righePerPersone(r.ingredienti, r.porzioni, persone);
   const omettere = daOmettere(r.ingredienti.map((x, i) => ({ facoltativo: x.facoltativo, proprieta: proprietaRighe[i] })), restrizioni);
   const corrente = passaggioCorrente(r.passaggi.length, passaggi);
+  const ricalcolata = persone !== r.porzioni;
+  const passi = passaggiPerPersone(r.passaggi, r.ingredienti, r.porzioni, persone);
   const uscita = new URLSearchParams({ persone: String(persone) });
   if (restrizioni.length) uscita.set("senza", restrizioni.join(","));
 
@@ -197,8 +200,9 @@ export function ModalitaCucina({
               · {corrente === null ? "tutti fatti" : `${corrente + 1} di ${r.passaggi.length}`}
             </span>
           </h2>
+          {ricalcolata && passi.altreQuantita && <AvvisoPassaggi porzioni={r.porzioni} nessunaRicalcolata={!passi.passaggi.flat().some((p) => p.ricalcolata)} />}
           <ol className="flex flex-col gap-2.5">
-            {r.passaggi.map((p, i) => {
+            {passi.passaggi.map((p, i) => {
               const fatto = passaggi.includes(i);
               const attuale = i === corrente;
               return (
@@ -213,7 +217,9 @@ export function ModalitaCucina({
                   >
                     <input type="checkbox" checked={fatto} onChange={() => setPassaggi((x) => alternaSpunta(x, i))} className="mt-1 size-6.5 shrink-0 accent-primary" />
                     <span className={cn("min-w-5 font-heading text-xl", attuale && "font-semibold text-primary")}>{i + 1}</span>
-                    <span className={cn("text-[19px] leading-snug whitespace-pre-line lg:text-[21px]", fatto && "line-through", attuale && "text-[21px] lg:text-[23px]")}>{p}</span>
+                    <span className={cn("text-[19px] leading-snug whitespace-pre-line lg:text-[21px]", fatto && "line-through", attuale && "text-[21px] lg:text-[23px]")}>
+                      <TestoPassaggio pezzi={p} evidenzia={ricalcolata} />
+                    </span>
                   </label>
                 </li>
               );

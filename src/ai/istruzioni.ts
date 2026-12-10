@@ -48,6 +48,7 @@ const FORMATO = `Forma dei dati
 const PRECISIONE = `Precisione
 - Dosi esatte in grammi, millilitri o pezzi; "q.b." solo per sale, pepe e ingredienti simili.
 - L'acqua per lessare (pasta, riso, verdure) e il suo sale non vanno tra gli ingredienti: indicali nei passaggi ("in abbondante acqua salata"). Il sale e il pepe per condire restano tra gli ingredienti, a "q.b.".
+- Nei passaggi non ripetere le dosi degli ingredienti ("unisci il burro", non "unisci 30 g di burro"): le dosi stanno nella lista e si ricalcolano quando cambiano le persone. Se un ingrediente si usa in più momenti, dividilo a parole ("metà del burro", "il brodo rimasto").
 - Tempi e temperature per ogni cottura, con i segnali per capire quando è pronto (colore, consistenza, temperatura al cuore per le carni).
 - Per i piatti della tradizione rispetta la ricetta classica; se te ne discosti, dichiaralo nelle note.
 - Dosi coerenti con il numero di persone, ingredienti e passaggi coerenti tra loro: ogni ingrediente elencato è usato nei passaggi e viceversa.`;
