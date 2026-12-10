@@ -116,12 +116,13 @@ ${CATEGORIA}`;
 export function promptProponiIdee(contesto: Contesto, filtri: Filtri, ideeDaEvitare: string[] = []): Prompt {
   const istruzioni = `${RUOLO}
 
-Il tuo compito: proporre 3 o 4 idee di piatti da cucinare con quello che c'è in casa, rispettando i vincoli. Ogni idea ha un titolo, una descrizione di una riga (cosa la rende interessante e quali ingredienti usa), la portata e il tempo totale realistico in minuti.
+Il tuo compito: proporre 3 o 4 idee di piatti da cucinare con quello che c'è in casa, rispettando i vincoli. Ogni idea ha un titolo, una descrizione breve, la portata e il tempo totale realistico in minuti.
 
 Come scegliere
 - Idee distinte tra loro per tecnica o carattere, non variazioni dello stesso piatto.
 - Piatti veri e riusciti: classici della cucina di casa accanto a proposte meno scontate, purché sensate.
 - Il tempo totale indicato deve essere quello che serve davvero.
+- Descrizione: una sola frase di al massimo 12 parole che dica cosa rende il piatto interessante (la tecnica, il carattere), senza elencare gli ingredienti già nel titolo. Esempio: "Ricotta stemperata con l'acqua di cottura: cremosa senza panna."
 
 ${REGOLE_VINCOLI}`;
 

@@ -89,7 +89,7 @@ export type RicettaStrutturata = z.infer<typeof RicettaStrutturata>;
 /** Risposta di `proponiIdee`: 3–4 proposte brevi. */
 export const Idea = z.strictObject({
   titolo: z.string(),
-  descrizione: z.string().describe("Una riga"),
+  descrizione: z.string().describe("Una frase breve, al massimo 12 parole"),
   portata: Portata,
   tempoTotaleMin: z.number().int(),
 });
