@@ -3,17 +3,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { statoTettoDelMese } from "@/ai";
 import { richiediSessione } from "@/auth/sessione";
 import { CorpoRicetta } from "@/components/ricette/corpo-ricetta";
 import { Cuore } from "@/components/ricette/cuore";
 import { EliminaRicetta } from "@/components/ricette/elimina-ricetta";
 import { SegnaAperta } from "@/components/ricette/segna-aperta";
+import { ChiediVariante } from "@/components/varianti/chiedi-variante";
 import { leggiStatoCottura } from "@/data/cucina";
 import { leggiRicetta } from "@/data/ricette";
 import { leggiRestrizioni } from "@/domain/cucina";
 import { formattaMinuti, NOMI_PORTATE } from "@/domain/formato";
 
 type Props = PageProps<"/ricette/[id]">;
+
+/** "Chiedi una variante" chiama l'IA da questa pagina (fino a un minuto, con un eventuale secondo tentativo). */
+export const maxDuration = 300;
 
 /** Pagina ricetta [SPEC §6.5, D46]: porzioni regolabili, "Cucina", Modifica, Elimina. */
 export default function RicettaPage({ params, searchParams }: Props) {
@@ -30,7 +35,7 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
   const sp = await searchParams;
-  const [archiviata, stato] = await Promise.all([leggiRicetta(id), leggiStatoCottura(id)]);
+  const [archiviata, stato, tetto] = await Promise.all([leggiRicetta(id), leggiStatoCottura(id), statoTettoDelMese()]);
   if (!archiviata) notFound();
   const { ricetta: r } = archiviata;
 
@@ -75,11 +80,12 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
       <CorpoRicetta cucina={`/ricette/${id}/cucina`} ricetta={r} proprietaRighe={archiviata.proprietaRighe} personeIniziali={persone} restrizioni={restrizioni} />
 
       <footer className="flex flex-col gap-4 border-t pt-5">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <Link href={`/ricette/${id}/modifica`} className="flex min-h-12 items-center gap-2 rounded-full border-[1.5px] border-primary px-5 font-semibold text-primary hover:bg-primary/10">
             <Pencil aria-hidden className="size-4.5" />
             Modifica
           </Link>
+          <ChiediVariante id={id} titolo={r.titolo} tetto={tetto} />
           <span className="flex-1" />
           <EliminaRicetta id={id} titolo={r.titolo} />
         </div>

@@ -59,6 +59,7 @@ export function Revisione({
   indietro,
   proposte = [],
   avviso,
+  variante = false,
 }: {
   iniziale: Ricetta | null;
   modo: ModoRevisione;
@@ -70,6 +71,8 @@ export function Revisione({
   proposte?: PropostaIngrediente[];
   /** Avviso in cima, es. "Preparata dall'IA…" (fase 5). */
   avviso?: string;
+  /** Variante preparata dall'IA (fase 6): niente "Elimina", e uscendo senza salvare si chiede conferma. */
+  variante?: boolean;
 }) {
   const router = useRouter();
   const [modulo, setModulo] = useState<ModuloRicetta>(() => (iniziale ? moduloDa(iniziale) : moduloVuoto()));
@@ -92,7 +95,7 @@ export function Revisione({
     (p) => !riconosciuti.has(normalizzaNome(p.nome)) && righeTutte.some((r) => normalizzaNome(r.ingrediente) === normalizzaNome(p.nome)),
   );
   // Una ricetta nuova già precompilata (IA, link) andrebbe persa uscendo: conta come modificata.
-  const modificato = (modo.tipo === "nuova" && iniziale !== null) || JSON.stringify(ricettaDa(modulo)) !== partenza;
+  const modificato = (modo.tipo === "nuova" && iniziale !== null) || variante || JSON.stringify(ricettaDa(modulo)) !== partenza;
 
   useEffect(() => {
     if (!modificato) return;
@@ -247,7 +250,7 @@ export function Revisione({
           Annulla
         </button>
         <h1 className="flex-1 text-center text-xl font-semibold lg:text-left lg:text-[26px]">
-          {modo.tipo === "modifica" ? "Modifica ricetta" : "Nuova ricetta"}
+          {variante ? "Variante" : modo.tipo === "modifica" ? "Modifica ricetta" : "Nuova ricetta"}
         </h1>
         <span className="w-[92px] lg:hidden" />
         <div className="hidden gap-2.5 lg:flex">{pulsanti}</div>
@@ -451,7 +454,7 @@ export function Revisione({
           />
         </section>
 
-        {modo.tipo === "modifica" && (
+        {modo.tipo === "modifica" && !variante && (
           <div className="lg:col-start-1">
             <button type="button" onClick={() => setChiedi("eliminazione")} className="flex min-h-11 items-center gap-1.5 px-1 text-[15px] font-semibold text-primary">
               <Trash2 aria-hidden className="size-4.5" />

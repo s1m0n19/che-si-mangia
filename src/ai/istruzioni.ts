@@ -47,6 +47,7 @@ const FORMATO = `Forma dei dati
 
 const PRECISIONE = `Precisione
 - Dosi esatte in grammi, millilitri o pezzi; "q.b." solo per sale, pepe e ingredienti simili.
+- L'acqua per lessare (pasta, riso, verdure) e il suo sale non vanno tra gli ingredienti: indicali nei passaggi ("in abbondante acqua salata"). Il sale e il pepe per condire restano tra gli ingredienti, a "q.b.".
 - Tempi e temperature per ogni cottura, con i segnali per capire quando è pronto (colore, consistenza, temperatura al cuore per le carni).
 - Per i piatti della tradizione rispetta la ricetta classica; se te ne discosti, dichiaralo nelle note.
 - Dosi coerenti con il numero di persone, ingredienti e passaggi coerenti tra loro: ogni ingrediente elencato è usato nei passaggi e viceversa.`;
@@ -156,7 +157,7 @@ ${CATEGORIA}`;
   };
 }
 
-export function promptCreaVariante(contesto: Contesto, ricetta: Ricetta, richiesta: string): Prompt {
+export function promptCreaVariante(contesto: Contesto, ricetta: Ricetta, richiesta: string, nomiInArchivio: string[] = []): Prompt {
   const istruzioni = `${RUOLO}
 
 Il tuo compito: creare una variante di una ricetta esistente secondo la richiesta, restando il più possibile fedele allo spirito dell'originale.
@@ -165,14 +166,18 @@ Come procedere
 - Cambia solo ciò che la richiesta rende necessario e mantieni il resto (tecnica, struttura, tono dei passaggi).
 - Ogni sostituzione deve funzionare in cucina: adegua dosi, tempi e passaggi di conseguenza. Se cambiano le persone, ricalcola le dosi con buon senso (uova e pezzi interi, tempi di cottura di teglie più grandi).
 - Se la richiesta implica una restrizione ("vegetariana", "senza glutine"), rispettala in modo assoluto.
+- "Con quello che ho" significa: adatta la ricetta agli ingredienti che ho sempre in casa, sostituendo quelli che mancano.
 - Nella sintesi delle modifiche spiega in poche righe cosa hai cambiato e perché.
 
 ${PRECISIONE}
 
-${FORMATO}`;
+${FORMATO}
+
+${CLASSIFICAZIONE}
+${CATEGORIA}`;
 
   return {
     istruzioni,
-    messaggio: `${testoContesto(contesto)}\n\nRicetta di partenza (JSON):\n${JSON.stringify(ricetta, null, 2)}\n\nRichiesta: ${richiesta}`,
+    messaggio: `${testoContesto(contesto)}\n\nRicetta di partenza (JSON):\n${JSON.stringify(ricetta, null, 2)}\n\nRichiesta: ${richiesta}${testoArchivio(nomiInArchivio)}`,
   };
 }

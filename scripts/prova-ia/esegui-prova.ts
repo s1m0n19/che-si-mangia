@@ -72,14 +72,14 @@ async function main() {
         const prima = (idee.dati as { idee: { titolo: string; descrizione: string }[] }).idee[0];
         await prova(f, `${i.id}b`, () => ai.generaRicetta(CONTESTO, i.filtri, `${prima.titolo} — ${prima.descrizione}`, [], o));
       }),
-      ...VARIANTI.filter((v) => v.ricetta).map((v) => () => prova(f, v.id, () => ai.creaVariante(CONTESTO, v.ricetta!, v.richiesta, o))),
+      ...VARIANTI.filter((v) => v.ricetta).map((v) => () => prova(f, v.id, () => ai.creaVariante(CONTESTO, v.ricetta!, v.richiesta, [], o))),
     ];
     await aGruppi(lavori, PARALLELE_PER_FORNITORE);
 
     // V1 parte dalla carbonara scritta dallo stesso modello in C1 (kit, T8).
     const v1 = VARIANTI.find((v) => !v.ricetta)!;
     const c1 = leggi(f, "C1");
-    if (c1 && !c1.errore) await prova(f, v1.id, () => ai.creaVariante(CONTESTO, c1.dati as never, v1.richiesta, o));
+    if (c1 && !c1.errore) await prova(f, v1.id, () => ai.creaVariante(CONTESTO, c1.dati as never, v1.richiesta, [], o));
   }
 
   const inizio = Date.now();

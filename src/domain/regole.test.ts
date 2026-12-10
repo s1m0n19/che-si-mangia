@@ -85,6 +85,8 @@ describe("problemiIdee e problemiVariante", () => {
   });
 
   it("vuole la sintesi delle modifiche nella variante", () => {
-    expect(problemiVariante({ ricetta: ricetta(), modifiche: "" })).toEqual(["sintesi delle modifiche mancante"]);
+    const classificazione = ricetta().ingredienti.map((r) => ({ ingrediente: r.ingrediente, famiglia: "x", categoria: "Pasta, riso e pane" as const, glutine: false, lattosio: false, carnePesce: false, origineAnimale: false }));
+    expect(problemiVariante({ ricetta: ricetta(), classificazione, modifiche: "" })).toEqual(["sintesi delle modifiche mancante"]);
+    expect(problemiVariante({ ricetta: ricetta(), classificazione: [], modifiche: "ok" })).toHaveLength(ricetta().ingredienti.length);
   });
 });

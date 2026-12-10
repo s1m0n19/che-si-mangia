@@ -97,9 +97,10 @@ export const Idee = z.strictObject({ idee: z.array(Idea) });
 export type Idea = z.infer<typeof Idea>;
 export type Idee = z.infer<typeof Idee>;
 
-/** Risposta di `creaVariante`: la ricetta modificata e cosa è cambiato. */
+/** Risposta di `creaVariante`: la ricetta modificata, la classificazione dei suoi ingredienti e cosa è cambiato. */
 export const Variante = z.strictObject({
   ricetta: Ricetta,
+  classificazione: z.array(ClassificazioneIngrediente),
   modifiche: z.string().describe("Sintesi delle modifiche rispetto alla ricetta di partenza"),
 });
 export type Variante = z.infer<typeof Variante>;

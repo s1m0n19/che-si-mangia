@@ -88,10 +88,11 @@ export async function generaRicetta(contesto: Contesto, filtri: Filtri, idea: st
   });
 }
 
-export async function creaVariante(contesto: Contesto, ricetta: Ricetta, richiesta: string, o: Opzioni = {}) {
+/** Variante di una ricetta [RF-34], con la classificazione degli ingredienti per il riepilogo dei nuovi [D95]. */
+export async function creaVariante(contesto: Contesto, ricetta: Ricetta, richiesta: string, nomiInArchivio: string[] = [], o: Opzioni = {}) {
   await primaDiChiamare(o);
   return eseguiCompito({
-    ...promptCreaVariante(contesto, ricetta, richiesta),
+    ...promptCreaVariante(contesto, ricetta, richiesta, nomiInArchivio),
     fornitore: scegli(o),
     compito: "creaVariante",
     schema: Variante,

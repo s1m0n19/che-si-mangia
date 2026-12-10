@@ -67,7 +67,7 @@ export function problemiIdee(i: Idee): string[] {
 }
 
 export function problemiVariante(v: Variante): string[] {
-  const p = problemiRicetta(v.ricetta);
+  const p = problemiStrutturata(v);
   if (vuoto(v.modifiche)) p.push("sintesi delle modifiche mancante");
   return p;
 }
