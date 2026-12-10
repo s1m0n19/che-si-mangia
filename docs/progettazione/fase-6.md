@@ -49,4 +49,4 @@ Scelte tecniche (Claude):
 - Build, lint e test verdi; pubblicato in produzione
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-08: tavole "Fase 6 · Generazione, idee recenti, varianti"; D97–D99) · [x] 2 · [x] 3 (prova reale riuscita il 2026-12-09) · [x] 4 (codice; prova reale da fare) · [ ] 5 · [ ] 6
+- [x] 1 (mockup approvato il 2026-12-08: tavole "Fase 6 · Generazione, idee recenti, varianti"; D97–D99) · [x] 2 · [x] 3 (prova reale riuscita il 2026-12-09) · [x] 4 (prova reale riuscita il 2026-12-10) · [ ] 5 · [ ] 6
