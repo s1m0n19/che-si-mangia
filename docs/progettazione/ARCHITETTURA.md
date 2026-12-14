@@ -153,16 +153,17 @@ Si esegue a ogni tasto: con centinaia di ricette richiede pochi millisecondi.
 {
   "formato": "che-si-mangia-export",
   "versione": 1,
-  "esportato_il": "2026-11-23T10:00:00Z",
+  "esportatoIl": "2026-11-23T10:00:00.000Z",
   "dati": {
     "ricette": [ … ],
     "ingredienti": { "famiglie": [ … ], "varianti": [ … ], "sinonimi": [ … ] },
     "tag": [ … ],
-    "base_fissa": [ … ],
-    "impostazioni": { "stile_cucina": "…", "tetto_spesa_ia": 3 }
+    "baseFissa": [ … ],
+    "impostazioni": { "stileCucina": "…", "tettoEur": 3 }
   }
 }
 ```
+- Schema e controlli in `domain/esportazione.ts` (nomi dei campi in camelCase, come nel codice).
 - **Versionato**: il campo `versione` permette di convertire i file vecchi nelle versioni future dell'app.
 - **Esclusi**: stato di cottura, idee IA, consumi IA, dati di login.
 - Formato **JSON** leggibile, con gli identificativi originali per preservare i collegamenti (varianti, ricette di partenza).

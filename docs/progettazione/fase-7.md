@@ -39,4 +39,4 @@ Scelte tecniche (Claude):
 - Collaudo dell'utente in locale; push dopo conferma; prova di export in produzione e verifica che il file si riapra.
 
 ## Stato
-- [ ] 1 · [ ] 2 · [ ] 3 · [ ] 4 · [ ] 5
+- [x] 1 (mockup approvato il 2026-12-14: tavole "Fase 7 · Export, ripristino, promemoria, invio") · [x] 2 · [ ] 3 · [ ] 4 · [ ] 5

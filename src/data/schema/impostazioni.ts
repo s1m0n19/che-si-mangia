@@ -52,7 +52,7 @@ export const cookingStateRelations = relations(cookingState, ({ one }) => ({
 
 /**
  * Impostazioni a riga unica (ARCHITETTURA §3.3): testo sullo stile di cucina per l'IA [D35, RF-61]
- * e tetto di spesa mensile in euro [D59, D99]. La riga ha sempre id 1.
+ * e tetto di spesa mensile in euro [D59, D99], data dell'ultimo export completo. La riga ha sempre id 1.
  */
 export const settings = pgTable(
   "settings",
@@ -60,6 +60,7 @@ export const settings = pgTable(
     id: integer().primaryKey().default(1),
     stileCucina: text().notNull().default(""),
     tettoEur: integer().notNull().default(3),
+    ultimoExportIl: timestamp({ withTimezone: true }), // promemoria della copia di sicurezza [RF-73]
     aggiornatoIl: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [check("settings_riga_unica", sql`${t.id} = 1`), check("settings_tetto", sql`${t.tettoEur} between 0 and 20`)],

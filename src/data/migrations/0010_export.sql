@@ -1,0 +1,1 @@
+ALTER TABLE "settings" ADD COLUMN "ultimo_export_il" timestamp with time zone;

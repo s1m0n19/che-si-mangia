@@ -9,11 +9,8 @@ import { datiElenco } from "@/data/gestione-ingredienti";
 
 export const metadata: Metadata = { title: "Impostazioni · Che si mangia?" };
 
-const IN_ARRIVO = [
-  { Icona: Download, titolo: "Export e ripristino", descrizione: "Copia di sicurezza dell'archivio", fase: "fase 7" },
-] as const;
 
-/** Impostazioni [SPEC §6.7, §10.1]: le sezioni non ancora sviluppate mostrano la loro fase. */
+/** Impostazioni [SPEC §6.7, §10.1]. */
 export default function ImpostazioniPage() {
   return (
     <div className="flex flex-col gap-7">
@@ -51,16 +48,14 @@ export default function ImpostazioniPage() {
           </span>
           <ChevronRight aria-hidden className="size-5 text-muted-foreground" />
         </Link>
-        {IN_ARRIVO.map(({ Icona, titolo, descrizione, fase }, i) => (
-          <div key={titolo} className={`flex min-h-16 items-center gap-3.5 px-4 py-3.5 text-muted-foreground ${i < IN_ARRIVO.length - 1 ? "border-b" : ""}`}>
-            <Icona aria-hidden className="size-6 shrink-0" strokeWidth={1.8} />
-            <span className="flex flex-1 flex-col gap-0.5">
-              <span className="font-heading text-[19px] text-foreground/75">{titolo}</span>
-              <span className="text-sm">{descrizione}</span>
-            </span>
-            <span className="rounded-full bg-secondary px-2.5 py-0.5 text-[13px] font-semibold">{fase}</span>
-          </div>
-        ))}
+        <Link href="/impostazioni/export" className="flex min-h-16 items-center gap-3.5 px-4 py-3.5 hover:bg-secondary/50">
+          <Download aria-hidden className="size-6 shrink-0 text-primary" strokeWidth={1.8} />
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-heading text-[19px] font-semibold">Export e ripristino</span>
+            <span className="text-sm text-muted-foreground">Copia di sicurezza dell&apos;archivio</span>
+          </span>
+          <ChevronRight aria-hidden className="size-5 text-muted-foreground" />
+        </Link>
       </nav>
 
       <section aria-labelledby="account" className="flex flex-col gap-2">
