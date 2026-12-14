@@ -1,10 +1,11 @@
 import { ChevronRight, CookingPot } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Promemoria } from "@/components/export/promemoria-server";
 import { SezioniHome } from "@/components/home/sezioni";
 import { Saluto } from "@/components/saluto";
 
-/** Home [RF-50, D43]: il grande pulsante "Cosa cucino?", poi "In corso oggi" e "Aperte di recente". */
+/** Home [RF-50, D43]: il grande pulsante "Cosa cucino?", il promemoria della copia [RF-73], poi "In corso oggi" e "Aperte di recente". */
 export default function CucinoPage() {
   return (
     <div className="flex flex-col gap-7">
@@ -25,6 +26,9 @@ export default function CucinoPage() {
         </span>
         <ChevronRight aria-hidden className="size-5.5 shrink-0" strokeWidth={2} />
       </Link>
+      <Suspense>
+        <Promemoria />
+      </Suspense>
       <Suspense fallback={<div className="h-40 animate-pulse rounded-2xl bg-muted" aria-busy="true" />}>
         <SezioniHome />
       </Suspense>

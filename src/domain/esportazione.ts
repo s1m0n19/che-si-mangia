@@ -266,3 +266,14 @@ export function copiaDaRifare(ultimo: Date | null, adesso: Date, ricette: number
   if (!ultimo) return ricette > 0;
   return adesso.getTime() - ultimo.getTime() > GIORNI_PROMEMORIA * GIORNO_MS;
 }
+
+/** Testo del promemoria nella home: "L'ultima è del 2 novembre: da allora hai aggiunto 4 ricette." */
+export function testoPromemoria(ultimo: Date | null, nuove: number): string {
+  if (!ultimo) return "Non hai ancora scaricato una copia dell'archivio.";
+  const data = new Intl.DateTimeFormat("it-IT", { timeZone: FUSO_ORARIO, day: "numeric", month: "long" }).format(ultimo);
+  if (nuove === 0) return `L'ultima è del ${data}.`;
+  return `L'ultima è del ${data}: da allora hai aggiunto ${nuove === 1 ? "1 ricetta" : `${nuove} ricette`}.`;
+}
+
+/** "Più tardi" nasconde il promemoria per una settimana (solo su questo dispositivo). */
+export const GIORNI_RINVIO_PROMEMORIA = 7;

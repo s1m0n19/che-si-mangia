@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   copiaDaRifare,
+  testoPromemoria,
   creaFileExport,
   descriviUltimoExport,
   durataIso,
@@ -173,6 +174,12 @@ describe("ultima copia e promemoria [RF-73]", () => {
     expect(descriviUltimoExport(null, adesso)).toBeNull();
     expect(descriviUltimoExport(new Date("2026-12-14T07:00:00Z"), adesso)).toBe("Ultima copia oggi");
     expect(descriviUltimoExport(new Date("2026-11-02T10:00:00Z"), adesso)).toBe("Ultima copia il 2 novembre, 42 giorni fa");
+  });
+
+  it("testo del promemoria", () => {
+    expect(testoPromemoria(null, 3)).toBe("Non hai ancora scaricato una copia dell'archivio.");
+    expect(testoPromemoria(new Date("2026-11-02T10:00:00Z"), 4)).toBe("L'ultima è del 2 novembre: da allora hai aggiunto 4 ricette.");
+    expect(testoPromemoria(new Date("2026-11-02T10:00:00Z"), 0)).toBe("L'ultima è del 2 novembre.");
   });
 
   it("chiede una copia dopo 30 giorni, o se non c'è mai stata e ci sono ricette", () => {

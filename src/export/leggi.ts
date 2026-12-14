@@ -103,11 +103,15 @@ export async function segnaUltimoExport(): Promise<void> {
     .onConflictDoUpdate({ target: settings.id, set: { ultimoExportIl: sql`now()` } });
 }
 
-/** Data dell'ultimo export completo e numero di ricette, per la pagina e il promemoria. */
-export async function statoCopia(): Promise<{ ultimoExportIl: Date | null; ricette: number }> {
-  const [[s], [n]] = await db.batch([
-    db.select({ ultimoExportIl: settings.ultimoExportIl }).from(settings).where(eq(settings.id, 1)),
-    db.select({ n: sql<number>`count(*)::int` }).from(recipe),
-  ]);
-  return { ultimoExportIl: s?.ultimoExportIl ?? null, ricette: n?.n ?? 0 };
+/** Data dell'ultimo export completo, numero di ricette e ricette aggiunte da allora (pagina e promemoria). */
+export async function statoCopia(): Promise<{ ultimoExportIl: Date | null; ricette: number; nuove: number }> {
+  const [s] = await db.select({ ultimoExportIl: settings.ultimoExportIl }).from(settings).where(eq(settings.id, 1));
+  const ultimo = s?.ultimoExportIl ?? null;
+  const [n] = await db
+    .select({
+      ricette: sql<number>`count(*)::int`,
+      nuove: ultimo ? sql<number>`(count(*) filter (where ${recipe.creataIl} > ${ultimo.toISOString()}::timestamptz))::int` : sql<number>`count(*)::int`,
+    })
+    .from(recipe);
+  return { ultimoExportIl: ultimo, ricette: n?.ricette ?? 0, nuove: n?.nuove ?? 0 };
 }

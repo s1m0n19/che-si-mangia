@@ -2,7 +2,7 @@
 
 import { CookingPot } from "lucide-react";
 import Link from "next/link";
-import { useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import type { Proprieta4 } from "@/domain/gestione-ingredienti";
 import { daOmettere } from "@/domain/cucina";
 import { formattaPersone, formattaQuantita } from "@/domain/formato";
@@ -23,6 +23,21 @@ export function perGruppo<R extends Pick<RigaIngrediente, "gruppo">>(righe: R[])
     else gruppi.push({ nome: riga.gruppo, righe: [{ riga, indice }] });
   });
   return gruppi;
+}
+
+const PersoneContesto = createContext<[number, (n: number) => void] | null>(null);
+
+/** Persone scelte nella pagina ricetta, condivise con ciò che sta fuori dal corpo (es. "Invia"). */
+export function PersoneRicetta({ iniziali, children }: { iniziali: number; children: ReactNode }) {
+  const stato = useState(iniziali);
+  return <PersoneContesto value={stato}>{children}</PersoneContesto>;
+}
+
+/** Persone della pagina: quelle condivise da `PersoneRicetta`, se c'è, altrimenti uno stato locale. */
+export function usePersone(iniziali: number): [number, (n: number) => void] {
+  const condivise = useContext(PersoneContesto);
+  const locali = useState(iniziali);
+  return condivise ?? locali;
 }
 
 /** Testo di un passaggio con le quantità ricalcolate in evidenza (solo se le persone sono cambiate). */
@@ -102,7 +117,7 @@ export function CorpoRicetta({
   /** Altro sotto il pulsante della cucina (es. "Salva nel ricettario" per una ricetta generata). */
   children?: ReactNode;
 }) {
-  const [persone, setPersone] = useState(personeIniziali);
+  const [persone, setPersone] = usePersone(personeIniziali);
   const righe = righePerPersone(r.ingredienti, r.porzioni, persone);
   const omettere = daOmettere(r.ingredienti.map((x, i) => ({ facoltativo: x.facoltativo, proprieta: proprietaRighe[i] })), restrizioni);
   const ricalcolata = persone !== r.porzioni;

@@ -6,6 +6,8 @@ import { Suspense } from "react";
 import { richiediSessione } from "@/auth/sessione";
 import { Esci } from "@/components/esci";
 import { datiElenco } from "@/data/gestione-ingredienti";
+import { copiaDaRifare, descriviUltimoExport } from "@/domain/esportazione";
+import { statoCopia } from "@/export/leggi";
 
 export const metadata: Metadata = { title: "Impostazioni · Che si mangia?" };
 
@@ -52,7 +54,9 @@ export default function ImpostazioniPage() {
           <Download aria-hidden className="size-6 shrink-0 text-primary" strokeWidth={1.8} />
           <span className="flex flex-1 flex-col gap-0.5">
             <span className="font-heading text-[19px] font-semibold">Export e ripristino</span>
-            <span className="text-sm text-muted-foreground">Copia di sicurezza dell&apos;archivio</span>
+            <Suspense fallback={<span className="text-sm text-muted-foreground">Copia di sicurezza dell&apos;archivio</span>}>
+              <UltimaCopia />
+            </Suspense>
           </span>
           <ChevronRight aria-hidden className="size-5 text-muted-foreground" />
         </Link>
@@ -76,4 +80,18 @@ async function Conteggi() {
   await richiediSessione();
   const d = await datiElenco();
   return `${d.famiglie.length} famiglie · ${d.varianti.length} varianti · ${d.sinonimi.length} sinonimi`;
+}
+
+/** Data dell'ultima copia, in evidenza quando serve il promemoria [RF-73]. */
+async function UltimaCopia() {
+  await connection();
+  await richiediSessione();
+  const adesso = new Date();
+  const { ultimoExportIl, ricette } = await statoCopia();
+  const vecchia = copiaDaRifare(ultimoExportIl, adesso, ricette);
+  return (
+    <span className={vecchia ? "text-sm font-semibold text-primary" : "text-sm text-muted-foreground"}>
+      {descriviUltimoExport(ultimoExportIl, adesso) ?? "Nessuna copia finora"}
+    </span>
+  );
 }
