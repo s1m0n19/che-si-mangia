@@ -107,6 +107,7 @@ I suggerimenti di Claude **non** sono requisiti finché non compaiono in "Confer
 | D98 | Idee IA: campo facoltativo di richiesta libera ("qualcosa di leggero per stasera"); si possono chiedere idee anche senza ingredienti | Fase 6 |
 | D99 | Tetto di spesa modificabile da Impostazioni (pagina "Stile di cucina e IA", con il consumo del mese), 0–20 € a passi di 1 €, predefinito 3 € | Fase 6 |
 | D100 | Quantità nei passaggi ricalcolate con le persone (anticipo di D29): solo quelle con unità che corrispondono a una riga della ricetta, più l'equivalenza tra parentesi che le segue; le altre restano con l'avviso "sono per N persone". L'IA non ripete le dosi nei passaggi | Fase 6 (dopo il collaudo) |
+| D101 | Priorità dell'Evoluzione dopo l'MVP: fase 8 lista della spesa, "Sorprendimi", sostituzioni; fase 9 "Da foto o screenshot" (D96), difficoltà e attrezzatura; fase 10 consultazione offline. Restano fuori per ora: testo/voce libera per gli ingredienti, 14 allergeni UE | Dopo la fase 7 (2026-12-14) |
 
 ## 🟡 Preferenze espresse (non definitive)
 

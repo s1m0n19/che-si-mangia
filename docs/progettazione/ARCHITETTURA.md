@@ -254,6 +254,9 @@ La prova si svolge in **due fasi** [D78]:
 | **5** | Strutturazione da testo, import da link | §6.2, §12 |
 | **6** | Generazione, "Altre idee", cronologia, varianti, tetto di spesa | §6.4, §13 |
 | **7** | Export, ripristino, invio ricetta, promemoria | §6.8, §14 |
+| **8** | Lista della spesa dai mancanti, "Sorprendimi", sostituzioni | §16 Evoluzione, D101 |
+| **9** | Inserimento da foto o screenshot, difficoltà e attrezzatura | §16, D96, D101 |
+| **10** | Consultazione offline | §16, RNF-14, D101 |
 
 Al termine di ogni fase l'app è pubblicata e utilizzabile per quello che contiene.
 
