@@ -4,6 +4,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { richiediSessione } from "@/auth/sessione";
+import { Ripristino } from "@/components/export/ripristino";
 import { SezioneCopia } from "@/components/export/sezione-copia";
 import { copiaDaRifare, descriviUltimoExport, nomeFileExport } from "@/domain/esportazione";
 import { statoCopia } from "@/export/leggi";
@@ -22,6 +23,7 @@ export default function ExportPage() {
       <Suspense fallback={<div className="h-80 animate-pulse rounded-2xl bg-muted" aria-busy="true" />}>
         <Contenuto />
       </Suspense>
+      <Ripristino />
       <p className="rounded-lg bg-secondary px-3 py-2.5 text-[13px] leading-snug text-muted-foreground">
         Non sono nella copia: idee recenti, consumi dell&apos;IA e spunte della cucina di oggi. Il database ha anche i backup automatici del fornitore.
       </p>

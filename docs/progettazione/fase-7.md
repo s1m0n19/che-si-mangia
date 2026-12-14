@@ -39,4 +39,4 @@ Scelte tecniche (Claude):
 - Collaudo dell'utente in locale; push dopo conferma; prova di export in produzione e verifica che il file si riapra.
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-14: tavole "Fase 7 · Export, ripristino, promemoria, invio") · [x] 2 · [ ] 3 · [ ] 4 · [ ] 5
+- [x] 1 (mockup approvato il 2026-12-14: tavole "Fase 7 · Export, ripristino, promemoria, invio") · [x] 2 · [x] 3 (andata e ritorno sul ramo dev identica il 2026-12-14; errore a metà → archivio intatto) · [ ] 4 · [ ] 5
