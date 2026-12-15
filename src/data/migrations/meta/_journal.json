@@ -78,6 +78,13 @@
       "when": 1797234756377,
       "tag": "0010_export",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797331893225,
+      "tag": "0011_spesa",
+      "breakpoints": true
     }
   ]
 }

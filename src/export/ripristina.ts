@@ -18,6 +18,7 @@ import {
   recipeStep,
   recipeTag,
   settings,
+  shoppingItem,
   tag,
 } from "@/data/schema";
 import type { DatiExport } from "@/domain/esportazione";
@@ -39,9 +40,10 @@ export async function ripristinaArchivio(d: DatiExport): Promise<void> {
   const istruzioni: unknown[] = [];
   const inserisci = <T>(righe: T[], crea: (blocco: T[]) => unknown) => aBlocchi(righe).forEach((b) => istruzioni.push(crea(b)));
 
-  // 1. Svuota l'archivio (ordine dei collegamenti). Lo stato di cottura del giorno si azzera.
+  // 1. Svuota l'archivio (ordine dei collegamenti). Lo stato di cottura del giorno e la lista della spesa si azzerano.
   istruzioni.push(
     db.delete(cookingState),
+    db.delete(shoppingItem),
     db.delete(pantryStaple),
     db.delete(recipeTag),
     db.delete(recipeIngredient),

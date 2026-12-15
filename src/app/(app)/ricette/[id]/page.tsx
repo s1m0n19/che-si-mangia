@@ -10,9 +10,11 @@ import { Cuore } from "@/components/ricette/cuore";
 import { EliminaRicetta } from "@/components/ricette/elimina-ricetta";
 import { InviaRicetta } from "@/components/ricette/invia-ricetta";
 import { SegnaAperta } from "@/components/ricette/segna-aperta";
+import { AggiungiSpesa } from "@/components/spesa/aggiungi-spesa";
 import { ChiediVariante } from "@/components/varianti/chiedi-variante";
 import { leggiStatoCottura } from "@/data/cucina";
 import { leggiRicetta } from "@/data/ricette";
+import { baseFissaPerSpesa, righeRicettaPerSpesa } from "@/data/spesa";
 import { leggiRestrizioni } from "@/domain/cucina";
 import { formattaMinuti, NOMI_PORTATE } from "@/domain/formato";
 
@@ -36,7 +38,7 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
   const id = Number((await params).id);
   if (!Number.isInteger(id) || id <= 0) notFound();
   const sp = await searchParams;
-  const [archiviata, stato, tetto] = await Promise.all([leggiRicetta(id), leggiStatoCottura(id), statoTettoDelMese()]);
+  const [archiviata, stato, tetto, perSpesa, base] = await Promise.all([leggiRicetta(id), leggiStatoCottura(id), statoTettoDelMese(), righeRicettaPerSpesa(id), baseFissaPerSpesa()]);
   if (!archiviata) notFound();
   const { ricetta: r } = archiviata;
 
@@ -80,7 +82,9 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
           )}
         </header>
 
-        <CorpoRicetta cucina={`/ricette/${id}/cucina`} ricetta={r} proprietaRighe={archiviata.proprietaRighe} personeIniziali={persone} restrizioni={restrizioni} />
+        <CorpoRicetta cucina={`/ricette/${id}/cucina`} ricetta={r} proprietaRighe={archiviata.proprietaRighe} personeIniziali={persone} restrizioni={restrizioni}>
+          {perSpesa && <AggiungiSpesa id={id} titolo={r.titolo} porzioni={r.porzioni} righe={perSpesa.righe} base={base} />}
+        </CorpoRicetta>
 
         <footer className="flex flex-col gap-4 border-t pt-5">
           <div className="flex flex-wrap items-center gap-3">

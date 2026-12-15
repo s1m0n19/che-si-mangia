@@ -69,7 +69,7 @@ describe("CA-02 manca qualcosa", () => {
   it("elenca il guanciale mancante; con 3 mancanti la ricetta non compare", () => {
     const e = cerca([carbonara, tre], catalogo, richiesta({ dichiarati: id(I.uova, I.zucchine, I.pecorino, I.spaghetti) }));
     expect(titoli(e)).toEqual({ fattibili: [], manca: ["Carbonara di zucchine"] });
-    expect(e.mancaQualcosa[0].mancanti).toEqual([{ nome: "guanciale", stasera: false }]);
+    expect(e.mancaQualcosa[0].mancanti).toEqual([{ variantId: 7, nome: "guanciale", stasera: false }]);
   });
 });
 
@@ -101,7 +101,7 @@ describe("CA-04 stasera manca", () => {
   it("le uova della base fissa che stasera mancano contano come mancanti, segnate come tali", () => {
     const r = richiesta({ base: [...base, I.uova.variantId], dichiarati: id(I.zucchine), staseraManca: id(I.uova) });
     const e = cerca([frittata], catalogo, r);
-    expect(e.mancaQualcosa[0].mancanti).toEqual([{ nome: "uova", stasera: true }]);
+    expect(e.mancaQualcosa[0].mancanti).toEqual([{ variantId: 1, nome: "uova", stasera: true }]);
     expect(r.base).toContain(I.uova.variantId); // la base fissa resta com'era
     expect(titoli(cerca([frittata], catalogo, { ...r, staseraManca: [] })).fattibili).toEqual(["Frittata di zucchine"]);
   });

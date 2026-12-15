@@ -165,7 +165,7 @@ Si esegue a ogni tasto: con centinaia di ricette richiede pochi millisecondi.
 ```
 - Schema e controlli in `domain/esportazione.ts` (nomi dei campi in camelCase, come nel codice).
 - **Versionato**: il campo `versione` permette di convertire i file vecchi nelle versioni future dell'app.
-- **Esclusi**: stato di cottura, idee IA, consumi IA, dati di login.
+- **Esclusi**: stato di cottura, idee IA, consumi IA, lista della spesa (fase 8; il ripristino la svuota), dati di login.
 - Formato **JSON** leggibile, con gli identificativi originali per preservare i collegamenti (varianti, ricette di partenza).
 
 ### 5.2 Ripristino [D79]

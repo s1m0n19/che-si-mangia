@@ -66,8 +66,8 @@ export const RICHIESTA_VUOTA: Richiesta = {
 
 export interface Risultato {
   ricetta: RicettaRicerca;
-  /** Ingredienti essenziali mancanti; `stasera` = sarebbe in base fissa ma stasera manca. */
-  mancanti: { nome: string; stasera: boolean }[];
+  /** Ingredienti essenziali mancanti (variante della ricetta); `stasera` = sarebbe in base fissa ma stasera manca. */
+  mancanti: { variantId: number; nome: string; stasera: boolean }[];
   /** Righe coperte da un'altra variante della stessa famiglia [§11.2.3]. */
   variantiDiverse: { chiesto: string; disponibile: string }[];
   /** Facoltativi da omettere per rispettare restrizioni o esclusioni [D62]. */
@@ -142,7 +142,7 @@ export function cerca(ricette: RicettaRicerca[], catalogo: Map<number, Ingredien
       }
       const c = copertura(i, disp);
       if (c.tipo === "mancante") {
-        if (!mancanti.some((m) => m.nome === i.nome)) mancanti.push({ nome: i.nome, stasera: copertura(i, senzaManca).tipo !== "mancante" });
+        if (!mancanti.some((m) => m.nome === i.nome)) mancanti.push({ variantId: i.variantId, nome: i.nome, stasera: copertura(i, senzaManca).tipo !== "mancante" });
       } else if (c.tipo === "diversa" && !variantiDiverse.some((v) => v.chiesto === i.nome)) {
         variantiDiverse.push({ chiesto: i.nome, disponibile: c.disponibile });
       }

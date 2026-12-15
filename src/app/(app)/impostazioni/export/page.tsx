@@ -25,7 +25,7 @@ export default function ExportPage() {
       </Suspense>
       <Ripristino />
       <p className="rounded-lg bg-secondary px-3 py-2.5 text-[13px] leading-snug text-muted-foreground">
-        Non sono nella copia: idee recenti, consumi dell&apos;IA e spunte della cucina di oggi. Il database ha anche i backup automatici del fornitore.
+        Non sono nella copia: idee recenti, consumi dell&apos;IA, spunte della cucina di oggi e lista della spesa (che il ripristino svuota). Il database ha anche i backup automatici del fornitore.
       </p>
     </div>
   );

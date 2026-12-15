@@ -4,6 +4,7 @@ import { Share } from "lucide-react";
 import { useState } from "react";
 import { testoRicetta } from "@/domain/condivisione";
 import type { Ricetta } from "@/domain/ricetta";
+import { condividiTesto } from "@/lib/condividi";
 import { usePersone } from "./corpo-ricetta";
 
 /**
@@ -20,21 +21,9 @@ export function InviaRicetta({ ricetta }: { ricetta: Ricetta }) {
   }
 
   async function invia() {
-    const testo = testoRicetta(ricetta, persone);
-    if (typeof navigator.share === "function") {
-      try {
-        await navigator.share({ title: ricetta.titolo, text: testo });
-        return;
-      } catch (e) {
-        if (e instanceof DOMException && e.name === "AbortError") return; // chiusa dall'utente
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(testo);
-      mostra("Ricetta copiata");
-    } catch {
-      mostra("Non riesco a copiare la ricetta");
-    }
+    const esito = await condividiTesto(ricetta.titolo, testoRicetta(ricetta, persone));
+    if (esito === "copiato") mostra("Ricetta copiata");
+    if (esito === "errore") mostra("Non riesco a copiare la ricetta");
   }
 
   return (

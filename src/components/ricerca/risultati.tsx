@@ -5,6 +5,7 @@ import Link from "next/link";
 import { formattaMinuti, NOMI_PORTATE } from "@/domain/formato";
 import { NOMI_RESTRIZIONI, type Esito, type Restrizione, type Risultato } from "@/domain/ricerca";
 import { AVVISO_ETICHETTE as AVVISO_SICUREZZA } from "@/components/ricette/corpo-ricetta";
+import { InLista } from "@/components/spesa/in-lista";
 import { cn } from "@/lib/utils";
 
 function Voce({ r, persone, restrizioni, ultima }: { r: Risultato; persone: number | null; restrizioni: Restrizione[]; ultima: boolean }) {
@@ -15,8 +16,8 @@ function Voce({ r, persone, restrizioni, ultima }: { r: Risultato; persone: numb
   const href = `/ricette/${ricetta.id}?${parametri}`;
   const omettiTesto = restrizioni.length ? `${restrizioni.map((x) => NOMI_RESTRIZIONI[x]).join(" e ")} se ometti: ` : "ometti: ";
   return (
-    <li className={cn(!ultima && "border-b border-dashed border-input")}>
-      <Link href={href} className="flex items-center gap-3 py-2.5 hover:text-primary">
+    <li className={cn("flex items-center gap-2", !ultima && "border-b border-dashed border-input")}>
+      <Link href={href} className="flex flex-1 items-center gap-3 py-2.5 hover:text-primary">
         <span className="flex flex-1 flex-col gap-0.5">
           <span className="font-heading text-lg leading-snug">{ricetta.titolo}</span>
           <span className="text-sm text-muted-foreground">{[NOMI_PORTATE[ricetta.portata], formattaMinuti(ricetta.tempoTotaleMin)].filter(Boolean).join(" · ")}</span>
@@ -38,6 +39,7 @@ function Voce({ r, persone, restrizioni, ultima }: { r: Risultato; persone: numb
         </span>
         {ricetta.preferito && <Heart aria-label="Preferita" role="img" className="size-4.5 shrink-0 text-primary" fill="currentColor" />}
       </Link>
+      {r.mancanti.length > 0 && <InLista id={ricetta.id} persone={persone} varianti={r.mancanti.map((m) => m.variantId)} nomi={r.mancanti.map((m) => m.nome)} />}
     </li>
   );
 }
