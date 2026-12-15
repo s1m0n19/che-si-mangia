@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 import { chip, ControlliEsclusioni, ControlliPersone, ControlliPortata, ControlliRestrizioni, ControlliTempo, etichettaTempo } from "./controlli";
 import { IdeeNuove, type IdeeMostrate } from "./idee-nuove";
 import { Risultati } from "./risultati";
+import { Sorprendimi } from "./sorprendimi";
 
 interface StatoRicerca {
   dichiarati: number[];
@@ -192,6 +193,7 @@ function Ricerca({ dati, tetto, recenti }: Proprieta) {
       </div>
 
       <div className="flex flex-col gap-5 lg:pt-2">
+        <Sorprendimi esito={esito} persone={stato.persone} restrizioni={stato.restrizioni} />
         {stato.dichiarati.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-input p-6 text-center text-base text-muted-foreground">
             Scrivi gli ingredienti che hai: le ricette compaiono mentre scrivi. Oppure chiedi qualche idea all&apos;IA.

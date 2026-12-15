@@ -8,12 +8,17 @@ import { AVVISO_ETICHETTE as AVVISO_SICUREZZA } from "@/components/ricette/corpo
 import { InLista } from "@/components/spesa/in-lista";
 import { cn } from "@/lib/utils";
 
-function Voce({ r, persone, restrizioni, ultima }: { r: Risultato; persone: number | null; restrizioni: Restrizione[]; ultima: boolean }) {
-  const { ricetta } = r;
+/** Pagina ricetta aperta dalla ricerca: con le persone e le restrizioni scelte. */
+export function hrefDaRicerca(id: number, persone: number | null, restrizioni: Restrizione[]): string {
   const parametri = new URLSearchParams({ da: "cerca" });
   if (persone !== null) parametri.set("persone", String(persone));
   if (restrizioni.length) parametri.set("senza", restrizioni.join(","));
-  const href = `/ricette/${ricetta.id}?${parametri}`;
+  return `/ricette/${id}?${parametri}`;
+}
+
+function Voce({ r, persone, restrizioni, ultima }: { r: Risultato; persone: number | null; restrizioni: Restrizione[]; ultima: boolean }) {
+  const { ricetta } = r;
+  const href = hrefDaRicerca(ricetta.id, persone, restrizioni);
   const omettiTesto = restrizioni.length ? `${restrizioni.map((x) => NOMI_RESTRIZIONI[x]).join(" e ")} se ometti: ` : "ometti: ";
   return (
     <li className={cn("flex items-center gap-2", !ultima && "border-b border-dashed border-input")}>

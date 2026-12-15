@@ -39,6 +39,7 @@ const ricetta = (id: number, titolo: string, righe: [IngredienteRicerca, boolean
   portata: "primo",
   tempoTotaleMin: 30,
   preferito: false,
+  apertaIl: null,
   righe: righe.map(([i, facoltativo]) => ({ variantId: i.variantId, facoltativo: !!facoltativo })),
   ...p,
 });

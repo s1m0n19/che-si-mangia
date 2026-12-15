@@ -33,6 +33,7 @@ export async function datiRicerca(): Promise<DatiRicerca> {
         preparazione: recipe.tempoPreparazioneMin,
         cottura: recipe.tempoCotturaMin,
         preferito: recipe.preferito,
+        apertaIl: recipe.apertaIl,
       })
       .from(recipe),
     db
@@ -50,6 +51,7 @@ export async function datiRicerca(): Promise<DatiRicerca> {
       portata: r.portata as Portata,
       tempoTotaleMin: tempoTotale(r.preparazione, r.cottura),
       preferito: r.preferito,
+      apertaIl: r.apertaIl?.getTime() ?? null,
       righe: righePer.get(r.id) ?? [],
     })),
     catalogo: d.varianti.map((v) => ({

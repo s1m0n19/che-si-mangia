@@ -21,6 +21,8 @@ export interface RicettaRicerca {
   portata: Portata;
   tempoTotaleMin: number | null;
   preferito: boolean;
+  /** Ultima apertura (millisecondi), per "Sorprendimi"; null se mai aperta. */
+  apertaIl: number | null;
   righe: { variantId: number; facoltativo: boolean }[];
 }
 
