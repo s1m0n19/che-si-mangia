@@ -15,6 +15,7 @@ import {
   promptGeneraRicetta,
   promptProponiIdee,
   promptProponiSostituzioni,
+  promptStrutturaDaFoto,
   promptStrutturaRicetta,
   type Contesto,
   type Filtri,
@@ -25,9 +26,10 @@ import { promptElencoIngredienti } from "./istruzioni-ingredienti";
 import { registraUso, spesaDelMeseUsd, tettoImpostatoEur } from "./registro";
 import { quandoRiapre } from "@/domain/tetto";
 import { controllaTetto, statoDaSpesa } from "./tetto";
-import type { Fornitore, NomeFornitore, RegistrazioneUso } from "./tipi";
+import type { Fornitore, Immagine, NomeFornitore, RegistrazioneUso } from "./tipi";
 
 export { ErroreIA } from "./tipi";
+export type { Immagine } from "./tipi";
 export type { Contesto, Filtri, Restrizione, RicettaDaClassificare } from "./istruzioni";
 
 export interface Opzioni {
@@ -61,6 +63,21 @@ export async function strutturaRicetta(testo: string, nomiInArchivio: string[] =
     schema: RicettaStrutturata,
     problemi: problemiStrutturata,
     ragionamento: RAGIONAMENTO.strutturaRicetta,
+    registra: o.registra ?? registraUso,
+  });
+}
+
+/** Ricetta da foto o screenshot (fase 9): fino a 5 immagini della stessa ricetta, mai salvate. */
+export async function strutturaDaFoto(immagini: Immagine[], nota = "", nomiInArchivio: string[] = [], o: Opzioni = {}) {
+  await primaDiChiamare(o);
+  return eseguiCompito({
+    ...promptStrutturaDaFoto(nota, immagini.length, nomiInArchivio),
+    immagini,
+    fornitore: scegli(o),
+    compito: "strutturaDaFoto",
+    schema: RicettaStrutturata,
+    problemi: problemiStrutturata,
+    ragionamento: RAGIONAMENTO.strutturaDaFoto,
     registra: o.registra ?? registraUso,
   });
 }

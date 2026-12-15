@@ -118,6 +118,34 @@ ${CATEGORIA}`;
   return { istruzioni, messaggio: `Testo della ricetta:\n"""\n${testo.trim()}\n"""${testoArchivio(nomiInArchivio)}` };
 }
 
+/** Strutturazione da foto o screenshot (fase 9): stesse regole del testo, la fonte sono le immagini allegate. */
+export function promptStrutturaDaFoto(nota: string, numeroImmagini: number, nomiInArchivio: string[] = []): Prompt {
+  const istruzioni = `${RUOLO}
+
+Il tuo compito: leggere una ricetta da una o più immagini della stessa ricetta (pagine di un libro, una scheda scritta a mano, screenshot di un post o di un video) e trasformarla in dati strutturati, pronti per la revisione.
+
+Lettura delle immagini
+- Le immagini vanno lette insieme, nell'ordine dato: una ricetta può continuare da un'immagine all'altra (ingredienti in una, passaggi in un'altra).
+- Se in un'immagine ci sono più ricette, prendi quella indicata nella nota; senza nota, quella principale o più completa.
+- Ignora interfacce, pubblicità, commenti e testo che non fa parte della ricetta. Se una parte è illeggibile, non indovinarla: lasciala fuori e dillo nelle note.
+
+Fedeltà al testo
+- Riporta la ricetta così com'è: non inventare dosi, ingredienti, tempi o passaggi che le immagini non contengono. Se una dose manca, usa la quantità a testo con quello che dice il testo ("a piacere", "q.b.").
+- Rendi leggibili abbreviazioni e refusi, e riscrivi i passaggi in frasi chiare senza aggiungere tecniche nuove.
+- Unità non metriche (cup, oz, lb, tbsp, °F…): converti in metrico e riporta l'originale nel valore originale della riga (es. "1 cup"); nei passaggi scrivi le temperature in °C.
+- Porzioni: quelle del testo; se mancano, stimale dalle dosi e scrivi nelle note che sono stimate. Tempi: solo se indicati o chiaramente deducibili, altrimenti null.
+- Portata e titolo: dal testo; se il titolo manca, usane uno breve e descrittivo. Tag: solo se utili, altrimenti nessuno.
+- Rispondi in italiano anche se le immagini sono in un'altra lingua.
+
+${FORMATO}
+
+${CLASSIFICAZIONE}
+${CATEGORIA}`;
+
+  const testoNota = nota.trim() ? `\nNota: ${nota.trim()}` : "";
+  return { istruzioni, messaggio: `Immagini allegate: ${numeroImmagini}.${testoNota}${testoArchivio(nomiInArchivio)}` };
+}
+
 export function promptProponiIdee(contesto: Contesto, filtri: Filtri, ideeDaEvitare: string[] = []): Prompt {
   const istruzioni = `${RUOLO}
 

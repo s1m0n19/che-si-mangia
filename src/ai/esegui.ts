@@ -1,13 +1,15 @@
 import type { z } from "zod";
 import { prezziDi } from "./config";
 import { calcolaCosto } from "./costo";
-import { ErroreIA, type Compito, type Fornitore, type Ragionamento, type RegistrazioneUso } from "./tipi";
+import { ErroreIA, type Compito, type Fornitore, type Immagine, type Ragionamento, type RegistrazioneUso } from "./tipi";
 
 export interface Esecuzione<T> {
   fornitore: Fornitore;
   compito: Compito;
   istruzioni: string;
   messaggio: string;
+  /** Immagini allegate (fase 9): si rimandano anche nel secondo tentativo. */
+  immagini?: Immagine[];
   schema: z.ZodType<T>;
   /** Regole di contenuto (domain/regole.ts): elenco vuoto = risposta valida. */
   problemi: (dati: T) => string[];
@@ -55,6 +57,7 @@ export async function eseguiCompito<T>(e: Esecuzione<T>): Promise<Risultato<T>> 
       risposta = await e.fornitore.chiama({
         istruzioni: e.istruzioni,
         messaggio,
+        immagini: e.immagini,
         schema: e.schema,
         nomeSchema: e.compito,
         ragionamento: e.ragionamento,

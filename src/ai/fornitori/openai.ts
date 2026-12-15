@@ -15,7 +15,17 @@ export function fornitoreOpenAI(
       const risposta = await client.responses.create({
         model: modello,
         instructions: r.istruzioni,
-        input: r.messaggio,
+        input: r.immagini?.length
+          ? [
+              {
+                role: "user",
+                content: [
+                  { type: "input_text", text: r.messaggio },
+                  ...r.immagini.map((i) => ({ type: "input_image" as const, image_url: `data:${i.tipo};base64,${i.base64}`, detail: "high" as const })),
+                ],
+              },
+            ]
+          : r.messaggio,
         reasoning: { effort: r.ragionamento },
         text: { format: zodTextFormat(r.schema, r.nomeSchema) },
         max_output_tokens: 32000, // comprende i token di ragionamento

@@ -22,7 +22,14 @@ export function fornitoreAnthropic(
         // il modello che ha risposto davvero è in `risposta.model`.
         ...(CON_RIPIEGO.has(modello) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
         system: r.istruzioni,
-        messages: [{ role: "user", content: r.messaggio }],
+        messages: [
+          {
+            role: "user",
+            content: r.immagini?.length
+              ? [...r.immagini.map((i) => ({ type: "image" as const, source: { type: "base64" as const, media_type: i.tipo, data: i.base64 } })), { type: "text" as const, text: r.messaggio }]
+              : r.messaggio,
+          },
+        ],
         output_config: { format: zodOutputFormat(r.schema), effort: r.ragionamento },
       });
 

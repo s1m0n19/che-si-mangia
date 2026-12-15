@@ -15,6 +15,7 @@ export const metadata: Metadata = { title: "Stile di cucina e IA · Che si mangi
 
 const NOMI_COMPITI: Record<string, string> = {
   strutturaRicetta: "Ricette da testo e link",
+  strutturaDaFoto: "Ricette da foto",
   proponiIdee: "Idee",
   generaRicetta: "Ricette generate",
   creaVariante: "Varianti",

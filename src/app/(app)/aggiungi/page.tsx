@@ -1,4 +1,4 @@
-import { ChevronRight, ClipboardPaste, Link2, PenLine } from "lucide-react";
+import { Camera, ChevronRight, ClipboardPaste, Link2, PenLine } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
@@ -49,7 +49,7 @@ async function IngressiIA() {
     <div className="flex flex-col gap-3">
       {bloccato ? (
         <p role="status" className="rounded-xl bg-secondary px-4 py-3 text-sm leading-snug text-muted-foreground">
-          <strong className="text-foreground">Tetto di spesa IA raggiunto</strong> ({formattaEuro(tetto.spesaEur)} questo mese). Testo e link tornano disponibili {tetto.riapre}; intanto puoi
+          <strong className="text-foreground">Tetto di spesa IA raggiunto</strong> ({formattaEuro(tetto.spesaEur)} questo mese). Testo, link e foto tornano disponibili {tetto.riapre}; intanto puoi
           compilare a mano.
         </p>
       ) : (
@@ -74,6 +74,25 @@ async function IngressiIA() {
           <span className="flex flex-1 flex-col gap-0.5">
             <span className="font-heading text-xl font-semibold">Incolla testo</span>
             <span className="text-[15px] text-muted-foreground">Da un messaggio, una nota o un libro: la struttura la prepara l&apos;IA</span>
+          </span>
+          <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
+        </Link>
+      )}
+
+      {bloccato ? (
+        <div aria-disabled="true" className={`${carta} border-dashed border-input text-muted-foreground`}>
+          <Camera aria-hidden className="size-7 shrink-0" strokeWidth={1.7} />
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-heading text-xl font-semibold text-foreground/70">Da foto o screenshot</span>
+            <span className="text-[15px]">Non disponibile fino {tetto.riapre.replace(/^il /, "al ")}</span>
+          </span>
+        </div>
+      ) : (
+        <Link href="/aggiungi/foto" className={`${carta} hover:border-primary`}>
+          <Camera aria-hidden className="size-7 shrink-0 text-primary" strokeWidth={1.7} />
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-heading text-xl font-semibold">Da foto o screenshot</span>
+            <span className="text-[15px] text-muted-foreground">Pagine di libri, schede scritte a mano, screenshot di post e reel</span>
           </span>
           <ChevronRight aria-hidden className="size-5 shrink-0 text-muted-foreground" />
         </Link>

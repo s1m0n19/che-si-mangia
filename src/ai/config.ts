@@ -47,6 +47,7 @@ export const RAGIONAMENTO: Record<Compito, Ragionamento> = {
   // Un consiglio veloce mentre si cucina: basta un ragionamento medio.
   proponiSostituzioni: "medium",
   classificaRicette: "medium",
+  strutturaDaFoto: "medium",
   generaElencoIngredienti: "medium",
 };
 

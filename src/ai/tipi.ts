@@ -1,7 +1,7 @@
 import type { z } from "zod";
 
 export type NomeFornitore = "openai" | "anthropic";
-export type Compito = "strutturaRicetta" | "proponiIdee" | "generaRicetta" | "creaVariante" | "proponiSostituzioni" | "classificaRicette" | "generaElencoIngredienti";
+export type Compito = "strutturaRicetta" | "proponiIdee" | "generaRicetta" | "creaVariante" | "proponiSostituzioni" | "classificaRicette" | "strutturaDaFoto" | "generaElencoIngredienti";
 export type Ragionamento = "low" | "medium" | "high";
 
 /** Token di una chiamata, normalizzati: `ingresso` esclude quelli letti dalla cache. */
@@ -11,9 +11,17 @@ export interface Uso {
   uscita: number;
 }
 
+/** Immagine allegata al messaggio (fase 9, "Da foto o screenshot"): mai salvata. */
+export interface Immagine {
+  tipo: "image/jpeg" | "image/png" | "image/webp";
+  base64: string;
+}
+
 export interface RichiestaFornitore {
   istruzioni: string;
   messaggio: string;
+  /** Immagini da leggere insieme al messaggio, nell'ordine dato. */
+  immagini?: Immagine[];
   schema: z.ZodType;
   nomeSchema: string;
   ragionamento: Ragionamento;

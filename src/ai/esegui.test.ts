@@ -10,17 +10,19 @@ const nonVuoto = (d: { nome: string }) => (d.nome.trim() ? [] : ["nome vuoto"]);
 /** Fornitore simulato: restituisce le risposte nell'ordine dato e ricorda i messaggi ricevuti. */
 function simulato(risposte: (string | Error)[]) {
   const messaggi: string[] = [];
+  const immagini: number[] = [];
   const fornitore: Fornitore = {
     nome: "openai",
     modello: "gpt-6.2-sol",
     async chiama(r): Promise<RispostaFornitore> {
       messaggi.push(r.messaggio);
+      immagini.push(r.immagini?.length ?? 0);
       const prossima = risposte.shift();
       if (prossima instanceof Error) throw prossima;
       return { testo: prossima ?? "", modello: "gpt-6.2-sol", uso: { ingresso: 1000, ingressoCache: 0, uscita: 500 } };
     },
   };
-  return { fornitore, messaggi };
+  return { fornitore, messaggi, immagini };
 }
 
 function esecuzione(fornitore: Fornitore, registro: RegistrazioneUso[]): Esecuzione<{ nome: string }> {
@@ -70,6 +72,13 @@ describe("eseguiCompito", () => {
     expect(r.tentativi).toBe(2);
     expect(messaggi[1]).toContain("- nome vuoto");
     expect(registro.map((x) => [x.tentativo, x.esito])).toEqual([[1, "non_valida"], [2, "ok"]]);
+  });
+
+  it("le immagini allegate arrivano al fornitore anche nel secondo tentativo (fase 9)", async () => {
+    const { fornitore, immagini } = simulato(['{"nome":""}', '{"nome":"Carbonara"}']);
+    const foto = [{ tipo: "image/jpeg" as const, base64: "AAAA" }, { tipo: "image/png" as const, base64: "BBBB" }];
+    await eseguiCompito({ ...esecuzione(fornitore, []), immagini: foto });
+    expect(immagini).toEqual([2, 2]);
   });
 
   it("dopo due risposte non valide si ferma con un errore chiaro", async () => {

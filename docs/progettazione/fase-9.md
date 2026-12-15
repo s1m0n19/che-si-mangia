@@ -44,4 +44,4 @@ Scelte tecniche (Claude):
 - Collaudo dell'utente in locale; push dopo conferma; in produzione la passata sulle ricette esistenti.
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-15: tavole "Fase 9 · Da foto, difficoltà e attrezzatura") · [x] 2 · [x] 3 · [x] 4 (prova reale riuscita il 2026-12-15: 10 ricette in 5,5 s, meno di un centesimo) · [ ] 5 · [ ] 6
+- [x] 1 (mockup approvato il 2026-12-15: tavole "Fase 9 · Da foto, difficoltà e attrezzatura") · [x] 2 · [x] 3 · [x] 4 (prova reale riuscita il 2026-12-15: 10 ricette in 5,5 s, meno di un centesimo) · [x] 5 (prova reale riuscita il 2026-12-15: due immagini in 24,5 s, circa 3 centesimi) · [ ] 6
