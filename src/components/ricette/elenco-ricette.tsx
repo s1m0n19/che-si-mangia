@@ -3,6 +3,8 @@
 import { Heart, Plus, Search, X } from "lucide-react";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { Foglio } from "@/components/foglio";
+import { ControlliAttrezzi, ControlliDifficolta, etichettaDifficoltaAttrezzi } from "@/components/ricerca/controlli";
 import { filtraRicette, NESSUN_FILTRO, type FiltriArchivio, type VoceArchivio } from "@/domain/filtri";
 import { formattaMinuti, NOMI_PORTATE } from "@/domain/formato";
 import { PORTATE } from "@/domain/ricetta";
@@ -19,6 +21,8 @@ export function ElencoRicette({ ricette, tag }: { ricette: VoceArchivio[]; tag: 
   const visibili = useMemo(() => filtraRicette(ricette, filtri), [ricette, filtri]);
   const cambia = (p: Partial<FiltriArchivio>) => setFiltri((f) => ({ ...f, ...p }));
   const filtrato = JSON.stringify(filtri) !== JSON.stringify(NESSUN_FILTRO);
+  const [foglio, setFoglio] = useState(false);
+  const etichettaAttrezzi = etichettaDifficoltaAttrezzi(filtri.difficoltaMax, filtri.senzaAttrezzi);
 
   if (ricette.length === 0) {
     return (
@@ -70,6 +74,9 @@ export function ElencoRicette({ ricette, tag }: { ricette: VoceArchivio[]; tag: 
             {NOMI_PORTATE[p]}
           </button>
         ))}
+        <button type="button" onClick={() => setFoglio(true)} className={cn(chip, etichettaAttrezzi ? chipAttivo : chipSpento, "max-w-64 truncate")}>
+          {etichettaAttrezzi ?? "Difficoltà e attrezzi"}
+        </button>
         {tag.length > 0 && (
           <select
             aria-label="Tag"
@@ -109,13 +116,23 @@ export function ElencoRicette({ ricette, tag }: { ricette: VoceArchivio[]; tag: 
               <Link href={`/ricette/${r.id}`} className="flex min-h-16 flex-1 flex-col justify-center gap-0.5 py-2.5">
                 <span className="font-heading text-lg leading-snug">{r.titolo}</span>
                 <span className="text-sm text-muted-foreground">
-                  {[NOMI_PORTATE[r.portata], formattaMinuti(r.tempoTotaleMin)].filter(Boolean).join(" · ")}
+                  {[NOMI_PORTATE[r.portata], formattaMinuti(r.tempoTotaleMin), r.difficolta].filter(Boolean).join(" · ")}
                 </span>
               </Link>
               <Cuore id={r.id} preferito={r.preferito} titolo={r.titolo} />
             </li>
           ))}
         </ul>
+      )}
+      {foglio && (
+        <Foglio titolo="Difficoltà e attrezzi" onChiudi={() => setFoglio(false)}>
+          <ControlliDifficolta valore={filtri.difficoltaMax} onCambia={(difficoltaMax) => cambia({ difficoltaMax })} />
+          <ControlliAttrezzi valore={filtri.senzaAttrezzi} onCambia={(senzaAttrezzi) => cambia({ senzaAttrezzi })} />
+          <p className="text-[13px] text-muted-foreground">Le ricette senza difficoltà indicata compaiono solo con «Qualsiasi».</p>
+          <button type="button" onClick={() => setFoglio(false)} className="min-h-13 rounded-full bg-primary font-semibold text-primary-foreground">
+            Mostra {visibili.length} {visibili.length === 1 ? "ricetta" : "ricette"}
+          </button>
+        </Foglio>
       )}
     </div>
   );

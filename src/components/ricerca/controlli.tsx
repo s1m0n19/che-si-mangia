@@ -4,7 +4,8 @@ import { X } from "lucide-react";
 import { ScegliIngrediente } from "@/components/ingredienti/scegli-ingrediente";
 import { NOMI_PORTATE } from "@/domain/formato";
 import { NOMI_RESTRIZIONI, RESTRIZIONI, type IngredienteRicerca, type Restrizione } from "@/domain/ricerca";
-import { PORTATE, type Portata } from "@/domain/ricetta";
+import { NOMI_DIFFICOLTA_MASSIMA, type DifficoltaMassima } from "@/domain/filtri";
+import { ATTREZZI, PORTATE, type Attrezzo, type Portata } from "@/domain/ricetta";
 import type { VoceIngrediente } from "@/domain/suggerimenti";
 import { cn } from "@/lib/utils";
 
@@ -171,4 +172,45 @@ export function ControlliEsclusioni({
       )}
     </section>
   );
+}
+
+/** Difficoltà massima (fase 9): le ricette senza difficoltà indicata passano solo con "Qualsiasi". */
+export function ControlliDifficolta({ valore, onCambia, piccolo }: { valore: DifficoltaMassima; onCambia: (d: DifficoltaMassima) => void; piccolo?: boolean }) {
+  return (
+    <fieldset className="flex flex-col">
+      <legend className={cn(titolo, "mb-2")}>Difficoltà</legend>
+      <div className="flex flex-wrap gap-2">
+        {([null, "facile", "media"] as const).map((d) => (
+          <button key={d ?? "qualsiasi"} type="button" aria-pressed={valore === d} onClick={() => onCambia(d)} className={chip(valore === d, piccolo)}>
+            {d === null ? "Qualsiasi" : NOMI_DIFFICOLTA_MASSIMA[d]}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
+}
+
+/** Attrezzi da evitare (fase 9): "senza forno", "senza planetaria"… */
+export function ControlliAttrezzi({ valore, onCambia, piccolo }: { valore: Attrezzo[]; onCambia: (a: Attrezzo[]) => void; piccolo?: boolean }) {
+  return (
+    <fieldset className="flex flex-col">
+      <legend className={cn(titolo, "mb-2")}>Senza attrezzi</legend>
+      <div className="flex flex-wrap gap-2">
+        {ATTREZZI.map((a) => {
+          const escluso = valore.includes(a);
+          return (
+            <button key={a} type="button" aria-pressed={escluso} onClick={() => onCambia(escluso ? valore.filter((x) => x !== a) : [...valore, a])} className={chip(escluso, piccolo)}>
+              {a}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
+
+/** Etichetta del filtro rapido: "Facili · senza forno"; null se non è impostato niente. */
+export function etichettaDifficoltaAttrezzi(d: DifficoltaMassima, senza: Attrezzo[]): string | null {
+  const parti = [d === "facile" ? "Facili" : d === "media" ? "Facili e medie" : null, senza.length ? `senza ${senza.join(", ")}` : null].filter(Boolean);
+  return parti.length ? parti.join(" · ") : null;
 }

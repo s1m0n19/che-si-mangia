@@ -6,7 +6,7 @@
 import "server-only";
 import { tempoTotale } from "@/domain/filtri";
 import { eGenerica, proprietaEffettive, vociRicerca } from "@/domain/gestione-ingredienti";
-import type { Portata } from "@/domain/ricetta";
+import type { Attrezzo, Difficolta, Portata } from "@/domain/ricetta";
 import type { IngredienteRicerca, RicettaRicerca } from "@/domain/ricerca";
 import type { VoceIngrediente } from "@/domain/suggerimenti";
 import { leggiBaseFissa } from "./base-fissa";
@@ -34,6 +34,8 @@ export async function datiRicerca(): Promise<DatiRicerca> {
         cottura: recipe.tempoCotturaMin,
         preferito: recipe.preferito,
         apertaIl: recipe.apertaIl,
+        difficolta: recipe.difficolta,
+        attrezzatura: recipe.attrezzatura,
       })
       .from(recipe),
     db
@@ -52,6 +54,8 @@ export async function datiRicerca(): Promise<DatiRicerca> {
       tempoTotaleMin: tempoTotale(r.preparazione, r.cottura),
       preferito: r.preferito,
       apertaIl: r.apertaIl?.getTime() ?? null,
+      difficolta: r.difficolta as Difficolta | null,
+      attrezzatura: r.attrezzatura as Attrezzo[],
       righe: righePer.get(r.id) ?? [],
     })),
     catalogo: d.varianti.map((v) => ({

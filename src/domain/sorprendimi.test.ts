@@ -6,7 +6,7 @@ const GIORNO = 24 * 60 * 60 * 1000;
 const adesso = Date.parse("2026-12-15T18:00:00Z");
 
 const ris = (id: number, giorniFa: number | null, mancanti = 0): Risultato => ({
-  ricetta: { id, titolo: `R${id}`, portata: "primo", tempoTotaleMin: 30, preferito: false, apertaIl: giorniFa === null ? null : adesso - giorniFa * GIORNO, righe: [] },
+  ricetta: { id, titolo: `R${id}`, portata: "primo", tempoTotaleMin: 30, preferito: false, difficolta: null, attrezzatura: [], apertaIl: giorniFa === null ? null : adesso - giorniFa * GIORNO, righe: [] },
   mancanti: Array.from({ length: mancanti }, (_, i) => ({ variantId: 100 + i, nome: `x${i}`, stasera: false })),
   variantiDiverse: [],
   ometti: [],

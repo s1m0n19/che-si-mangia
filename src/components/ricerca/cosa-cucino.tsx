@@ -9,10 +9,22 @@ import { ScegliIngrediente } from "@/components/ingredienti/scegli-ingrediente";
 import type { DatiRicerca } from "@/data/ricerca";
 import { NOMI_PORTATE } from "@/domain/formato";
 import { cerca, NOMI_RESTRIZIONI, type Restrizione } from "@/domain/ricerca";
-import type { Portata } from "@/domain/ricetta";
+import type { DifficoltaMassima } from "@/domain/filtri";
+import type { Attrezzo, Portata } from "@/domain/ricetta";
 import type { TettoVisibile } from "@/components/aggiungi/inserimento-testo";
 import { cn } from "@/lib/utils";
-import { chip, ControlliEsclusioni, ControlliPersone, ControlliPortata, ControlliRestrizioni, ControlliTempo, etichettaTempo } from "./controlli";
+import {
+  chip,
+  ControlliAttrezzi,
+  ControlliDifficolta,
+  ControlliEsclusioni,
+  ControlliPersone,
+  ControlliPortata,
+  ControlliRestrizioni,
+  ControlliTempo,
+  etichettaDifficoltaAttrezzi,
+  etichettaTempo,
+} from "./controlli";
 import { IdeeNuove, type IdeeMostrate } from "./idee-nuove";
 import { Risultati } from "./risultati";
 import { Sorprendimi } from "./sorprendimi";
@@ -25,12 +37,26 @@ interface StatoRicerca {
   persone: number | null;
   esclusi: number[];
   restrizioni: Restrizione[];
+  difficoltaMax: DifficoltaMassima;
+  senzaAttrezzi: Attrezzo[];
   /** Richiesta libera per l'IA e ultime idee ricevute [D98]: restano per la giornata, come la ricerca. */
   richiesta: string;
   idee: IdeeMostrate | null;
 }
 
-const VUOTO: StatoRicerca = { dichiarati: [], staseraManca: [], tempoMax: null, portata: null, persone: null, esclusi: [], restrizioni: [], richiesta: "", idee: null };
+const VUOTO: StatoRicerca = {
+  dichiarati: [],
+  staseraManca: [],
+  tempoMax: null,
+  portata: null,
+  persone: null,
+  esclusi: [],
+  restrizioni: [],
+  difficoltaMax: null,
+  senzaAttrezzi: [],
+  richiesta: "",
+  idee: null,
+};
 const CHIAVE = "che-si-mangia:ricerca";
 const oggi = () => new Date().toLocaleDateString("sv-SE"); // AAAA-MM-GG nell'ora locale
 
@@ -145,6 +171,7 @@ function Ricerca({ dati, tetto, recenti }: Proprieta) {
     </div>
   );
 
+  const etichettaAttrezzi = etichettaDifficoltaAttrezzi(stato.difficoltaMax, stato.senzaAttrezzi);
   const etichettaSenza = stato.restrizioni.length + stato.esclusi.length === 0 ? "Senza…" : [...stato.restrizioni.map((r) => NOMI_RESTRIZIONI[r]), ...stato.esclusi.map((id) => `senza ${nome(id)}`)].join(", ");
 
   return (
@@ -177,6 +204,9 @@ function Ricerca({ dati, tetto, recenti }: Proprieta) {
           <button type="button" onClick={() => setFoglio("senza")} className={cn(chip(stato.restrizioni.length + stato.esclusi.length > 0, true), "max-w-64 truncate")}>
             {etichettaSenza}
           </button>
+          <button type="button" onClick={() => setFoglio("filtri")} className={cn(chip(etichettaAttrezzi !== null, true), "max-w-64 truncate")}>
+            {etichettaAttrezzi ?? "Difficoltà e attrezzi"}
+          </button>
         </div>
 
         {/* Tablet e computer: filtri sempre visibili */}
@@ -184,6 +214,8 @@ function Ricerca({ dati, tetto, recenti }: Proprieta) {
           <ControlliTempo valore={stato.tempoMax} onCambia={(tempoMax) => cambia({ tempoMax })} piccolo />
           <ControlliPortata valore={stato.portata} onCambia={(portata) => cambia({ portata })} piccolo />
           <ControlliPersone valore={stato.persone} onCambia={(persone) => cambia({ persone })} />
+          <ControlliDifficolta valore={stato.difficoltaMax} onCambia={(difficoltaMax) => cambia({ difficoltaMax })} piccolo />
+          <ControlliAttrezzi valore={stato.senzaAttrezzi} onCambia={(senzaAttrezzi) => cambia({ senzaAttrezzi })} piccolo />
           <div className="flex flex-col gap-2">
             <span className="text-sm font-semibold text-muted-foreground">Senza…</span>
             <ControlliRestrizioni valore={stato.restrizioni} onCambia={(restrizioni) => cambia({ restrizioni })} compatti />
@@ -236,7 +268,13 @@ function Ricerca({ dati, tetto, recenti }: Proprieta) {
           <ControlliTempo valore={stato.tempoMax} onCambia={(tempoMax) => cambia({ tempoMax })} />
           <ControlliPortata valore={stato.portata} onCambia={(portata) => cambia({ portata })} />
           <ControlliPersone valore={stato.persone} onCambia={(persone) => cambia({ persone })} />
-          <PulsantiFoglio totale={totale} onAzzera={() => cambia({ tempoMax: null, portata: null, persone: null })} onChiudi={() => setFoglio(null)} />
+          <ControlliDifficolta valore={stato.difficoltaMax} onCambia={(difficoltaMax) => cambia({ difficoltaMax })} />
+          <ControlliAttrezzi valore={stato.senzaAttrezzi} onCambia={(senzaAttrezzi) => cambia({ senzaAttrezzi })} />
+          <PulsantiFoglio
+            totale={totale}
+            onAzzera={() => cambia({ tempoMax: null, portata: null, persone: null, difficoltaMax: null, senzaAttrezzi: [] })}
+            onChiudi={() => setFoglio(null)}
+          />
         </Foglio>
       )}
       {foglio === "senza" && (

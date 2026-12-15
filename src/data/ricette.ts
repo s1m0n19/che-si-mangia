@@ -167,6 +167,8 @@ export async function elencoRicette(): Promise<VoceArchivio[]> {
         preparazione: recipe.tempoPreparazioneMin,
         cottura: recipe.tempoCotturaMin,
         preferito: recipe.preferito,
+        difficolta: recipe.difficolta,
+        attrezzatura: recipe.attrezzatura,
       })
       .from(recipe),
     db.select({ recipeId: recipeTag.recipeId, nome: tag.nome }).from(recipeTag).innerJoin(tag, eq(tag.id, recipeTag.tagId)),
@@ -180,6 +182,8 @@ export async function elencoRicette(): Promise<VoceArchivio[]> {
     tempoTotaleMin: tempoTotale(r.preparazione, r.cottura),
     preferito: r.preferito,
     tag: (tagPer.get(r.id) ?? []).sort((a, b) => a.localeCompare(b, "it")),
+    difficolta: r.difficolta as Difficolta | null,
+    attrezzatura: r.attrezzatura as Attrezzo[],
   }));
 }
 

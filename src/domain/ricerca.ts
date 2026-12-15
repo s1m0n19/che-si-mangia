@@ -3,7 +3,8 @@
  * Gira nel browser sulla copia locale dei dati, a ogni tasto [D74, RNF-11]: nessuna chiamata all'IA.
  */
 import type { Proprieta } from "./ingredienti";
-import type { Portata } from "./ricetta";
+import { passaDifficoltaAttrezzi, type DifficoltaMassima } from "./filtri";
+import type { Attrezzo, Difficolta, Portata } from "./ricetta";
 
 /** Un ingrediente dell'elenco, con le proprietà già risolte (variante o, se null, famiglia). */
 export interface IngredienteRicerca {
@@ -21,6 +22,8 @@ export interface RicettaRicerca {
   portata: Portata;
   tempoTotaleMin: number | null;
   preferito: boolean;
+  difficolta: Difficolta | null;
+  attrezzatura: Attrezzo[];
   /** Ultima apertura (millisecondi), per "Sorprendimi"; null se mai aperta. */
   apertaIl: number | null;
   righe: { variantId: number; facoltativo: boolean }[];
@@ -54,6 +57,9 @@ export interface Richiesta {
   /** Varianti escluse (la generica esclude tutta la famiglia) [D64]. */
   esclusi: number[];
   restrizioni: Restrizione[];
+  /** Fase 9: difficoltà massima e attrezzi da evitare. */
+  difficoltaMax: DifficoltaMassima;
+  senzaAttrezzi: Attrezzo[];
 }
 
 export const RICHIESTA_VUOTA: Richiesta = {
@@ -64,6 +70,8 @@ export const RICHIESTA_VUOTA: Richiesta = {
   portata: null,
   esclusi: [],
   restrizioni: [],
+  difficoltaMax: null,
+  senzaAttrezzi: [],
 };
 
 export interface Risultato {
@@ -123,6 +131,7 @@ export function cerca(ricette: RicettaRicerca[], catalogo: Map<number, Ingredien
   for (const ricetta of ricette) {
     if (r.portata !== null && ricetta.portata !== r.portata) continue;
     if (r.tempoMax !== null && (ricetta.tempoTotaleMin === null || ricetta.tempoTotaleMin > r.tempoMax)) continue;
+    if (!passaDifficoltaAttrezzi(ricetta, r)) continue;
 
     const mancanti: Risultato["mancanti"] = [];
     const variantiDiverse: Risultato["variantiDiverse"] = [];
