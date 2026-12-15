@@ -19,6 +19,7 @@ const NOMI_COMPITI: Record<string, string> = {
   generaRicetta: "Ricette generate",
   creaVariante: "Varianti",
   proponiSostituzioni: "Sostituzioni",
+  classificaRicette: "Difficoltà e attrezzi",
   generaElencoIngredienti: "Elenco ingredienti",
 };
 

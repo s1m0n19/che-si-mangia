@@ -1,10 +1,11 @@
-import { Archive, ChevronRight, Download, PenLine, Sprout } from "lucide-react";
+import { Archive, ChevronRight, Download, Gauge, PenLine, Sprout } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { richiediSessione } from "@/auth/sessione";
 import { Esci } from "@/components/esci";
+import { ricetteSenzaDifficolta } from "@/data/classificazione";
 import { datiElenco } from "@/data/gestione-ingredienti";
 import { copiaDaRifare, descriviUltimoExport } from "@/domain/esportazione";
 import { statoCopia } from "@/export/leggi";
@@ -47,6 +48,18 @@ export default function ImpostazioniPage() {
           <span className="flex flex-1 flex-col gap-0.5">
             <span className="font-heading text-[19px] font-semibold">Stile di cucina e IA</span>
             <span className="text-sm text-muted-foreground">Testo per l&apos;IA, consumo del mese, tetto di spesa</span>
+          </span>
+          <ChevronRight aria-hidden className="size-5 text-muted-foreground" />
+        </Link>
+        <Link href="/impostazioni/difficolta" className="flex min-h-16 items-center gap-3.5 border-b px-4 py-3.5 hover:bg-secondary/50">
+          <Gauge aria-hidden className="size-6 shrink-0 text-primary" strokeWidth={1.8} />
+          <span className="flex flex-1 flex-col gap-0.5">
+            <span className="font-heading text-[19px] font-semibold">Difficoltà e attrezzi</span>
+            <span className="text-sm text-muted-foreground">
+              <Suspense fallback="Per le ricette che non li hanno ancora">
+                <SenzaDifficolta />
+              </Suspense>
+            </span>
           </span>
           <ChevronRight aria-hidden className="size-5 text-muted-foreground" />
         </Link>
@@ -94,4 +107,11 @@ async function UltimaCopia() {
       {descriviUltimoExport(ultimoExportIl, adesso) ?? "Nessuna copia finora"}
     </span>
   );
+}
+
+async function SenzaDifficolta() {
+  await connection();
+  await richiediSessione();
+  const n = (await ricetteSenzaDifficolta()).length;
+  return n === 0 ? "Indicati per tutte le ricette" : n === 1 ? "1 ricetta senza difficoltà" : `${n} ricette senza difficoltà`;
 }

@@ -149,3 +149,18 @@ export type Sostituzioni = z.infer<typeof Sostituzioni>;
 export function completaRicetta(r: Omit<Ricetta, "difficolta" | "attrezzatura"> & Partial<Pick<Ricetta, "difficolta" | "attrezzatura">>): Ricetta {
   return { ...r, difficolta: r.difficolta ?? null, attrezzatura: r.attrezzatura ?? [] };
 }
+
+/** Ricette per ogni chiamata di `classificaRicette`: risposte brevi e veloci. */
+export const RICETTE_PER_GRUPPO = 12;
+
+/** Risposta di `classificaRicette` (fase 9): difficoltà e attrezzi per ricette già in archivio. */
+export const ClassificazioneRicette = z.strictObject({
+  ricette: z.array(
+    z.strictObject({
+      id: z.number().int().describe("Lo stesso id ricevuto"),
+      difficolta: Difficolta.nullable(),
+      attrezzatura: z.array(Attrezzo),
+    }),
+  ),
+});
+export type ClassificazioneRicette = z.infer<typeof ClassificazioneRicette>;

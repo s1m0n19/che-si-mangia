@@ -3,7 +3,7 @@
  * Restituiscono l'elenco dei problemi trovati: vuoto = valido.
  * Usate dal modulo ai/ per decidere se ritentare una risposta.
  */
-import type { Idee, Ricetta, RicettaStrutturata, RigaIngrediente, Sostituzioni, Variante } from "./ricetta";
+import type { ClassificazioneRicette, Idee, Ricetta, RicettaStrutturata, RigaIngrediente, Sostituzioni, Variante } from "./ricetta";
 import { normalizzaNome } from "./testo";
 
 const vuoto = (s: string | null | undefined) => (s ?? "").trim() === "";
@@ -83,5 +83,18 @@ export function problemiSostituzioni(s: Sostituzioni, mancante: string): string[
     if (vuoto(a.dose)) p.push(`alternativa ${n + 1}: dose mancante`);
     if (vuoto(a.nota)) p.push(`alternativa ${n + 1}: nota mancante`);
   });
+  return p;
+}
+
+/** Classificazione delle ricette esistenti: una risposta per ogni id inviato, nessun id in più. */
+export function problemiClassificazioneRicette(c: ClassificazioneRicette, ids: number[]): string[] {
+  const p: string[] = [];
+  const visti = c.ricette.map((r) => r.id);
+  for (const id of ids) {
+    const n = visti.filter((x) => x === id).length;
+    if (n === 0) p.push(`manca la ricetta ${id}`);
+    if (n > 1) p.push(`ricetta ${id} ripetuta`);
+  }
+  for (const id of new Set(visti)) if (!ids.includes(id)) p.push(`ricetta ${id} non richiesta`);
   return p;
 }

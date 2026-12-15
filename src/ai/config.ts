@@ -46,6 +46,7 @@ export const RAGIONAMENTO: Record<Compito, Ragionamento> = {
   creaVariante: "high",
   // Un consiglio veloce mentre si cucina: basta un ragionamento medio.
   proponiSostituzioni: "medium",
+  classificaRicette: "medium",
   generaElencoIngredienti: "medium",
 };
 

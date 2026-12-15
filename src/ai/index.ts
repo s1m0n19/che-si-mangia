@@ -3,13 +3,14 @@
  * il resto dell'app usa l'IA. Il fornitore si sceglie da configurazione.
  */
 import { ElencoCategoria, normalizzaElenco, problemiElenco } from "@/domain/ingredienti";
-import { Idee, RicettaStrutturata, Ricetta, Sostituzioni, Variante } from "@/domain/ricetta";
-import { problemiIdee, problemiSostituzioni, problemiStrutturata, problemiVariante } from "@/domain/regole";
+import { ClassificazioneRicette, Idee, RicettaStrutturata, Ricetta, Sostituzioni, Variante } from "@/domain/ricetta";
+import { problemiClassificazioneRicette, problemiIdee, problemiSostituzioni, problemiStrutturata, problemiVariante } from "@/domain/regole";
 import { fornitorePredefinito, RAGIONAMENTO } from "./config";
 import { eseguiCompito } from "./esegui";
 import { fornitoreAnthropic } from "./fornitori/anthropic";
 import { fornitoreOpenAI } from "./fornitori/openai";
 import {
+  promptClassificaRicette,
   promptCreaVariante,
   promptGeneraRicetta,
   promptProponiIdee,
@@ -17,6 +18,7 @@ import {
   promptStrutturaRicetta,
   type Contesto,
   type Filtri,
+  type RicettaDaClassificare,
   type Restrizione,
 } from "./istruzioni";
 import { promptElencoIngredienti } from "./istruzioni-ingredienti";
@@ -26,7 +28,7 @@ import { controllaTetto, statoDaSpesa } from "./tetto";
 import type { Fornitore, NomeFornitore, RegistrazioneUso } from "./tipi";
 
 export { ErroreIA } from "./tipi";
-export type { Contesto, Filtri, Restrizione } from "./istruzioni";
+export type { Contesto, Filtri, Restrizione, RicettaDaClassificare } from "./istruzioni";
 
 export interface Opzioni {
   /** Fornitore da usare al posto di quello predefinito (es. nella prova). */
@@ -114,6 +116,21 @@ export async function proponiSostituzioni(contesto: Contesto, ricetta: Ricetta, 
     schema: Sostituzioni,
     problemi: (s) => problemiSostituzioni(s, mancante),
     ragionamento: RAGIONAMENTO.proponiSostituzioni,
+    registra: o.registra ?? registraUso,
+  });
+}
+
+/** Difficoltà e attrezzi per ricette già in archivio (fase 9), a gruppi: si salvano solo dopo la conferma. */
+export async function classificaRicette(ricette: RicettaDaClassificare[], o: Opzioni = {}) {
+  await primaDiChiamare(o);
+  const ids = ricette.map((r) => r.id);
+  return eseguiCompito({
+    ...promptClassificaRicette(ricette),
+    fornitore: scegli(o),
+    compito: "classificaRicette",
+    schema: ClassificazioneRicette,
+    problemi: (c) => problemiClassificazioneRicette(c, ids),
+    ragionamento: RAGIONAMENTO.classificaRicette,
     registra: o.registra ?? registraUso,
   });
 }

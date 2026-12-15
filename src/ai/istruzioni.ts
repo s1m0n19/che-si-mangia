@@ -5,7 +5,7 @@
  * tutto ciò che cambia da una richiesta all'altra va nel messaggio.
  * Al fornitore non arrivano dati personali né preferiti [SPEC §13.3, RNF-16].
  */
-import type { Portata, Ricetta } from "@/domain/ricetta";
+import { ATTREZZI, type Portata, type Ricetta } from "@/domain/ricetta";
 
 export const RESTRIZIONI = ["senza glutine", "senza lattosio", "vegetariano", "vegano"] as const;
 export type Restrizione = (typeof RESTRIZIONI)[number];
@@ -36,6 +36,10 @@ export interface Prompt {
 
 export const RUOLO = `Lavori per "Che si mangia?", il ricettario personale di una famiglia italiana. Le ricette vengono seguite alla lettera in cucina, spesso per ospiti: precisione e chiarezza contano più di ogni altra cosa.`;
 
+/** Come valutare difficoltà e attrezzatura (fase 9): nel formato di ogni ricetta e nella classificazione delle esistenti. */
+const CRITERI_DIFFICOLTA = `- Difficoltà (tua valutazione, anche se il testo non la dice): "facile" = tecniche di base e nessun tempismo critico; "media" = qualche tecnica da curare (impasti, fritture, cotture da sorvegliare, più preparazioni da coordinare); "impegnativa" = tecniche delicate o lunghe (lievitati elaborati, sfoglie, creme da temperare, molte componenti). null solo se la ricetta è troppo incompleta per giudicare.
+- Attrezzatura: solo gli attrezzi dell'elenco ammesso che servono davvero (il forno se qualcosa va in forno; planetaria, robot o frullatore solo se il testo li chiede o la preparazione non si fa ragionevolmente a mano). Vuoto se bastano pentole, padelle, teglie e fruste.`;
+
 const FORMATO = `Forma dei dati
 - Ingredienti: nome al singolare e senza indicazioni di preparazione ("cipolla", non "cipolle tritate"); la preparazione va nella nota della riga ("tritata finemente", "a temperatura ambiente"). I formati di pasta e i nomi che in cucina si usano solo al plurale restano come d'uso ("spaghetti", "ditalini", "pinoli").
 - Quantità: numero con unità tra g, ml, cucchiaio, cucchiaino, pezzo, spicchio, foglia, fetta, rametto, pizzico. Liquidi in ml, solidi in g; uova, ortaggi interi e simili in pezzi. Se non c'è una dose numerica sensata, usa la quantità a testo ("q.b.", "a piacere", "1 mestolo") e lascia numero e unità a null: mai entrambe le forme nella stessa riga.
@@ -44,8 +48,7 @@ const FORMATO = `Forma dei dati
 - Passaggi: uno per elemento, senza numerazione, alla seconda persona ("Porta a bollore l'acqua"). Temperature in °C; per i forni indica statico o ventilato.
 - Note: consigli, conservazione, varianti dichiarate; null se non c'è niente di utile da dire.
 - Tempi in minuti: preparazione = lavoro attivo; cottura = tempo sul fuoco o in forno. Riposi e lievitazioni lunghe vanno nei passaggi e nelle note.
-- Difficoltà (tua valutazione, anche se il testo non la dice): "facile" = tecniche di base e nessun tempismo critico; "media" = qualche tecnica da curare (impasti, fritture, cotture da sorvegliare, più preparazioni da coordinare); "impegnativa" = tecniche delicate o lunghe (lievitati elaborati, sfoglie, creme da temperare, molte componenti). null solo se la ricetta è troppo incompleta per giudicare.
-- Attrezzatura: solo gli attrezzi dell'elenco ammesso che servono davvero (il forno se qualcosa va in forno; planetaria, robot o frullatore solo se il testo li chiede o la preparazione non si fa ragionevolmente a mano). Vuoto se bastano pentole, padelle, teglie e fruste.`;
+${CRITERI_DIFFICOLTA}`;
 
 const PRECISIONE = `Precisione
 - Dosi esatte in grammi, millilitri o pezzi; "q.b." solo per sale, pepe e ingredienti simili.
@@ -148,6 +151,29 @@ Come scegliere
     istruzioni,
     messaggio: `${testoContesto(contesto)}\n${righe("Restrizioni (da rispettare in modo assoluto)", restrizioni, "nessuna")}\n\nRicetta (JSON, dosi già per le persone indicate):\n${JSON.stringify(ricetta, null, 2)}\n\nMi manca: ${mancante}`,
   };
+}
+
+/** Una ricetta in forma compatta per la classificazione: bastano ingredienti e passaggi. */
+export interface RicettaDaClassificare {
+  id: number;
+  titolo: string;
+  ingredienti: string[];
+  passaggi: string[];
+}
+
+export function promptClassificaRicette(ricette: RicettaDaClassificare[]): Prompt {
+  const istruzioni = `${RUOLO}
+
+Il tuo compito: per ogni ricetta indica la difficoltà e gli attrezzi che servono. Rispondi per tutte le ricette ricevute, una volta ciascuna, con lo stesso id.
+
+${CRITERI_DIFFICOLTA}
+
+Attrezzi ammessi: ${ATTREZZI.join(", ")}.`;
+
+  const testo = ricette
+    .map((r) => [`[${r.id}] ${r.titolo}`, `Ingredienti: ${r.ingredienti.join("; ")}`, ...r.passaggi.map((p, i) => `${i + 1}. ${p}`)].join("\n"))
+    .join("\n\n");
+  return { istruzioni, messaggio: `Ricette:\n\n${testo}` };
 }
 
 /** Elenco dei nomi già in archivio, perché l'IA li riusi tali e quali (va nel messaggio, non nelle istruzioni). */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { problemiIdee, problemiRicetta, problemiSostituzioni, problemiStrutturata, problemiVariante } from "./regole";
+import { problemiClassificazioneRicette, problemiIdee, problemiRicetta, problemiSostituzioni, problemiStrutturata, problemiVariante } from "./regole";
 import { Ricetta, type RigaIngrediente } from "./ricetta";
 
 const riga = (r: Partial<RigaIngrediente> = {}): RigaIngrediente => ({
@@ -103,5 +103,13 @@ describe("sostituzioni (fase 8)", () => {
       "alternativa 2: dose mancante",
       "alternativa 2: nota mancante",
     ]);
+  });
+});
+
+describe("classificazione delle ricette esistenti (fase 9)", () => {
+  const voce = (id: number) => ({ id, difficolta: "facile" as const, attrezzatura: [] });
+  it("una risposta per ogni ricetta inviata, nessuna in più", () => {
+    expect(problemiClassificazioneRicette({ ricette: [voce(1), voce(2)] }, [1, 2])).toEqual([]);
+    expect(problemiClassificazioneRicette({ ricette: [voce(1), voce(1), voce(9)] }, [1, 2])).toEqual(["ricetta 1 ripetuta", "manca la ricetta 2", "ricetta 9 non richiesta"]);
   });
 });
