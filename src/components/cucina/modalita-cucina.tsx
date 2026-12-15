@@ -12,6 +12,7 @@ import { passaggiPerPersone } from "@/domain/passaggi";
 import { righePerPersone } from "@/domain/porzioni";
 import type { Restrizione } from "@/domain/ricerca";
 import type { Ricetta } from "@/domain/ricetta";
+import { NonCeLho, type DatiSostituzioni } from "@/components/sostituzioni/non-ce-lho";
 import { cn } from "@/lib/utils";
 
 type StatoSchermo = "attesa" | "acceso" | "non-supportato";
@@ -88,6 +89,7 @@ export function ModalitaCucina({
   proprietaRighe,
   iniziale,
   restrizioni,
+  sostituzioni,
 }: {
   salvataggio: Salvataggio;
   /** Pagina a cui torna "Esci" (senza parametri). */
@@ -96,6 +98,8 @@ export function ModalitaCucina({
   proprietaRighe: Proprieta4[];
   iniziale: StatoCucina;
   restrizioni: Restrizione[];
+  /** "Non ce l'ho" sugli ingredienti (solo ricette dell'archivio). */
+  sostituzioni?: DatiSostituzioni;
 }) {
   const [persone, setPersone] = useState(iniziale.persone);
   const [ingredienti, setIngredienti] = useState(iniziale.ingredientiSpuntati);
@@ -179,14 +183,19 @@ export function ModalitaCucina({
                     </div>
                   );
                 return (
-                  <label key={indice} className={cn("flex min-h-13 cursor-pointer items-center gap-3.5 text-[19px] lg:text-xl", spuntato && "text-muted-foreground line-through")}>
-                    <input type="checkbox" checked={spuntato} onChange={() => setIngredienti((x) => alternaSpunta(x, indice))} className="size-6.5 shrink-0 accent-primary" />
-                    {quantita}
-                    <span>
-                      {riga.ingrediente}
-                      {riga.facoltativo && <em className="text-[15px] text-muted-foreground no-underline"> · facoltativo</em>}
-                    </span>
-                  </label>
+                  <div key={indice} className="flex items-center gap-1">
+                    <label className={cn("flex min-h-13 flex-1 cursor-pointer items-center gap-3.5 text-[19px] lg:text-xl", spuntato && "text-muted-foreground line-through")}>
+                      <input type="checkbox" checked={spuntato} onChange={() => setIngredienti((x) => alternaSpunta(x, indice))} className="size-6.5 shrink-0 accent-primary" />
+                      {quantita}
+                      <span>
+                        {riga.ingrediente}
+                        {riga.facoltativo && <em className="text-[15px] text-muted-foreground no-underline"> · facoltativo</em>}
+                      </span>
+                    </label>
+                    {sostituzioni && !spuntato && (
+                      <NonCeLho dati={sostituzioni} indice={indice} nome={riga.ingrediente} quantita={formattaQuantita(riga)} persone={persone} restrizioni={restrizioni} />
+                    )}
+                  </div>
                 );
               })}
             </div>

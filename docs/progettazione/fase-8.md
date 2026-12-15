@@ -38,4 +38,4 @@ Scelte tecniche (Claude):
 - Collaudo dell'utente in locale; push dopo conferma.
 
 ## Stato
-- [x] 1 (mockup approvato il 2026-12-15: tavole "Fase 8 · Lista della spesa, Sorprendimi, sostituzioni") · [x] 2 · [x] 3 · [ ] 4 · [ ] 5
+- [x] 1 (mockup approvato il 2026-12-15: tavole "Fase 8 · Lista della spesa, Sorprendimi, sostituzioni") · [x] 2 · [x] 3 · [x] 4 (prova reale riuscita il 2026-12-15: 9 s, mezzo centesimo) · [ ] 5

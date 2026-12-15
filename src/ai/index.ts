@@ -3,8 +3,8 @@
  * il resto dell'app usa l'IA. Il fornitore si sceglie da configurazione.
  */
 import { ElencoCategoria, normalizzaElenco, problemiElenco } from "@/domain/ingredienti";
-import { Idee, RicettaStrutturata, Ricetta, Variante } from "@/domain/ricetta";
-import { problemiIdee, problemiStrutturata, problemiVariante } from "@/domain/regole";
+import { Idee, RicettaStrutturata, Ricetta, Sostituzioni, Variante } from "@/domain/ricetta";
+import { problemiIdee, problemiSostituzioni, problemiStrutturata, problemiVariante } from "@/domain/regole";
 import { fornitorePredefinito, RAGIONAMENTO } from "./config";
 import { eseguiCompito } from "./esegui";
 import { fornitoreAnthropic } from "./fornitori/anthropic";
@@ -13,9 +13,11 @@ import {
   promptCreaVariante,
   promptGeneraRicetta,
   promptProponiIdee,
+  promptProponiSostituzioni,
   promptStrutturaRicetta,
   type Contesto,
   type Filtri,
+  type Restrizione,
 } from "./istruzioni";
 import { promptElencoIngredienti } from "./istruzioni-ingredienti";
 import { registraUso, spesaDelMeseUsd, tettoImpostatoEur } from "./registro";
@@ -98,6 +100,20 @@ export async function creaVariante(contesto: Contesto, ricetta: Ricetta, richies
     schema: Variante,
     problemi: problemiVariante,
     ragionamento: RAGIONAMENTO.creaVariante,
+    registra: o.registra ?? registraUso,
+  });
+}
+
+/** Alternative a un ingrediente che manca (fase 8): un consiglio, la ricetta non cambia. */
+export async function proponiSostituzioni(contesto: Contesto, ricetta: Ricetta, mancante: string, restrizioni: Restrizione[] = [], o: Opzioni = {}) {
+  await primaDiChiamare(o);
+  return eseguiCompito({
+    ...promptProponiSostituzioni(contesto, ricetta, mancante, restrizioni),
+    fornitore: scegli(o),
+    compito: "proponiSostituzioni",
+    schema: Sostituzioni,
+    problemi: (s) => problemiSostituzioni(s, mancante),
+    ragionamento: RAGIONAMENTO.proponiSostituzioni,
     registra: o.registra ?? registraUso,
   });
 }

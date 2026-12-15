@@ -130,6 +130,24 @@ ${REGOLE_VINCOLI}`;
   return { istruzioni, messaggio: `${testoContesto(contesto)}\n\n${testoFiltri(filtri)}${evitare}` };
 }
 
+export function promptProponiSostituzioni(contesto: Contesto, ricetta: Ricetta, mancante: string, restrizioni: Restrizione[]): Prompt {
+  const istruzioni = `${RUOLO}
+
+Il tuo compito: sto cucinando questa ricetta e mi manca un ingrediente. Proponi 2 o 3 alternative per sostituirlo, dalla più fedele al piatto alla più lontana.
+
+Come scegliere
+- Alternative che funzionano davvero in questa ricetta, con la dose per le persone indicate.
+- Preferisci gli ingredienti che ho sempre in casa, quando vanno bene; vale anche aumentare un ingrediente già presente nella ricetta (dose "+200 g") o ometterlo, se il piatto regge (dose "—").
+- Nella nota spiega in una o due frasi brevi cosa cambia nel sapore o nella consistenza e come usarla (tempi, quando aggiungerla).
+- Rispetta in modo assoluto le restrizioni indicate.
+- Nomi degli ingredienti in minuscolo e al singolare, come in un ricettario ("pecorino", "pangrattato").`;
+
+  return {
+    istruzioni,
+    messaggio: `${testoContesto(contesto)}\n${righe("Restrizioni (da rispettare in modo assoluto)", restrizioni, "nessuna")}\n\nRicetta (JSON, dosi già per le persone indicate):\n${JSON.stringify(ricetta, null, 2)}\n\nMi manca: ${mancante}`,
+  };
+}
+
 /** Elenco dei nomi già in archivio, perché l'IA li riusi tali e quali (va nel messaggio, non nelle istruzioni). */
 function testoArchivio(nomiInArchivio: string[]) {
   return nomiInArchivio.length

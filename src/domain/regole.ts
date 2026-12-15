@@ -3,7 +3,8 @@
  * Restituiscono l'elenco dei problemi trovati: vuoto = valido.
  * Usate dal modulo ai/ per decidere se ritentare una risposta.
  */
-import type { Idee, Ricetta, RicettaStrutturata, RigaIngrediente, Variante } from "./ricetta";
+import type { Idee, Ricetta, RicettaStrutturata, RigaIngrediente, Sostituzioni, Variante } from "./ricetta";
+import { normalizzaNome } from "./testo";
 
 const vuoto = (s: string | null | undefined) => (s ?? "").trim() === "";
 
@@ -69,5 +70,18 @@ export function problemiIdee(i: Idee): string[] {
 export function problemiVariante(v: Variante): string[] {
   const p = problemiStrutturata(v);
   if (vuoto(v.modifiche)) p.push("sintesi delle modifiche mancante");
+  return p;
+}
+
+/** Alternative a un ingrediente: 2 o 3, complete, diverse dall'ingrediente che manca. */
+export function problemiSostituzioni(s: Sostituzioni, mancante: string): string[] {
+  const p: string[] = [];
+  if (s.alternative.length < 2 || s.alternative.length > 3) p.push(`servono 2 o 3 alternative, ricevute ${s.alternative.length}`);
+  s.alternative.forEach((a, n) => {
+    if (vuoto(a.ingrediente)) p.push(`alternativa ${n + 1}: ingrediente mancante`);
+    else if (normalizzaNome(a.ingrediente) === normalizzaNome(mancante)) p.push(`alternativa ${n + 1}: è lo stesso ingrediente che manca`);
+    if (vuoto(a.dose)) p.push(`alternativa ${n + 1}: dose mancante`);
+    if (vuoto(a.nota)) p.push(`alternativa ${n + 1}: nota mancante`);
+  });
   return p;
 }

@@ -10,6 +10,7 @@ import { passaggiPerPersone, type PezzoPassaggio } from "@/domain/passaggi";
 import { righePerPersone } from "@/domain/porzioni";
 import { NOMI_RESTRIZIONI, type Restrizione } from "@/domain/ricerca";
 import type { Ricetta, RigaIngrediente } from "@/domain/ricetta";
+import { NonCeLho, type DatiSostituzioni } from "@/components/sostituzioni/non-ce-lho";
 import { cn } from "@/lib/utils";
 
 export const AVVISO_ETICHETTE = "Indicazione basata sugli ingredienti: verifica le etichette dei prodotti confezionati e le contaminazioni.";
@@ -105,6 +106,7 @@ export function CorpoRicetta({
   proprietaRighe,
   personeIniziali,
   restrizioni,
+  sostituzioni,
   children,
 }: {
   /** Indirizzo della modalità cucina (senza parametri). */
@@ -116,6 +118,8 @@ export function CorpoRicetta({
   restrizioni: Restrizione[];
   /** Altro sotto il pulsante della cucina (es. "Salva nel ricettario" per una ricetta generata). */
   children?: ReactNode;
+  /** "Non ce l'ho" sugli ingredienti (solo ricette dell'archivio). */
+  sostituzioni?: DatiSostituzioni;
 }) {
   const [persone, setPersone] = usePersone(personeIniziali);
   const righe = righePerPersone(r.ingredienti, r.porzioni, persone);
@@ -185,6 +189,11 @@ export function CorpoRicetta({
                         </span>
                         {riga.valoreOriginale && <span className="text-sm text-muted-foreground">nella ricetta originale: {riga.valoreOriginale}</span>}
                       </span>
+                      {sostituzioni && !omessa && (
+                        <span className="-my-2 self-center">
+                          <NonCeLho dati={sostituzioni} indice={indice} nome={riga.ingrediente} quantita={formattaQuantita(riga)} persone={persone} restrizioni={restrizioni} />
+                        </span>
+                      )}
                     </li>
                   );
                 })}

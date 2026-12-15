@@ -1,7 +1,7 @@
 import type { z } from "zod";
 
 export type NomeFornitore = "openai" | "anthropic";
-export type Compito = "strutturaRicetta" | "proponiIdee" | "generaRicetta" | "creaVariante" | "generaElencoIngredienti";
+export type Compito = "strutturaRicetta" | "proponiIdee" | "generaRicetta" | "creaVariante" | "proponiSostituzioni" | "generaElencoIngredienti";
 export type Ragionamento = "low" | "medium" | "high";
 
 /** Token di una chiamata, normalizzati: `ingresso` esclude quelli letti dalla cache. */

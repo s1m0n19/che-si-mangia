@@ -104,3 +104,13 @@ export const Variante = z.strictObject({
   modifiche: z.string().describe("Sintesi delle modifiche rispetto alla ricetta di partenza"),
 });
 export type Variante = z.infer<typeof Variante>;
+
+/** Risposta di `proponiSostituzioni` (fase 8): 2–3 alternative a un ingrediente che manca. */
+export const Sostituzione = z.strictObject({
+  ingrediente: z.string().describe('Cosa usare al posto dell\'ingrediente che manca, es. "pancetta"'),
+  dose: z.string().describe('Dose per le persone indicate, es. "150 g", "2 cucchiai", "+200 g" se si aumenta un ingrediente già presente'),
+  nota: z.string().describe("Cosa cambia nel piatto e come usarla: una o due frasi brevi"),
+});
+export const Sostituzioni = z.strictObject({ alternative: z.array(Sostituzione) });
+export type Sostituzione = z.infer<typeof Sostituzione>;
+export type Sostituzioni = z.infer<typeof Sostituzioni>;

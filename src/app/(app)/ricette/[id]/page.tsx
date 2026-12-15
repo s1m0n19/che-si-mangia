@@ -20,7 +20,7 @@ import { formattaMinuti, NOMI_PORTATE } from "@/domain/formato";
 
 type Props = PageProps<"/ricette/[id]">;
 
-/** "Chiedi una variante" chiama l'IA da questa pagina (fino a un minuto, con un eventuale secondo tentativo). */
+/** "Chiedi una variante" e "Non ce l'ho" chiamano l'IA da questa pagina (fino a un minuto, con un eventuale secondo tentativo). */
 export const maxDuration = 300;
 
 /** Pagina ricetta [SPEC §6.5, D46]: porzioni regolabili, "Cucina", Invia, Modifica, Elimina. */
@@ -82,7 +82,7 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
           )}
         </header>
 
-        <CorpoRicetta cucina={`/ricette/${id}/cucina`} ricetta={r} proprietaRighe={archiviata.proprietaRighe} personeIniziali={persone} restrizioni={restrizioni}>
+        <CorpoRicetta cucina={`/ricette/${id}/cucina`} ricetta={r} proprietaRighe={archiviata.proprietaRighe} personeIniziali={persone} restrizioni={restrizioni} sostituzioni={{ id, titolo: r.titolo, tetto }}>
           {perSpesa && <AggiungiSpesa id={id} titolo={r.titolo} porzioni={r.porzioni} righe={perSpesa.righe} base={base} />}
         </CorpoRicetta>
 

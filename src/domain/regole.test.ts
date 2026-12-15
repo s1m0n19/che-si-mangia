@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { problemiIdee, problemiRicetta, problemiStrutturata, problemiVariante } from "./regole";
+import { problemiIdee, problemiRicetta, problemiSostituzioni, problemiStrutturata, problemiVariante } from "./regole";
 import { Ricetta, type RigaIngrediente } from "./ricetta";
 
 const riga = (r: Partial<RigaIngrediente> = {}): RigaIngrediente => ({
@@ -88,5 +88,18 @@ describe("problemiIdee e problemiVariante", () => {
     const classificazione = ricetta().ingredienti.map((r) => ({ ingrediente: r.ingrediente, famiglia: "x", categoria: "Pasta, riso e pane" as const, glutine: false, lattosio: false, carnePesce: false, origineAnimale: false }));
     expect(problemiVariante({ ricetta: ricetta(), classificazione, modifiche: "" })).toEqual(["sintesi delle modifiche mancante"]);
     expect(problemiVariante({ ricetta: ricetta(), classificazione: [], modifiche: "ok" })).toHaveLength(ricetta().ingredienti.length);
+  });
+});
+
+describe("sostituzioni (fase 8)", () => {
+  const alt = (ingrediente: string, dose = "150 g", nota = "ok") => ({ ingrediente, dose, nota });
+  it("2 o 3 alternative complete e diverse dall'ingrediente che manca", () => {
+    expect(problemiSostituzioni({ alternative: [alt("pancetta"), alt("speck")] }, "guanciale")).toEqual([]);
+    expect(problemiSostituzioni({ alternative: [alt("pancetta")] }, "guanciale")).toEqual(["servono 2 o 3 alternative, ricevute 1"]);
+    expect(problemiSostituzioni({ alternative: [alt("Guanciale"), alt("speck", "", "")] }, "guanciale")).toEqual([
+      "alternativa 1: è lo stesso ingrediente che manca",
+      "alternativa 2: dose mancante",
+      "alternativa 2: nota mancante",
+    ]);
   });
 });
