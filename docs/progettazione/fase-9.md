@@ -44,4 +44,4 @@ Scelte tecniche (Claude):
 - Collaudo dell'utente in locale; push dopo conferma; in produzione la passata sulle ricette esistenti.
 
 ## Stato
-- [ ] 1 · [ ] 2 · [ ] 3 · [ ] 4 · [ ] 5 · [ ] 6
+- [x] 1 (mockup approvato il 2026-12-15: tavole "Fase 9 · Da foto, difficoltà e attrezzatura") · [x] 2 · [ ] 3 · [ ] 4 · [ ] 5 · [ ] 6

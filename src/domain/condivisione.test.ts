@@ -21,6 +21,8 @@ const zuppa: Ricetta = {
   porzioni: 4,
   tempoPreparazioneMin: 15,
   tempoCotturaMin: 35,
+  difficolta: null,
+  attrezzatura: [],
   ingredienti: [riga("verdure miste", 800, "g", { nota: "a cubetti" }), riga("patate", 2, "pezzo"), riga("olio extravergine di oliva", 3, "cucchiaio"), riga("sale", null, null), riga("parmigiano", 40, "g", { facoltativo: true })],
   passaggi: ["Taglia verdure e patate.", "Scalda 3 cucchiai di olio e unisci le verdure."],
   note: "Si conserva due giorni in frigo.",

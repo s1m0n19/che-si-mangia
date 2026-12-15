@@ -43,7 +43,9 @@ const FORMATO = `Forma dei dati
 - Facoltativo: vero solo per gli ingredienti che si possono omettere senza cambiare il piatto.
 - Passaggi: uno per elemento, senza numerazione, alla seconda persona ("Porta a bollore l'acqua"). Temperature in °C; per i forni indica statico o ventilato.
 - Note: consigli, conservazione, varianti dichiarate; null se non c'è niente di utile da dire.
-- Tempi in minuti: preparazione = lavoro attivo; cottura = tempo sul fuoco o in forno. Riposi e lievitazioni lunghe vanno nei passaggi e nelle note.`;
+- Tempi in minuti: preparazione = lavoro attivo; cottura = tempo sul fuoco o in forno. Riposi e lievitazioni lunghe vanno nei passaggi e nelle note.
+- Difficoltà (tua valutazione, anche se il testo non la dice): "facile" = tecniche di base e nessun tempismo critico; "media" = qualche tecnica da curare (impasti, fritture, cotture da sorvegliare, più preparazioni da coordinare); "impegnativa" = tecniche delicate o lunghe (lievitati elaborati, sfoglie, creme da temperare, molte componenti). null solo se la ricetta è troppo incompleta per giudicare.
+- Attrezzatura: solo gli attrezzi dell'elenco ammesso che servono davvero (il forno se qualcosa va in forno; planetaria, robot o frullatore solo se il testo li chiede o la preparazione non si fa ragionevolmente a mano). Vuoto se bastano pentole, padelle, teglie e fruste.`;
 
 const PRECISIONE = `Precisione
 - Dosi esatte in grammi, millilitri o pezzi; "q.b." solo per sale, pepe e ingredienti simili.

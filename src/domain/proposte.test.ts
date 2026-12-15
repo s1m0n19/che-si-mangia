@@ -41,6 +41,8 @@ const ricetta = (nomi: string[]): Ricetta => ({
   porzioni: 4,
   tempoPreparazioneMin: null,
   tempoCotturaMin: 20,
+  difficolta: null,
+  attrezzatura: [],
   ingredienti: nomi.map(riga),
   passaggi: ["Uno."],
   note: null,

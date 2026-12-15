@@ -1,0 +1,4 @@
+ALTER TABLE "recipe" ADD COLUMN "difficolta" text;--> statement-breakpoint
+ALTER TABLE "recipe" ADD COLUMN "attrezzatura" text[] DEFAULT '{}'::text[] NOT NULL;--> statement-breakpoint
+ALTER TABLE "recipe" ADD CONSTRAINT "recipe_difficolta_ammessa" CHECK ("recipe"."difficolta" is null or "recipe"."difficolta" in ('facile', 'media', 'impegnativa'));--> statement-breakpoint
+ALTER TABLE "recipe" ADD CONSTRAINT "recipe_attrezzatura_ammessa" CHECK ("recipe"."attrezzatura" <@ array['forno', 'microonde', 'planetaria', 'robot da cucina', 'frullatore', 'frullatore a immersione', 'friggitrice ad aria', 'pentola a pressione', 'griglia', 'gelatiera', 'macchina per la pasta']::text[]);

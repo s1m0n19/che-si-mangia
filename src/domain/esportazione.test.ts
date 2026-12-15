@@ -25,6 +25,8 @@ function dati(): DatiExport {
         porzioni: 2,
         tempoPreparazioneMin: 5,
         tempoCotturaMin: 10,
+        difficolta: "facile",
+        attrezzatura: [],
         note: "Con il peperoncino è meglio.",
         preferito: true,
         origine: "manuale",
@@ -73,6 +75,8 @@ function ricettaVuota(id: number, titolo: string): DatiExport["ricette"][number]
     porzioni: 4,
     tempoPreparazioneMin: null,
     tempoCotturaMin: null,
+    difficolta: null,
+    attrezzatura: ["forno"],
     note: null,
     preferito: false,
     origine: "ia",
@@ -94,15 +98,29 @@ describe("CA-15 file dati completo e reimportabile [D52, D79]", () => {
     const file = creaFileExport(dati(), adesso);
     const esito = leggiFileExport(JSON.parse(JSON.stringify(file)));
     expect(esito).toEqual({ ok: true, file });
-    expect(file).toMatchObject({ formato: "che-si-mangia-export", versione: 1, esportatoIl: "2026-12-14T09:00:00.000Z" });
+    expect(file).toMatchObject({ formato: "che-si-mangia-export", versione: 2, esportatoIl: "2026-12-14T09:00:00.000Z" });
   });
 
   it("rifiuta file di altro tipo o di una versione più recente, senza toccare niente", () => {
     expect(leggiFileExport({ "@context": "https://schema.org" })).toMatchObject({ ok: false });
-    const futuro = { ...creaFileExport(dati(), adesso), versione: 2 };
+    const futuro = { ...creaFileExport(dati(), adesso), versione: 3 };
     const esito = leggiFileExport(futuro);
     expect(esito.ok).toBe(false);
     if (!esito.ok) expect(esito.problemi[0]).toContain("versione più recente");
+  });
+
+  it("un file della versione 1 (senza difficoltà e attrezzatura) si rilegge e si converte", () => {
+    const file = creaFileExport(dati(), adesso);
+    const v1 = { ...file, versione: 1, dati: { ...file.dati, ricette: file.dati.ricette.map((r) => ({ ...r, difficolta: undefined, attrezzatura: undefined })) } };
+    const esito = leggiFileExport(JSON.parse(JSON.stringify(v1)));
+    expect(esito.ok).toBe(true);
+    if (esito.ok) {
+      expect(esito.file.versione).toBe(2);
+      expect(esito.file.dati.ricette.map((r) => [r.difficolta, r.attrezzatura])).toEqual([
+        [null, []],
+        [null, []],
+      ]);
+    }
   });
 
   it("segnala i collegamenti rotti e i nomi doppi", () => {

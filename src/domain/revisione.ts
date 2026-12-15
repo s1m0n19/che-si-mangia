@@ -3,7 +3,7 @@
  * l'inserimento (numeri come testo, righe con chiave stabile, ingredienti divisi in gruppi),
  * e la conversione da e verso la struttura `Ricetta`. Logica pura: la usa il componente React.
  */
-import type { Portata, Ricetta, RigaIngrediente, Unita } from "./ricetta";
+import type { Attrezzo, Difficolta, Portata, Ricetta, RigaIngrediente, Unita } from "./ricetta";
 import { normalizzaNome } from "./testo";
 
 export interface RigaModulo {
@@ -37,6 +37,8 @@ export interface ModuloRicetta {
   porzioni: number;
   tempoPreparazione: string;
   tempoCottura: string;
+  difficolta: Difficolta | null;
+  attrezzatura: Attrezzo[];
   /** false = un solo gruppo senza nome; true = gruppi con nome [D83]. */
   divisoInGruppi: boolean;
   gruppi: GruppoModulo[];
@@ -70,6 +72,8 @@ export function moduloVuoto(): ModuloRicetta {
     porzioni: 4,
     tempoPreparazione: "",
     tempoCottura: "",
+    difficolta: null,
+    attrezzatura: [],
     divisoInGruppi: false,
     gruppi: [{ chiave: nuovaChiave(), nome: "", righe: [rigaVuota()] }],
     passaggi: [passaggioVuoto()],
@@ -128,6 +132,8 @@ export function moduloDa(r: Ricetta): ModuloRicetta {
     porzioni: r.porzioni,
     tempoPreparazione: r.tempoPreparazioneMin === null ? "" : String(r.tempoPreparazioneMin),
     tempoCottura: r.tempoCotturaMin === null ? "" : String(r.tempoCotturaMin),
+    difficolta: r.difficolta ?? null,
+    attrezzatura: r.attrezzatura ?? [],
     divisoInGruppi,
     gruppi,
     passaggi: (r.passaggi.length ? r.passaggi : [""]).map((testo) => ({ chiave: nuovaChiave(), testo })),
@@ -169,6 +175,8 @@ export function ricettaDa(m: ModuloRicetta): Ricetta | null {
     porzioni: m.porzioni,
     tempoPreparazioneMin: leggiMinuti(m.tempoPreparazione),
     tempoCotturaMin: leggiMinuti(m.tempoCottura),
+    difficolta: m.difficolta,
+    attrezzatura: m.attrezzatura,
     ingredienti,
     passaggi: m.passaggi.map((p) => p.testo).filter((t) => t.trim() !== ""),
     note: m.note,

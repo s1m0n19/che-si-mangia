@@ -21,6 +21,8 @@ const ricetta = (r: Partial<Ricetta> = {}): Ricetta => ({
   porzioni: 4,
   tempoPreparazioneMin: 10,
   tempoCotturaMin: 15,
+  difficolta: null,
+  attrezzatura: [],
   ingredienti: [riga(), riga({ ingrediente: "sale", quantita: null, unita: null, quantitaTesto: "q.b." })],
   passaggi: ["Cuoci la pasta.", "Manteca con il pecorino."],
   note: null,

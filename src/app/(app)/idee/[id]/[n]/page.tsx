@@ -8,8 +8,8 @@ import { richiediSessione } from "@/auth/sessione";
 import { GeneraRicetta } from "@/components/idee/genera-ricetta";
 import { CorpoRicetta } from "@/components/ricette/corpo-ricetta";
 import { leggiRichiestaIdee } from "@/data/idee";
-import { formattaMinuti, NOMI_PORTATE } from "@/domain/formato";
 import { dataScadenza, posizioneIdea, proprietaDaClassificazione } from "@/domain/idee";
+import { DatiRicetta } from "@/components/ricette/dati-ricetta";
 
 type Props = PageProps<"/idee/[id]/[n]">;
 
@@ -66,11 +66,6 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
   const { restrizioni } = richiesta.parametri.filtri;
   const richieste = Number(sp.persone);
   const persone = Number.isInteger(richieste) && richieste >= 1 && richieste <= 99 ? richieste : r.porzioni;
-  const dati = [
-    NOMI_PORTATE[r.portata],
-    r.tempoPreparazioneMin !== null ? `preparazione ${formattaMinuti(r.tempoPreparazioneMin)}` : null,
-    r.tempoCotturaMin !== null ? `cottura ${formattaMinuti(r.tempoCotturaMin)}` : null,
-  ].filter(Boolean);
 
   return (
     <article data-largo className="flex flex-col gap-6">
@@ -84,7 +79,7 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
       </p>
       <header className="flex flex-col gap-2">
         <h1 className="text-[32px] leading-tight font-semibold lg:text-[38px]">{r.titolo}</h1>
-        <p className="text-base text-muted-foreground">{dati.join(" · ")}</p>
+        <DatiRicetta ricetta={r} />
       </header>
 
       <CorpoRicetta

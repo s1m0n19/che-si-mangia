@@ -41,7 +41,7 @@ describe("apostrofi", () => {
     const { pulisciRicetta } = await import("./archivio");
     expect(nomeIngrediente("’Nduja")).toBe("'nduja");
     const r = pulisciRicetta({
-      titolo: "x", portata: "primo", tag: [], porzioni: 1, tempoPreparazioneMin: null, tempoCotturaMin: null, note: null, passaggi: ["a"],
+      titolo: "x", portata: "primo", tag: [], porzioni: 1, tempoPreparazioneMin: null, tempoCotturaMin: null, difficolta: null, attrezzatura: [], note: null, passaggi: ["a"],
       ingredienti: [{ gruppo: null, ingrediente: "’nduja", quantita: 1, unita: "cucchiaio", quantitaTesto: null, valoreOriginale: null, nota: null, facoltativo: false }],
     });
     expect(r.ingredienti[0].ingrediente).toBe("'nduja");

@@ -22,6 +22,8 @@ const torta: Ricetta = {
   porzioni: 6,
   tempoPreparazioneMin: 25,
   tempoCotturaMin: 40,
+  difficolta: null,
+  attrezzatura: [],
   ingredienti: [
     riga({ gruppo: "Per la base", ingrediente: "pasta brisée", quantita: 1, unita: "pezzo", nota: "rotolo rettangolare" }),
     riga({ gruppo: "Per il ripieno", nota: "a rondelle sottili" }),
@@ -56,6 +58,15 @@ describe("pulisciRicetta", () => {
 
   it("conserva gli a capo dentro un passaggio", () => {
     expect(pulisciRicetta({ ...torta, passaggi: ["  Prima riga\nseconda riga  "] }).passaggi).toEqual(["Prima riga\nseconda riga"]);
+  });
+});
+
+describe("difficoltà e attrezzatura (fase 9)", () => {
+  it("attrezzi senza doppioni e nell'ordine dell'elenco; passano all'archivio e tornano", () => {
+    const r = pulisciRicetta({ ...torta, difficolta: "media", attrezzatura: ["planetaria", "forno", "planetaria"] });
+    expect(r.attrezzatura).toEqual(["forno", "planetaria"]);
+    const a = versoArchivio(r, () => 1);
+    expect(a.ok && [a.ricetta.difficolta, a.ricetta.attrezzatura]).toEqual(["media", ["forno", "planetaria"]]);
   });
 });
 

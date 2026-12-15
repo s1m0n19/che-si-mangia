@@ -19,7 +19,7 @@ import {
   type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 import { ORIGINI } from "../../domain/archivio";
-import { PORTATE, UNITA } from "../../domain/ricetta";
+import { ATTREZZI, DIFFICOLTA, PORTATE, UNITA } from "../../domain/ricetta";
 import { ingredientVariant } from "./ingredienti";
 
 const istante = () => timestamp({ withTimezone: true });
@@ -34,6 +34,8 @@ export const recipe = pgTable(
     porzioniRiferimento: integer().notNull(),
     tempoPreparazioneMin: integer(),
     tempoCotturaMin: integer(),
+    difficolta: text(), // fase 9; null = non indicata
+    attrezzatura: text().array().notNull().default(sql`'{}'::text[]`), // fase 9: valori di ATTREZZI
     note: text(), // [D85]
     preferito: boolean().notNull().default(false),
     origine: text().notNull().default("manuale"),
@@ -48,6 +50,8 @@ export const recipe = pgTable(
     check("recipe_portata_ammessa", sql`${t.portata} in (${valoriAmmessi(PORTATE)})`),
     check("recipe_origine_ammessa", sql`${t.origine} in (${valoriAmmessi(ORIGINI)})`),
     check("recipe_porzioni_positive", sql`${t.porzioniRiferimento} >= 1`),
+    check("recipe_difficolta_ammessa", sql`${t.difficolta} is null or ${t.difficolta} in (${valoriAmmessi(DIFFICOLTA)})`),
+    check("recipe_attrezzatura_ammessa", sql`${t.attrezzatura} <@ array[${valoriAmmessi(ATTREZZI)}]::text[]`),
     index("recipe_aperta_il_idx").on(t.apertaIl),
   ],
 );

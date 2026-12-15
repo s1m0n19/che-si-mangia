@@ -1,7 +1,7 @@
 /**
  * Come si mostrano quantità, portate e tempi nelle pagine (scheda, lista).
  */
-import type { Portata, RigaIngrediente, Unita } from "./ricetta";
+import type { Difficolta, Portata, RigaIngrediente, Unita } from "./ricetta";
 
 export const NOMI_PORTATE: Record<Portata, string> = {
   antipasto: "Antipasto",
@@ -11,6 +11,12 @@ export const NOMI_PORTATE: Record<Portata, string> = {
   "piatto unico": "Piatto unico",
   dolce: "Dolce",
   "lievitati e pane": "Lievitati e pane",
+};
+
+export const NOMI_DIFFICOLTA: Record<Difficolta, string> = {
+  facile: "Facile",
+  media: "Media",
+  impegnativa: "Impegnativa",
 };
 
 const PLURALI: Partial<Record<Unita, string>> = {

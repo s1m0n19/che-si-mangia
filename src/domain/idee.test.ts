@@ -69,7 +69,7 @@ describe("ricetta generata [RF-31, RF-32]", () => {
 
   it("ricava le proprietà delle righe dalla classificazione, prudente se manca", () => {
     const riga = (ingrediente: string) => ({ gruppo: null, ingrediente, quantita: 1, unita: "pezzo" as const, quantitaTesto: null, valoreOriginale: null, nota: null, facoltativo: false });
-    const ricetta = { titolo: "x", portata: "primo" as const, tag: [], porzioni: 4, tempoPreparazioneMin: null, tempoCotturaMin: null, ingredienti: [riga("Ricotta"), riga("menta")], passaggi: ["x"], note: null };
+    const ricetta = { titolo: "x", portata: "primo" as const, tag: [], porzioni: 4, tempoPreparazioneMin: null, tempoCotturaMin: null, difficolta: null, attrezzatura: [], ingredienti: [riga("Ricotta"), riga("menta")], passaggi: ["x"], note: null };
     const classificazione = [{ ingrediente: "ricotta", famiglia: "formaggio", categoria: "Formaggi" as const, glutine: false, lattosio: true, carnePesce: false, origineAnimale: true }];
     expect(proprietaDaClassificazione(ricetta, classificazione)).toEqual([
       { glutine: false, lattosio: true, carnePesce: false, origineAnimale: true },

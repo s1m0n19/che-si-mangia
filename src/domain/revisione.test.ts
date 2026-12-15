@@ -31,6 +31,8 @@ const torta: Ricetta = {
   porzioni: 6,
   tempoPreparazioneMin: 25,
   tempoCotturaMin: null,
+  difficolta: null,
+  attrezzatura: [],
   ingredienti: [
     riga({ gruppo: "Per la base", ingrediente: "pasta brisée", quantita: 1, unita: "pezzo" }),
     riga({ gruppo: "Per il ripieno", quantita: 1.5, unita: "cucchiaio", nota: "a rondelle" }),

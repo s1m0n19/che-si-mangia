@@ -8,7 +8,7 @@ import { db } from "@/data/db";
 import { ingredientFamily, ingredientSynonym, ingredientVariant, pantryStaple, recipe, recipeIngredient, recipeStep, recipeTag, settings, tag } from "@/data/schema";
 import type { Origine } from "@/domain/archivio";
 import type { DatiExport, RicettaExport } from "@/domain/esportazione";
-import type { Portata, Unita } from "@/domain/ricetta";
+import type { Attrezzo, Difficolta, Portata, Unita } from "@/domain/ricetta";
 
 const iso = (d: Date) => d.toISOString();
 
@@ -44,6 +44,8 @@ export async function leggiDatiExport(): Promise<DatiExport> {
         porzioni: r.porzioniRiferimento,
         tempoPreparazioneMin: r.tempoPreparazioneMin,
         tempoCotturaMin: r.tempoCotturaMin,
+        difficolta: r.difficolta as Difficolta | null,
+        attrezzatura: r.attrezzatura as Attrezzo[],
         note: r.note,
         preferito: r.preferito,
         origine: r.origine as Origine,

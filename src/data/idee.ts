@@ -3,6 +3,7 @@
  * Le richieste più vecchie di 7 giorni si cancellano a ogni scrittura e lettura della cronologia.
  */
 import "server-only";
+import { completaRicetta } from "@/domain/ricetta";
 import { and, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import { contaIdeeRecenti, GIORNI_IDEE, type ParametriIdee, type RicettaGenerata, type RichiestaIdee } from "@/domain/idee";
 import type { Idea } from "@/domain/ricetta";
@@ -43,7 +44,10 @@ export async function leggiRichiestaIdee(id: number): Promise<RichiestaIdee | nu
     .select()
     .from(aiIdea)
     .where(and(eq(aiIdea.id, id), gte(aiIdea.creataIl, limite)));
-  return r ?? null;
+  if (!r) return null;
+  // Le ricette generate prima della fase 9 non hanno difficoltà e attrezzatura.
+  const ricette = Object.fromEntries(Object.entries(r.ricette).map(([k, g]) => [k, { ...g, ricetta: completaRicetta(g.ricetta) }]));
+  return { ...r, ricette };
 }
 
 /** Richieste degli ultimi 7 giorni, dalla più recente. */

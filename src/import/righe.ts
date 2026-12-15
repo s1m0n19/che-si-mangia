@@ -82,6 +82,8 @@ export function ricettaSenzaIA(d: RicettaDaPagina): Ricetta {
     porzioni: porzioni >= 1 && porzioni <= 99 ? porzioni : 4,
     tempoPreparazioneMin: d.preparazioneMin,
     tempoCotturaMin: d.cotturaMin ?? (d.preparazioneMin === null ? d.totaleMin : null),
+    difficolta: null,
+    attrezzatura: [],
     ingredienti: d.ingredienti.map(rigaDaTesto),
     passaggi: d.passaggi.length ? d.passaggi : [""],
     note: d.note,

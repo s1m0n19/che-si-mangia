@@ -35,6 +35,8 @@ const ricetta: Ricetta = {
   porzioni: 4,
   tempoPreparazioneMin: 10,
   tempoCotturaMin: 15,
+  difficolta: null,
+  attrezzatura: [],
   ingredienti: [
     { gruppo: null, ingrediente: "spaghetti", quantita: 320, unita: "g", quantitaTesto: null, valoreOriginale: null, nota: null, facoltativo: false },
     { gruppo: null, ingrediente: "guanciale", quantita: 150, unita: "g", quantitaTesto: null, valoreOriginale: null, nota: "a listarelle", facoltativo: false },

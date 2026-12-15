@@ -81,6 +81,8 @@ export async function ripristinaArchivio(d: DatiExport): Promise<void> {
         porzioniRiferimento: r.porzioni,
         tempoPreparazioneMin: r.tempoPreparazioneMin,
         tempoCotturaMin: r.tempoCotturaMin,
+        difficolta: r.difficolta,
+        attrezzatura: r.attrezzatura,
         note: r.note,
         preferito: r.preferito,
         origine: r.origine,

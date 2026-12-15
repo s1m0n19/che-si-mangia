@@ -9,7 +9,7 @@ import { daArchivio, pulisciRicetta, versoArchivio, type Origine, type RigaLetta
 import { tempoTotale, type VoceArchivio } from "@/domain/filtri";
 import { proprietaEffettive, type Proprieta4 } from "@/domain/gestione-ingredienti";
 import { problemiRicetta } from "@/domain/regole";
-import type { Portata, Ricetta, Unita } from "@/domain/ricetta";
+import type { Attrezzo, Difficolta, Portata, Ricetta, Unita } from "@/domain/ricetta";
 import { normalizzaNome } from "@/domain/testo";
 import { db } from "./db";
 import { caricaIndiceVarianti } from "./ingredienti";
@@ -104,6 +104,8 @@ export async function salvaRicetta(dati: Ricetta, modo: ModoSalvataggio): Promis
     porzioniRiferimento: a.porzioniRiferimento,
     tempoPreparazioneMin: a.tempoPreparazioneMin,
     tempoCotturaMin: a.tempoCotturaMin,
+    difficolta: a.difficolta,
+    attrezzatura: a.attrezzatura,
     note: a.note,
   };
   const variantiDopo = a.ingredienti.map((r) => r.variantId);
@@ -229,6 +231,8 @@ export async function leggiRicetta(id: number): Promise<RicettaArchiviata | null
       porzioniRiferimento: r.porzioniRiferimento,
       tempoPreparazioneMin: r.tempoPreparazioneMin,
       tempoCotturaMin: r.tempoCotturaMin,
+      difficolta: r.difficolta as Difficolta | null,
+      attrezzatura: r.attrezzatura as Attrezzo[],
       note: r.note,
       ingredienti,
       passaggi: r.passaggi,

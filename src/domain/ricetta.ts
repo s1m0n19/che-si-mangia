@@ -34,6 +34,27 @@ export const UNITA = [
   "pizzico",
 ] as const;
 
+/** Difficoltà di una ricetta (fase 9, D101). */
+export const DIFFICOLTA = ["facile", "media", "impegnativa"] as const;
+
+/**
+ * Attrezzi da indicare (fase 9): solo ciò che non tutti hanno o che a volte si vuole evitare.
+ * Pentole, padelle, teglie e fruste non si elencano.
+ */
+export const ATTREZZI = [
+  "forno",
+  "microonde",
+  "planetaria",
+  "robot da cucina",
+  "frullatore",
+  "frullatore a immersione",
+  "friggitrice ad aria",
+  "pentola a pressione",
+  "griglia",
+  "gelatiera",
+  "macchina per la pasta",
+] as const;
+
 /** Unità che si arrotondano all'intero, come i pezzi [D82, SPEC §11.5]. */
 export const UNITA_A_PEZZI: readonly Unita[] = ["pezzo", "spicchio", "foglia", "fetta", "rametto", "pizzico"];
 
@@ -41,6 +62,10 @@ export const Portata = z.enum(PORTATE);
 export const Unita = z.enum(UNITA);
 export type Portata = z.infer<typeof Portata>;
 export type Unita = z.infer<typeof Unita>;
+export const Difficolta = z.enum(DIFFICOLTA);
+export const Attrezzo = z.enum(ATTREZZI);
+export type Difficolta = z.infer<typeof Difficolta>;
+export type Attrezzo = z.infer<typeof Attrezzo>;
 
 export const RigaIngrediente = z.strictObject({
   gruppo: z.string().nullable().describe('Gruppo facoltativo, es. "Per la frolla"; null se la ricetta non ha gruppi'),
@@ -61,6 +86,8 @@ export const Ricetta = z.strictObject({
   porzioni: z.number().int().describe("Numero di persone per cui sono scritte le dosi"),
   tempoPreparazioneMin: z.number().int().nullable(),
   tempoCotturaMin: z.number().int().nullable(),
+  difficolta: Difficolta.nullable().describe("Difficoltà per chi cucina in casa; null se non si può dire"),
+  attrezzatura: z.array(Attrezzo).describe("Attrezzi dell'elenco che servono davvero; vuoto se bastano pentole e padelle"),
   ingredienti: z.array(RigaIngrediente),
   passaggi: z.array(z.string()).describe("Passaggi in ordine, uno per elemento, senza numerazione"),
   note: z.string().nullable().describe("Consigli, conservazione, varianti dichiarate; altrimenti null"),
@@ -114,3 +141,11 @@ export const Sostituzione = z.strictObject({
 export const Sostituzioni = z.strictObject({ alternative: z.array(Sostituzione) });
 export type Sostituzione = z.infer<typeof Sostituzione>;
 export type Sostituzioni = z.infer<typeof Sostituzioni>;
+
+/**
+ * Ricetta letta da dati salvati prima della fase 9 (idee generate, varianti in sessione):
+ * difficoltà e attrezzatura possono mancare.
+ */
+export function completaRicetta(r: Omit<Ricetta, "difficolta" | "attrezzatura"> & Partial<Pick<Ricetta, "difficolta" | "attrezzatura">>): Ricetta {
+  return { ...r, difficolta: r.difficolta ?? null, attrezzatura: r.attrezzatura ?? [] };
+}

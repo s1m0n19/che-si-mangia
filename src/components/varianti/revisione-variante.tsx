@@ -5,12 +5,14 @@ import { useState, useSyncExternalStore } from "react";
 import { Revisione } from "@/components/revisione/revisione";
 import type { ElencoPerRevisione } from "@/domain/suggerimenti";
 import { chiaveVariante, type VariantePronta } from "./chiedi-variante";
+import { completaRicetta } from "@/domain/ricetta";
 
 const nessunAbbonamento = () => () => {};
 
 function leggi(id: number): VariantePronta | null {
   try {
-    return JSON.parse(sessionStorage.getItem(chiaveVariante(id)) ?? "null") as VariantePronta | null;
+    const v = JSON.parse(sessionStorage.getItem(chiaveVariante(id)) ?? "null") as VariantePronta | null;
+    return v && { ...v, ricetta: completaRicetta(v.ricetta) };
   } catch {
     return null;
   }

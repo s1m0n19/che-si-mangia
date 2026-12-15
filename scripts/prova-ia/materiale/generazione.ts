@@ -97,6 +97,8 @@ const r = (p: Partial<Ricetta> & Pick<Ricetta, "titolo" | "portata" | "porzioni"
   tag: [],
   tempoPreparazioneMin: null,
   tempoCotturaMin: null,
+  difficolta: null,
+  attrezzatura: [],
   note: null,
   ...p,
 });

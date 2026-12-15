@@ -7,7 +7,7 @@ import { eliminaRicettaAzione, salvaRicettaAzione } from "@/app/(app)/ricette/az
 import { Conferma } from "@/components/conferma";
 import { pulisciRicetta, type Origine } from "@/domain/archivio";
 import type { PropostaIngrediente } from "@/domain/proposte";
-import { NOMI_PORTATE } from "@/domain/formato";
+import { NOMI_DIFFICOLTA, NOMI_PORTATE } from "@/domain/formato";
 import { problemiRicetta } from "@/domain/regole";
 import {
   moduloDa,
@@ -24,7 +24,7 @@ import {
   type PassaggioModulo,
   type RigaModulo,
 } from "@/domain/revisione";
-import { PORTATE, type Ricetta } from "@/domain/ricetta";
+import { ATTREZZI, DIFFICOLTA, PORTATE, type Ricetta } from "@/domain/ricetta";
 import { nomiRiconosciuti, type ElencoPerRevisione, type VoceIngrediente } from "@/domain/suggerimenti";
 import { normalizzaNome } from "@/domain/testo";
 import { cn } from "@/lib/utils";
@@ -368,6 +368,50 @@ export function Revisione({
               </div>
             ))}
           </div>
+
+          <fieldset className="flex flex-col">
+            <legend className={cn(etichetta, "mb-2")}>Difficoltà</legend>
+            <div className="grid grid-cols-3 gap-2">
+              {DIFFICOLTA.map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  aria-pressed={modulo.difficolta === d}
+                  onClick={() => cambia({ difficolta: modulo.difficolta === d ? null : d })}
+                  className={cn(
+                    "min-h-11 rounded-lg border-[1.5px] text-[15px]",
+                    modulo.difficolta === d ? "border-primary bg-primary font-semibold text-primary-foreground" : "border-input hover:border-primary",
+                  )}
+                >
+                  {NOMI_DIFFICOLTA[d]}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <fieldset className="flex flex-col">
+            <legend className={cn(etichetta, "mb-2")}>Attrezzi che servono</legend>
+            <div className="flex flex-wrap gap-2">
+              {ATTREZZI.map((a) => {
+                const scelto = modulo.attrezzatura.includes(a);
+                return (
+                  <button
+                    key={a}
+                    type="button"
+                    aria-pressed={scelto}
+                    onClick={() => cambia({ attrezzatura: scelto ? modulo.attrezzatura.filter((x) => x !== a) : [...modulo.attrezzatura, a] })}
+                    className={cn(
+                      "min-h-10 rounded-full border-[1.5px] px-3 text-[14px]",
+                      scelto ? "border-primary bg-primary font-semibold text-primary-foreground" : "border-input hover:border-primary",
+                    )}
+                  >
+                    {a}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="mt-1.5 text-[13px] text-muted-foreground">Solo quello che non tutti hanno o che a volte vuoi evitare: pentole, padelle e fruste non contano.</p>
+          </fieldset>
         </section>
 
         {/* Ingredienti e passaggi: colonna destra su schermi grandi */}

@@ -3,7 +3,7 @@
  * e la forma dell'archivio (tabelle recipe, recipe_ingredient, recipe_step, tag).
  * Nessun accesso al database: il modulo data/ usa queste funzioni prima di scrivere e dopo aver letto.
  */
-import type { Portata, Ricetta, RigaIngrediente, Unita } from "./ricetta";
+import { ATTREZZI, type Attrezzo, type Difficolta, type Portata, type Ricetta, type RigaIngrediente, type Unita } from "./ricetta";
 import { normalizzaNome } from "./testo";
 
 /** Da dove arriva una ricetta [ARCHITETTURA §3.1]. */
@@ -32,6 +32,8 @@ export interface DatiRicetta {
   porzioniRiferimento: number;
   tempoPreparazioneMin: number | null;
   tempoCotturaMin: number | null;
+  difficolta: Difficolta | null;
+  attrezzatura: Attrezzo[];
   note: string | null;
 }
 
@@ -86,6 +88,11 @@ function pulisciRiga(r: RigaIngrediente): RigaIngrediente {
   };
 }
 
+/** Attrezzi senza doppioni, nell'ordine dell'elenco. */
+export function ordinaAttrezzi(a: Attrezzo[]): Attrezzo[] {
+  return ATTREZZI.filter((x) => a.includes(x));
+}
+
 /**
  * Ricetta ripulita prima del controllo delle regole e del salvataggio:
  * spazi superflui, campi vuoti → null, nomi degli ingredienti in minuscolo,
@@ -100,6 +107,8 @@ export function pulisciRicetta(r: Ricetta): Ricetta {
     porzioni: r.porzioni,
     tempoPreparazioneMin: r.tempoPreparazioneMin,
     tempoCotturaMin: r.tempoCotturaMin,
+    difficolta: r.difficolta,
+    attrezzatura: ordinaAttrezzi(r.attrezzatura),
     ingredienti: r.ingredienti.map(pulisciRiga),
     passaggi: r.passaggi.map((p) => p.trim()),
     note: (r.note ?? "").trim() || null,
@@ -144,6 +153,8 @@ export function versoArchivio(
       porzioniRiferimento: r.porzioni,
       tempoPreparazioneMin: r.tempoPreparazioneMin,
       tempoCotturaMin: r.tempoCotturaMin,
+      difficolta: r.difficolta,
+      attrezzatura: r.attrezzatura,
       note: r.note,
       ingredienti,
       passaggi: r.passaggi.map((testo, posizione) => ({ posizione, testo })),
@@ -162,6 +173,8 @@ export function daArchivio(r: RicettaLetta): Ricetta {
     porzioni: r.porzioniRiferimento,
     tempoPreparazioneMin: r.tempoPreparazioneMin,
     tempoCotturaMin: r.tempoCotturaMin,
+    difficolta: r.difficolta,
+    attrezzatura: r.attrezzatura,
     ingredienti: perPosizione(r.ingredienti).map((x) => ({
       gruppo: x.gruppo,
       ingrediente: x.ingrediente,

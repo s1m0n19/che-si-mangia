@@ -7,10 +7,11 @@ import { z } from "zod";
 import { ORIGINI } from "./archivio";
 import { FUSO_ORARIO, giornoDi } from "./cucina";
 import { formattaQuantita, NOMI_PORTATE } from "./formato";
-import { PORTATE, UNITA } from "./ricetta";
+import { ATTREZZI, DIFFICOLTA, PORTATE, UNITA } from "./ricetta";
 
 export const FORMATO_EXPORT = "che-si-mangia-export";
-export const VERSIONE_EXPORT = 1;
+/** Versione 2 (fase 9): ricette con difficoltà e attrezzatura. La versione 1 si converte al ripristino. */
+export const VERSIONE_EXPORT = 2;
 
 const GIORNO_MS = 24 * 60 * 60 * 1000;
 const id = z.number().int().positive();
@@ -66,6 +67,8 @@ export const RicettaExport = z.strictObject({
   porzioni: z.number().int().min(1),
   tempoPreparazioneMin: z.number().int().min(0).nullable(),
   tempoCotturaMin: z.number().int().min(0).nullable(),
+  difficolta: z.enum(DIFFICOLTA).nullable(),
+  attrezzatura: z.array(z.enum(ATTREZZI)),
   note: z.string().nullable(),
   preferito: z.boolean(),
   origine: z.enum(ORIGINI),
@@ -126,10 +129,16 @@ export function leggiFileExport(contenuto: unknown): EsitoLettura {
   const versione = (contenuto as { versione?: unknown }).versione;
   if (typeof versione === "number" && versione > VERSIONE_EXPORT)
     return { ok: false, problemi: [`Il file è di una versione più recente dell'app (${versione}): aggiorna l'app prima di ripristinarlo.`] };
-  const p = FileExport.safeParse(contenuto);
+  const p = FileExport.safeParse(versione === 1 ? daVersione1(contenuto as { dati?: { ricette?: unknown } }) : contenuto);
   if (!p.success) return { ok: false, problemi: p.error.issues.slice(0, 5).map((i) => `${i.path.join(".") || "file"}: ${i.message}`) };
   const problemi = controllaCollegamenti(p.data.dati);
   return problemi.length ? { ok: false, problemi } : { ok: true, file: p.data };
+}
+
+/** File della versione 1 (prima della fase 9): ricette senza difficoltà né attrezzatura. */
+function daVersione1(c: { dati?: { ricette?: unknown } }): unknown {
+  const ricette = Array.isArray(c.dati?.ricette) ? c.dati.ricette.map((r) => (typeof r === "object" && r !== null ? { difficolta: null, attrezzatura: [], ...r } : r)) : c.dati?.ricette;
+  return { ...c, versione: VERSIONE_EXPORT, dati: { ...c.dati, ricette } };
 }
 
 /** Collegamenti e nomi unici (come gli indici unici del database, senza distinguere maiuscole). */
@@ -234,6 +243,7 @@ export function versoSchemaOrg(d: DatiExport) {
         ...(totale > 0 && { totalTime: durataIso(totale) }),
         ...(parole.length > 0 && { keywords: parole.join(", ") }),
         ...(r.note && { description: r.note }),
+        ...(r.attrezzatura.length > 0 && { tool: r.attrezzatura.map((a) => ({ "@type": "HowToTool", name: a })) }),
         ...(r.linkOrigine && { isBasedOn: r.linkOrigine }),
         dateCreated: r.creataIl,
         dateModified: r.modificataIl,

@@ -7,6 +7,7 @@ import { statoTettoDelMese } from "@/ai";
 import { richiediSessione } from "@/auth/sessione";
 import { CorpoRicetta, PersoneRicetta } from "@/components/ricette/corpo-ricetta";
 import { Cuore } from "@/components/ricette/cuore";
+import { DatiRicetta } from "@/components/ricette/dati-ricetta";
 import { EliminaRicetta } from "@/components/ricette/elimina-ricetta";
 import { InviaRicetta } from "@/components/ricette/invia-ricetta";
 import { SegnaAperta } from "@/components/ricette/segna-aperta";
@@ -16,7 +17,6 @@ import { leggiStatoCottura } from "@/data/cucina";
 import { leggiRicetta } from "@/data/ricette";
 import { baseFissaPerSpesa, righeRicettaPerSpesa } from "@/data/spesa";
 import { leggiRestrizioni } from "@/domain/cucina";
-import { formattaMinuti, NOMI_PORTATE } from "@/domain/formato";
 
 type Props = PageProps<"/ricette/[id]">;
 
@@ -48,11 +48,6 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
   const restrizioni = leggiRestrizioni(sp.senza);
   const daRicerca = sp.da === "cerca";
 
-  const dati = [
-    NOMI_PORTATE[r.portata],
-    r.tempoPreparazioneMin !== null ? `preparazione ${formattaMinuti(r.tempoPreparazioneMin)}` : null,
-    r.tempoCotturaMin !== null ? `cottura ${formattaMinuti(r.tempoCotturaMin)}` : null,
-  ].filter(Boolean);
 
   return (
     <PersoneRicetta iniziali={persone}>
@@ -70,7 +65,7 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
             <InviaRicetta ricetta={r} />
             <Cuore id={id} preferito={archiviata.preferito} titolo={r.titolo} grande />
           </div>
-          <p className="text-base text-muted-foreground">{dati.join(" · ")}</p>
+          <DatiRicetta ricetta={r} />
           {r.tag.length > 0 && (
             <ul className="flex flex-wrap gap-2" aria-label="Tag">
               {r.tag.map((t) => (
