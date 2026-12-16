@@ -3,8 +3,8 @@
  * il resto dell'app usa l'IA. Il fornitore si sceglie da configurazione.
  */
 import { ElencoCategoria, normalizzaElenco, problemiElenco } from "@/domain/ingredienti";
-import { ClassificazioneRicette, Idee, RicettaStrutturata, Ricetta, Sostituzioni, Variante } from "@/domain/ricetta";
-import { problemiClassificazioneRicette, problemiIdee, problemiSostituzioni, problemiStrutturata, problemiVariante } from "@/domain/regole";
+import { ClassificazioneRicette, Idee, IngredientiRiconosciuti, RicettaStrutturata, Ricetta, Sostituzioni, Variante } from "@/domain/ricetta";
+import { problemiClassificazioneRicette, problemiIdee, problemiIngredientiRiconosciuti, problemiSostituzioni, problemiStrutturata, problemiVariante } from "@/domain/regole";
 import { fornitorePredefinito, RAGIONAMENTO } from "./config";
 import { eseguiCompito } from "./esegui";
 import { fornitoreAnthropic } from "./fornitori/anthropic";
@@ -15,6 +15,7 @@ import {
   promptGeneraRicetta,
   promptProponiIdee,
   promptProponiSostituzioni,
+  promptRiconosciIngredienti,
   promptStrutturaDaFoto,
   promptStrutturaRicetta,
   type Contesto,
@@ -25,6 +26,7 @@ import {
 import { promptElencoIngredienti } from "./istruzioni-ingredienti";
 import { registraUso, spesaDelMeseUsd, tettoImpostatoEur } from "./registro";
 import { quandoRiapre } from "@/domain/tetto";
+import { normalizzaNome } from "@/domain/testo";
 import { controllaTetto, statoDaSpesa } from "./tetto";
 import type { Fornitore, Immagine, NomeFornitore, RegistrazioneUso } from "./tipi";
 
@@ -148,6 +150,21 @@ export async function classificaRicette(ricette: RicettaDaClassificare[], o: Opz
     schema: ClassificazioneRicette,
     problemi: (c) => problemiClassificazioneRicette(c, ids),
     ragionamento: RAGIONAMENTO.classificaRicette,
+    registra: o.registra ?? registraUso,
+  });
+}
+
+/** Ingredienti a parole: abbina all'elenco i pezzi di testo che il dispositivo non ha riconosciuto. */
+export async function riconosciIngredienti(testi: string[], nomi: string[], o: Opzioni = {}) {
+  await primaDiChiamare(o);
+  const ammessi = new Set(nomi.map(normalizzaNome));
+  return eseguiCompito({
+    ...promptRiconosciIngredienti(testi, nomi),
+    fornitore: scegli(o),
+    compito: "riconosciIngredienti",
+    schema: IngredientiRiconosciuti,
+    problemi: (r) => problemiIngredientiRiconosciuti(r, testi, ammessi),
+    ragionamento: RAGIONAMENTO.riconosciIngredienti,
     registra: o.registra ?? registraUso,
   });
 }

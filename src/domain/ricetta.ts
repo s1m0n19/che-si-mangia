@@ -164,3 +164,14 @@ export const ClassificazioneRicette = z.strictObject({
   ),
 });
 export type ClassificazioneRicette = z.infer<typeof ClassificazioneRicette>;
+
+/** Risposta di `riconosciIngredienti` (ingredienti a parole): per ogni pezzo di testo, il nome dell'elenco o null. */
+export const IngredientiRiconosciuti = z.strictObject({
+  voci: z.array(
+    z.strictObject({
+      testo: z.string().describe("Il pezzo di testo ricevuto, uguale"),
+      ingrediente: z.string().nullable().describe("Il nome dell'elenco che corrisponde, scritto esattamente come nell'elenco; null se nessuno"),
+    }),
+  ),
+});
+export type IngredientiRiconosciuti = z.infer<typeof IngredientiRiconosciuti>;

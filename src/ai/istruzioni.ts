@@ -209,6 +209,16 @@ Attrezzi ammessi: ${ATTREZZI.join(", ")}.`;
   return { istruzioni, messaggio: `Ricette:\n\n${testo}` };
 }
 
+export function promptRiconosciIngredienti(testi: string[], nomi: string[]): Prompt {
+  const istruzioni = `${RUOLO}
+
+Il tuo compito: qualcuno ha scritto o dettato cosa ha in casa. Per ogni pezzo di testo indica l'ingrediente dell'elenco che corrisponde, scritto esattamente come nell'elenco.
+- Scegli il nome più specifico che corrisponde davvero ("stracchino" → "stracchino" se c'è, altrimenti il formaggio più vicino solo se è chiaramente la stessa cosa).
+- Ignora quantità, stato e aggettivi ("avanzato", "mezzo", "fresco").
+- Se il pezzo non è un ingrediente o non corrisponde a niente nell'elenco, usa null: meglio null che un abbinamento sbagliato.`;
+  return { istruzioni, messaggio: `Pezzi di testo:\n${testi.map((t) => `- ${t}`).join("\n")}\n\nElenco degli ingredienti:\n${nomi.join(", ")}` };
+}
+
 /** Elenco dei nomi già in archivio, perché l'IA li riusi tali e quali (va nel messaggio, non nelle istruzioni). */
 function testoArchivio(nomiInArchivio: string[]) {
   return nomiInArchivio.length

@@ -48,6 +48,8 @@ export const RAGIONAMENTO: Record<Compito, Ragionamento> = {
   proponiSostituzioni: "medium",
   classificaRicette: "medium",
   strutturaDaFoto: "medium",
+  // Abbinare poche parole ai nomi dell'elenco: basta il ragionamento più leggero.
+  riconosciIngredienti: "low",
   generaElencoIngredienti: "medium",
 };
 

@@ -485,7 +485,7 @@ Regole comuni:
 ### Evoluzione
 14 allergeni UE · quantità nei passaggi · consultazione offline · testo/voce libera per gli ingredienti · sostituzioni · mancanti → lista della spesa · "Sorprendimi" dall'archivio · difficoltà e attrezzatura.
 
-Priorità decise dopo l'MVP [D101]: fase 8 lista della spesa, "Sorprendimi", sostituzioni; fase 9 "da foto o screenshot", difficoltà e attrezzatura; fase 10 consultazione offline. Quantità nei passaggi già fatta [D100].
+Priorità decise dopo l'MVP [D101]: fase 8 lista della spesa, "Sorprendimi", sostituzioni; fase 9 "da foto o screenshot", difficoltà e attrezzatura; fase 10 consultazione offline. Quantità nei passaggi già fatta [D100]. Fatti anche: filtri di difficoltà e attrezzi nelle idee dell'IA; ingredienti a voce o a testo libero in "Cosa cucino?" [D102].
 
 ### Idee future
 Stagionalità · più ricette "in corso" contemporaneamente.

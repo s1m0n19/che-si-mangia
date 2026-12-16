@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { problemiClassificazioneRicette, problemiIdee, problemiRicetta, problemiSostituzioni, problemiStrutturata, problemiVariante } from "./regole";
+import { problemiClassificazioneRicette, problemiIdee, problemiIngredientiRiconosciuti, problemiRicetta, problemiSostituzioni, problemiStrutturata, problemiVariante } from "./regole";
 import { Ricetta, type RigaIngrediente } from "./ricetta";
 
 const riga = (r: Partial<RigaIngrediente> = {}): RigaIngrediente => ({
@@ -111,5 +111,16 @@ describe("classificazione delle ricette esistenti (fase 9)", () => {
   it("una risposta per ogni ricetta inviata, nessuna in più", () => {
     expect(problemiClassificazioneRicette({ ricette: [voce(1), voce(2)] }, [1, 2])).toEqual([]);
     expect(problemiClassificazioneRicette({ ricette: [voce(1), voce(1), voce(9)] }, [1, 2])).toEqual(["ricetta 1 ripetuta", "manca la ricetta 2", "ricetta 9 non richiesta"]);
+  });
+});
+
+describe("ingredienti a parole", () => {
+  it("una risposta per pezzo, solo nomi dell'elenco (o null)", () => {
+    const nomi = new Set(["stracchino", "cavolo nero"]);
+    expect(problemiIngredientiRiconosciuti({ voci: [{ testo: "stracchino avanzato", ingrediente: "Stracchino" }, { testo: "boh", ingrediente: null }] }, ["stracchino avanzato", "boh"], nomi)).toEqual([]);
+    expect(problemiIngredientiRiconosciuti({ voci: [{ testo: "cavolo", ingrediente: "verza" }] }, ["cavolo", "boh"], nomi)).toEqual([
+      "manca la risposta per «boh»",
+      "«verza» non è nell'elenco: usa un nome dell'elenco o null",
+    ]);
   });
 });

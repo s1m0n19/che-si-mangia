@@ -3,7 +3,7 @@
  * Restituiscono l'elenco dei problemi trovati: vuoto = valido.
  * Usate dal modulo ai/ per decidere se ritentare una risposta.
  */
-import type { ClassificazioneRicette, Idee, Ricetta, RicettaStrutturata, RigaIngrediente, Sostituzioni, Variante } from "./ricetta";
+import type { ClassificazioneRicette, Idee, IngredientiRiconosciuti, Ricetta, RicettaStrutturata, RigaIngrediente, Sostituzioni, Variante } from "./ricetta";
 import { normalizzaNome } from "./testo";
 
 const vuoto = (s: string | null | undefined) => (s ?? "").trim() === "";
@@ -96,5 +96,13 @@ export function problemiClassificazioneRicette(c: ClassificazioneRicette, ids: n
     if (n > 1) p.push(`ricetta ${id} ripetuta`);
   }
   for (const id of new Set(visti)) if (!ids.includes(id)) p.push(`ricetta ${id} non richiesta`);
+  return p;
+}
+
+/** Ingredienti a parole: una risposta per ogni pezzo inviato, con nomi presi solo dall'elenco. */
+export function problemiIngredientiRiconosciuti(r: IngredientiRiconosciuti, testi: string[], nomi: Set<string>): string[] {
+  const p: string[] = [];
+  for (const t of testi) if (!r.voci.some((v) => v.testo === t)) p.push(`manca la risposta per «${t}»`);
+  for (const v of r.voci) if (v.ingrediente !== null && !nomi.has(normalizzaNome(v.ingrediente))) p.push(`«${v.ingrediente}» non è nell'elenco: usa un nome dell'elenco o null`);
   return p;
 }

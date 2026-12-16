@@ -5,12 +5,14 @@
  * con "Altre idee", i titoli da evitare [D69]. Ogni richiesta resta 7 giorni in "Idee recenti" [D56].
  */
 import { z } from "zod";
-import { ErroreIA, proponiIdee, statoTettoDelMese, type Restrizione as RestrizioneIA } from "@/ai";
+import { ErroreIA, proponiIdee, riconosciIngredienti, statoTettoDelMese, type Restrizione as RestrizioneIA } from "@/ai";
 import { richiediSessione } from "@/auth/sessione";
 import type { TettoVisibile } from "@/components/aggiungi/inserimento-testo";
+import { elencoPerRevisione } from "@/data/ingredienti";
 import { contestoIA, creaRichiestaIdee, leggiRichiestaIdee, nomiVarianti, numeroIdeeRecenti } from "@/data/idee";
 import { ideeDaEvitare, PERSONE_PREDEFINITE, type ParametriIdee } from "@/domain/idee";
 import { NOMI_RESTRIZIONI, RESTRIZIONI } from "@/domain/ricerca";
+import { normalizzaNome } from "@/domain/testo";
 import { ATTREZZI, Attrezzo, PORTATE, type Idea } from "@/domain/ricetta";
 
 const Id = z.number().int().positive();
@@ -75,5 +77,32 @@ export async function proponiIdeeAzione(dati: unknown): Promise<EsitoIdee> {
       return { ok: false, tetto, messaggio: "L'IA non è riuscita a proporre idee valide questa volta. Riprova, magari cambiando la richiesta." };
     console.error("Idee non riuscite", e);
     return { ok: false, tetto, messaggio: "Il servizio IA non risponde in questo momento. Riprova tra poco." };
+  }
+}
+
+export type EsitoRiconoscimento =
+  | { ok: true; voci: { testo: string; id: number | null; nome: string | null }[] }
+  | { ok: false; messaggio: string };
+
+/** Ingredienti a parole: i pezzi che il dispositivo non ha riconosciuto vanno all'IA, con i nomi dell'elenco. */
+export async function riconosciIngredientiAzione(dati: unknown): Promise<EsitoRiconoscimento> {
+  await richiediSessione();
+  const p = z.strictObject({ testi: z.array(z.string().trim().min(1).max(60)).min(1).max(10) }).safeParse(dati);
+  if (!p.success) return { ok: false, messaggio: "Richiesta non valida." };
+  const elenco = await elencoPerRevisione();
+  try {
+    const r = await riconosciIngredienti(p.data.testi, elenco.voci.map((v) => v.nome));
+    const perNome = new Map(elenco.voci.map((v) => [normalizzaNome(v.nome), v]));
+    return {
+      ok: true,
+      voci: r.dati.voci.map((v) => {
+        const voce = v.ingrediente ? perNome.get(normalizzaNome(v.ingrediente)) : undefined;
+        return { testo: v.testo, id: voce?.id ?? null, nome: voce?.nome ?? null };
+      }),
+    };
+  } catch (e) {
+    if (e instanceof ErroreIA && e.motivo === "tetto_raggiunto") return { ok: false, messaggio: "Tetto di spesa IA raggiunto: scegli a mano gli ingredienti che restano." };
+    console.error("Riconoscimento non riuscito", e);
+    return { ok: false, messaggio: "L'IA non risponde in questo momento: scegli a mano gli ingredienti che restano." };
   }
 }

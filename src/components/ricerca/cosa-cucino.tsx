@@ -29,6 +29,7 @@ import { useModoOffline } from "@/components/offline/contesto";
 import { IdeeNuove, type IdeeMostrate } from "./idee-nuove";
 import { Risultati } from "./risultati";
 import { Sorprendimi } from "./sorprendimi";
+import { TestoLibero } from "./testo-libero";
 
 interface StatoRicerca {
   dichiarati: number[];
@@ -149,6 +150,7 @@ function Ricerca({ dati, tetto, recenti }: Proprieta) {
           campoClassName="min-h-10 border-0 bg-transparent px-1 focus-visible:border-0"
           onScegli={(s) => cambia({ dichiarati: [...stato.dichiarati, s.id] })}
         />
+        <TestoLibero voci={dati.voci} gia={stato.dichiarati} tetto={tetto} onAggiungi={(ids) => cambia({ dichiarati: [...stato.dichiarati, ...ids.filter((id) => !stato.dichiarati.includes(id))] })} />
       </div>
       <p className="px-0.5 text-[13px] leading-snug text-muted-foreground">
         {base.length ? (
