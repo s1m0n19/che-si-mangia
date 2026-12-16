@@ -35,7 +35,7 @@ function fileStatici(testo: string): string[] {
 }
 
 /** Mette in cache la pagina offline e i suoi file (anche i caratteri citati nei fogli di stile). */
-async function salvaPaginaOffline(cache: Cache): Promise<void> {
+export async function salvaPaginaOffline(cache: Cache): Promise<void> {
   const r = await fetch(PAGINA_OFFLINE, { cache: "no-store" });
   if (!r.ok || r.redirected) return;
   const html = await r.clone().text();

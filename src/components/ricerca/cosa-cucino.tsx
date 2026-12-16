@@ -25,6 +25,7 @@ import {
   etichettaDifficoltaAttrezzi,
   etichettaTempo,
 } from "./controlli";
+import { useModoOffline } from "@/components/offline/contesto";
 import { IdeeNuove, type IdeeMostrate } from "./idee-nuove";
 import { Risultati } from "./risultati";
 import { Sorprendimi } from "./sorprendimi";
@@ -91,6 +92,7 @@ export function CosaCucino(p: Proprieta) {
 
 function Ricerca({ dati, tetto, recenti }: Proprieta) {
   const router = useRouter();
+  const offline = useModoOffline();
   const [stato, setStato] = useState<StatoRicerca>(statoSalvato);
   const [foglio, setFoglio] = useState<"filtri" | "senza" | "manca" | null>(null);
   const [mostraRisultati, setMostraRisultati] = useState(false);
@@ -116,10 +118,11 @@ function Ricerca({ dati, tetto, recenti }: Proprieta) {
 
   // La copia dei dati si aggiorna quando l'app torna in primo piano [ARCHITETTURA §4.1].
   useEffect(() => {
+    if (offline) return;
     const aggiorna = () => document.visibilityState === "visible" && router.refresh();
     document.addEventListener("visibilitychange", aggiorna);
     return () => document.removeEventListener("visibilitychange", aggiorna);
-  }, [router]);
+  }, [router, offline]);
 
   const ingredienti = (
     <div className="flex flex-col gap-2">
@@ -241,26 +244,30 @@ function Ricerca({ dati, tetto, recenti }: Proprieta) {
         ) : (
           <Risultati esito={esito} persone={stato.persone} restrizioni={stato.restrizioni} />
         )}
-        <IdeeNuove
-          filtri={{
-            dichiarati: stato.dichiarati,
-            staseraManca: stato.staseraManca.filter((id) => base.includes(id)),
-            esclusi: stato.esclusi,
-            restrizioni: stato.restrizioni,
-            tempoMax: stato.tempoMax,
-            portata: stato.portata,
-            persone: stato.persone,
-          }}
-          richiesta={stato.richiesta}
-          idee={stato.idee}
-          onRichiesta={(richiesta) => cambia({ richiesta })}
-          onIdee={(idee) => {
-            cambia({ idee });
-            setMostraRisultati(false);
-          }}
-          tetto={tetto}
-          recenti={recenti}
-        />
+        {offline ? (
+          <p className="rounded-2xl border border-dashed border-input p-4 text-sm text-muted-foreground">Le idee nuove dell&apos;IA tornano con la rete.</p>
+        ) : (
+          <IdeeNuove
+            filtri={{
+              dichiarati: stato.dichiarati,
+              staseraManca: stato.staseraManca.filter((id) => base.includes(id)),
+              esclusi: stato.esclusi,
+              restrizioni: stato.restrizioni,
+              tempoMax: stato.tempoMax,
+              portata: stato.portata,
+              persone: stato.persone,
+            }}
+            richiesta={stato.richiesta}
+            idee={stato.idee}
+            onRichiesta={(richiesta) => cambia({ richiesta })}
+            onIdee={(idee) => {
+              cambia({ idee });
+              setMostraRisultati(false);
+            }}
+            tetto={tetto}
+            recenti={recenti}
+          />
+        )}
       </div>
 
       {foglio === "filtri" && (

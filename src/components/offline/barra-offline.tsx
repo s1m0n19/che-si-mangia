@@ -25,10 +25,12 @@ export function BarraOffline({ sempre = false }: { sempre?: boolean }) {
   return (
     <div role="status" className="sticky top-0 z-40 flex items-center justify-center gap-2 bg-foreground px-4 py-2 pt-[max(0.5rem,env(safe-area-inset-top))] text-[13px] font-semibold text-background">
       <WifiOff aria-hidden className="size-4 shrink-0" />
-      <span>
-        Senza rete{aggiornata ? ` · ${etaCopia(aggiornata, new Date())}` : ""}
-        {online && sempre ? " · la rete è tornata: ricarica la pagina" : ""}
-      </span>
+      <span>Senza rete{aggiornata ? ` · ${etaCopia(aggiornata, new Date())}` : ""}</span>
+      {sempre && (
+        <button type="button" onClick={() => location.reload()} className="ml-1 min-h-8 rounded-full border border-background/50 px-2.5 text-[12px]">
+          Riprova
+        </button>
+      )}
     </div>
   );
 }

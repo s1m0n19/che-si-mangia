@@ -88,7 +88,9 @@ Server di sviluppo: se dopo una modifica a un componente client compaiono errori
 
 ## PWA
 
-`src/app/manifest.ts` e il service worker scritto a mano `public/sw.js`, registrato solo in produzione. Il service worker mette in cache solo il guscio: pagine prima dalla rete, file statici prima dalla cache, `/api/` mai in cache. Se si cambia la strategia, incrementare `VERSIONE` in `sw.js`.
+`src/app/manifest.ts` e il service worker scritto a mano `public/sw.js`, registrato solo in produzione. Pagine sempre dalla rete; se la rete manca, il service worker serve l'app offline `/offline` (fase 10), file statici prima dalla cache, `/api/` mai dal service worker. Se si cambia la strategia, incrementare `VERSIONE` in `sw.js` (la cache `che-si-mangia-offline` resta).
+
+Offline (fase 10): `Sincronizza` (nei layout `(app)` e `(schermo-intero)`) invia le spunte in coda e aggiorna in sottofondo la copia dei dati (`/api/offline` → `data/offline.ts`) nella Cache Storage, insieme alla pagina `/offline` e ai suoi file statici (`lib/offline.ts`). `/offline` è statica, esclusa dal proxy, e sceglie la vista dall'indirizzo (`vistaDa` in `domain/offline.ts`): home, archivio, ricetta, cucina, lista, "Cosa cucino?". Dentro `ModoOffline` i componenti nascondono ciò che chiede il server (`useModoOffline`). Spunte di cucina e lista senza rete (o se il server non risponde) vanno in coda (`aggiungiAllaCoda`), l'ultima per ricetta o voce vince. Per provare l'offline: `next build` + `next start`, cache preparata nel browser, poi server spento (vedi la verifica della fase 10).
 
 ## Ambienti
 

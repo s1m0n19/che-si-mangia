@@ -1,10 +1,12 @@
-// Service worker di "Che si mangia?" — guscio dell'app in cache (ARCHITETTURA §4.7).
-// Pagine: prima la rete, poi la copia in cache se la rete manca.
-// File statici con nome versionato (/_next/static, icone, caratteri): prima la cache.
-// I dati (API) non passano mai dalla cache.
+// Service worker di "Che si mangia?" (ARCHITETTURA §4.7, fase 10).
+// Pagine: sempre dalla rete; se la rete manca, l'app offline (/offline), che sceglie la vista
+// dall'indirizzo e legge la copia dei dati sul dispositivo.
+// File statici con nome versionato (/_next/static, icone): prima la cache.
+// I dati (API) non passano dal service worker: la copia offline la salva la pagina stessa
+// nella cache "che-si-mangia-offline", che qui non si tocca.
 
-const VERSIONE = "guscio-v2";
-// Le pagine protette entrano in cache quando vengono visitate (dopo l'accesso).
+const VERSIONE = "guscio-v3";
+const CACHE_COPIA = "che-si-mangia-offline";
 const GUSCIO = ["/accesso", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -20,7 +22,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((chiavi) => Promise.all(chiavi.filter((k) => k !== VERSIONE).map((k) => caches.delete(k))))
+      .then((chiavi) => Promise.all(chiavi.filter((k) => k !== VERSIONE && k !== CACHE_COPIA).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
@@ -39,15 +41,13 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request)
-        .then((risposta) => {
-          if (risposta.ok && !risposta.redirected) {
-            const copia = risposta.clone();
-            caches.open(VERSIONE).then((cache) => cache.put(request, copia));
-          }
-          return risposta;
-        })
-        .catch(async () => (await caches.match(request)) || (await caches.match("/")) || caches.match("/accesso")),
+      fetch(request).catch(
+        async () =>
+          (await caches.match("/offline", { ignoreSearch: true })) ||
+          (await caches.match(request)) ||
+          (await caches.match("/accesso")) ||
+          new Response("Senza rete", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } }),
+      ),
     );
     return;
   }

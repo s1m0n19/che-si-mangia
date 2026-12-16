@@ -1,18 +1,24 @@
 "use client";
 
 import { Check, Share } from "lucide-react";
-import { useOptimistic, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { spuntaVoceAzione, svuotaListaAzione, togliSpuntateAzione } from "@/app/(app)/spesa/azioni";
 import { perCategoria, quantitaSpesa, testoLista, testoProvenienze, type VoceLista } from "@/domain/spesa";
+import { useModoOffline } from "@/components/offline/contesto";
 import { condividiTesto } from "@/lib/condividi";
+import { aggiungiAllaCoda, codaSpunte } from "@/lib/offline";
 import { cn } from "@/lib/utils";
 
 /** Lista della spesa (fase 8): per categoria, spunte subito visibili, "Togli le spuntate", "Svuota", "Invia". */
 export function ListaSpesa({ voci }: { voci: VoceLista[] }) {
-  const [mostrate, spuntaOttimista] = useOptimistic(voci, (attuali, { id, spuntata }: { id: number; spuntata: boolean }) =>
-    attuali.map((v) => (v.id === id ? { ...v, spuntata } : v)),
+  const offline = useModoOffline();
+  // Spunte fatte su questo dispositivo: valgono finché il server non manda la lista aggiornata.
+  // Nell'app offline partono da quelle ancora in coda (fase 10).
+  const [locali, setLocali] = useState<Record<number, boolean>>(() =>
+    offline ? Object.fromEntries(codaSpunte().flatMap((s) => (s.tipo === "spesa" ? [[s.id, s.spuntata]] : []))) : {},
   );
-  const [, avvia] = useTransition();
+  const [inCoda, setInCoda] = useState(false);
+  const mostrate = voci.map((v) => (v.id in locali ? { ...v, spuntata: locali[v.id] } : v));
   const [inCorso, avviaPulizia] = useTransition();
   const [confermaSvuota, setConfermaSvuota] = useState(false);
   const [avviso, setAvviso] = useState<string | null>(null);
@@ -26,12 +32,15 @@ export function ListaSpesa({ voci }: { voci: VoceLista[] }) {
     setTimeout(() => setAvviso(null), 2500);
   }
 
-  function spunta(v: VoceLista) {
-    avvia(async () => {
-      spuntaOttimista({ id: v.id, spuntata: !v.spuntata });
-      const esito = await spuntaVoceAzione({ id: v.id, spuntata: !v.spuntata }).catch(() => ({ ok: false as const }));
-      if (!esito.ok) mostra("Non riesco a salvare la spunta: controlla la connessione.");
-    });
+  async function spunta(v: VoceLista) {
+    const spuntata = !v.spuntata;
+    setLocali((l) => ({ ...l, [v.id]: spuntata }));
+    const esito = offline ? { ok: false } : await spuntaVoceAzione({ id: v.id, spuntata }).catch(() => ({ ok: false }));
+    if (!esito.ok) {
+      // Al supermercato la rete va e viene: la spunta resta qui e parte appena possibile (fase 10).
+      aggiungiAllaCoda({ tipo: "spesa", id: v.id, spuntata });
+      setInCoda(true);
+    }
   }
 
   async function invia() {
@@ -84,35 +93,42 @@ export function ListaSpesa({ voci }: { voci: VoceLista[] }) {
         </section>
       ))}
 
-      <div className="mt-4 flex gap-2.5">
-        <button
-          type="button"
-          disabled={inCorso || spuntate === 0}
-          onClick={() => avviaPulizia(async () => void (await togliSpuntateAzione()))}
-          className="flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-input font-semibold disabled:opacity-50"
-        >
-          <Check aria-hidden className="size-4.5" />
-          Togli le spuntate
-        </button>
-        <button
-          type="button"
-          disabled={inCorso}
-          onClick={() => {
-            if (!confermaSvuota) {
-              setConfermaSvuota(true);
-              setTimeout(() => setConfermaSvuota(false), 4000);
-              return;
-            }
-            avviaPulizia(async () => void (await svuotaListaAzione()));
-          }}
-          className={cn(
-            "min-h-12 flex-1 rounded-full border-[1.5px] font-semibold disabled:opacity-50",
-            confermaSvuota ? "border-destructive bg-destructive text-white" : "border-primary text-primary",
-          )}
-        >
-          {confermaSvuota ? "Tocca per confermare" : "Svuota la lista"}
-        </button>
-      </div>
+      {inCoda && (
+        <p role="status" className="mt-2 text-[13px] text-muted-foreground">
+          Senza rete: le spunte restano su questo dispositivo e le invio appena torna la rete.
+        </p>
+      )}
+      {!offline && (
+        <div className="mt-4 flex gap-2.5">
+          <button
+            type="button"
+            disabled={inCorso || spuntate === 0}
+            onClick={() => avviaPulizia(async () => void (await togliSpuntateAzione()))}
+            className="flex min-h-12 flex-1 items-center justify-center gap-1.5 rounded-full border-[1.5px] border-input font-semibold disabled:opacity-50"
+          >
+            <Check aria-hidden className="size-4.5" />
+            Togli le spuntate
+          </button>
+          <button
+            type="button"
+            disabled={inCorso}
+            onClick={() => {
+              if (!confermaSvuota) {
+                setConfermaSvuota(true);
+                setTimeout(() => setConfermaSvuota(false), 4000);
+                return;
+              }
+              avviaPulizia(async () => void (await svuotaListaAzione()));
+            }}
+            className={cn(
+              "min-h-12 flex-1 rounded-full border-[1.5px] font-semibold disabled:opacity-50",
+              confermaSvuota ? "border-destructive bg-destructive text-white" : "border-primary text-primary",
+            )}
+          >
+            {confermaSvuota ? "Tocca per confermare" : "Svuota la lista"}
+          </button>
+        </div>
+      )}
     </div>
   );
 }

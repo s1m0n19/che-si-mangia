@@ -35,4 +35,4 @@ Scelte tecniche (Claude):
 - Prova in locale con build di produzione e rete disattivata; collaudo dell'utente sul telefono dopo la pubblicazione (modalità aereo).
 
 ## Stato
-- [x] 1 · [ ] 2 · [ ] 3 · [ ] 4
+- [x] 1 · [x] 2 · [x] 3 (prova in locale con build di produzione e server spento riuscita il 2026-12-16: ricetta, cucina con spunta in coda, lista, Cosa cucino?, archivio, «Serve la rete») · [ ] 4

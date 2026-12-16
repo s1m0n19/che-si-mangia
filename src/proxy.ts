@@ -14,8 +14,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Esclusi: pagina di accesso, API del login, file statici e della PWA.
+  // Esclusi: pagina di accesso, app offline (statica, senza dati), API del login, file statici e della PWA.
   matcher: [
-    "/((?!accesso|api/auth|_next/static|_next/image|icons/|icon.png|apple-icon.png|manifest.webmanifest|sw.js|favicon.ico).*)",
+    "/((?!accesso|offline|api/auth|_next/static|_next/image|icons/|icon.png|apple-icon.png|manifest.webmanifest|sw.js|favicon.ico).*)",
   ],
 };

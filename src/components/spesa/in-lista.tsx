@@ -3,11 +3,13 @@
 import { Check, ShoppingCart } from "lucide-react";
 import { useState, useTransition } from "react";
 import { aggiungiMancantiAzione } from "@/app/(app)/spesa/azioni";
+import { useModoOffline } from "@/components/offline/contesto";
 
 /** "In lista": mette i mancanti di una ricetta trovata nella lista della spesa, per le persone della ricerca. */
 export function InLista({ id, persone, varianti, nomi }: { id: number; persone: number | null; varianti: number[]; nomi: string[] }) {
   const [stato, setStato] = useState<"pronto" | "fatto" | "errore">("pronto");
   const [inCorso, avvia] = useTransition();
+  if (useModoOffline()) return null;
 
   if (stato === "fatto")
     return (

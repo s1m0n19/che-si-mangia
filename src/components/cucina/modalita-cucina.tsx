@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { salvaStatoCotturaAzione } from "@/app/(app)/ricette/azioni";
 import { AvvisoPassaggi, perGruppo, Porzioni, TestoPassaggio } from "@/components/ricette/corpo-ricetta";
-import { alternaSpunta, daOmettere, passaggioCorrente } from "@/domain/cucina";
+import { alternaSpunta, daOmettere, giornoDi, passaggioCorrente } from "@/domain/cucina";
 import type { Proprieta4 } from "@/domain/gestione-ingredienti";
 import { formattaQuantita } from "@/domain/formato";
 import { passaggiPerPersone } from "@/domain/passaggi";
@@ -13,6 +13,7 @@ import { righePerPersone } from "@/domain/porzioni";
 import type { Restrizione } from "@/domain/ricerca";
 import type { Ricetta } from "@/domain/ricetta";
 import { NonCeLho, type DatiSostituzioni } from "@/components/sostituzioni/non-ce-lho";
+import { aggiungiAllaCoda } from "@/lib/offline";
 import { cn } from "@/lib/utils";
 
 type StatoSchermo = "attesa" | "acceso" | "non-supportato";
@@ -54,7 +55,10 @@ export interface StatoCucina {
 }
 
 /** Dove va lo stato: sul server per le ricette dell'archivio, solo su questo dispositivo per le generate [D97]. */
-export type Salvataggio = { tipo: "archivio"; id: number } | { tipo: "locale"; chiave: string };
+export type Salvataggio = { tipo: "archivio"; id: number } | { tipo: "locale"; chiave: string } | { tipo: "offline"; id: number };
+
+/** Stato di una ricetta dell'archivio cucinata senza rete (fase 10): sul dispositivo finché non arriva al server. */
+export const chiaveOffline = (id: number) => `che-si-mangia:cucina-offline:${id}`;
 
 const oggi = () => new Date().toLocaleDateString("sv-SE");
 
@@ -68,12 +72,22 @@ export function statoLocale(chiave: string): StatoCucina | null {
   }
 }
 
-async function salva(s: Salvataggio, stato: StatoCucina): Promise<boolean> {
-  if (s.tipo === "archivio") return salvaStatoCotturaAzione(s.id, stato);
+type EsitoSalvataggio = "salvato" | "in-coda";
+
+async function salva(s: Salvataggio, stato: StatoCucina): Promise<EsitoSalvataggio> {
+  if (s.tipo === "locale") {
+    try {
+      localStorage.setItem(s.chiave, JSON.stringify({ giorno: oggi(), stato }));
+    } catch {}
+    return "salvato";
+  }
+  if (s.tipo === "archivio" && (await salvaStatoCotturaAzione(s.id, stato).catch(() => false))) return "salvato";
+  // Senza rete, o se il server non risponde: sul dispositivo e in coda per il server (fase 10).
   try {
-    localStorage.setItem(s.chiave, JSON.stringify({ giorno: oggi(), stato }));
+    localStorage.setItem(chiaveOffline(s.id), JSON.stringify({ giorno: oggi(), stato }));
   } catch {}
-  return true;
+  aggiungiAllaCoda({ tipo: "cucina", recipeId: s.id, giorno: giornoDi(new Date()), ...stato });
+  return "in-coda";
 }
 
 /**
@@ -104,7 +118,7 @@ export function ModalitaCucina({
   const [persone, setPersone] = useState(iniziale.persone);
   const [ingredienti, setIngredienti] = useState(iniziale.ingredientiSpuntati);
   const [passaggi, setPassaggi] = useState(iniziale.passaggiSpuntati);
-  const [nonSalvato, setNonSalvato] = useState(false);
+  const [inCoda, setInCoda] = useState(salvataggio.tipo === "offline");
   const schermo = useSchermoAcceso();
   const primo = useRef(true);
 
@@ -114,8 +128,8 @@ export function ModalitaCucina({
     primo.current = false;
     const t = setTimeout(() => {
       salva(salvataggio, { persone, ingredientiSpuntati: ingredienti, passaggiSpuntati: passaggi })
-        .then((ok) => setNonSalvato(!ok))
-        .catch(() => setNonSalvato(true));
+        .then((esito) => setInCoda(esito === "in-coda"))
+        .catch(() => setInCoda(true));
     }, ritardo);
     return () => clearTimeout(t);
   }, [salvataggio, persone, ingredienti, passaggi]);
@@ -235,8 +249,8 @@ export function ModalitaCucina({
             })}
           </ol>
           <p className="mt-4 text-center text-[13px] text-muted-foreground" aria-live="polite">
-            {nonSalvato
-              ? "Non riesco a salvare le spunte: controlla la connessione."
+            {inCoda
+              ? "Senza rete: spunte e persone restano su questo dispositivo e le invio appena torna la rete."
               : salvataggio.tipo === "archivio"
                 ? "Spunte e persone si ritrovano anche sugli altri dispositivi fino a mezzanotte."
                 : "Ricetta non salvata: spunte e persone restano su questo dispositivo fino a mezzanotte."}
