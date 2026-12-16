@@ -6,8 +6,9 @@ import { useId, useState, useTransition } from "react";
 import { proponiIdeeAzione } from "@/app/(app)/cosa-cucino/azioni";
 import { RigaCosto, type TettoVisibile } from "@/components/aggiungi/inserimento-testo";
 import { formattaMinuti, NOMI_PORTATE } from "@/domain/formato";
+import type { DifficoltaMassima } from "@/domain/filtri";
 import type { Restrizione } from "@/domain/ricerca";
-import type { Idea, Portata } from "@/domain/ricetta";
+import type { Attrezzo, Idea, Portata } from "@/domain/ricetta";
 import { formattaEuro } from "@/domain/tetto";
 
 export interface FiltriIdee {
@@ -18,6 +19,8 @@ export interface FiltriIdee {
   tempoMax: number | null;
   portata: Portata | null;
   persone: number | null;
+  difficoltaMax: DifficoltaMassima;
+  senzaAttrezzi: Attrezzo[];
 }
 
 export interface IdeeMostrate {

@@ -24,6 +24,9 @@ export interface Filtri {
   tempoMaxMin: number | null;
   portata: Portata | null;
   richiestaLibera: string | null;
+  /** Fase 9: difficoltà massima e attrezzi da evitare (assenti nelle richieste salvate prima). */
+  difficoltaMax?: "facile" | "media" | null;
+  senzaAttrezzi?: string[];
 }
 
 export interface Prompt {
@@ -82,6 +85,8 @@ function testoFiltri(f: Filtri) {
     righe("Ingredienti da escludere", f.esclusioni, "nessuno"),
     `Tempo massimo (preparazione + cottura): ${f.tempoMaxMin ? `${f.tempoMaxMin} minuti` : "nessun limite"}`,
     `Portata: ${f.portata ?? "qualsiasi"}`,
+    `Difficoltà: ${f.difficoltaMax === "facile" ? "solo ricette facili" : f.difficoltaMax === "media" ? "facile o media, non impegnativa" : "qualsiasi"}`,
+    righe("Attrezzi che non voglio usare (da rispettare in modo assoluto)", f.senzaAttrezzi ?? [], "nessuno"),
     f.richiestaLibera ? `Richiesta: ${f.richiestaLibera}` : null,
   ]
     .filter(Boolean)

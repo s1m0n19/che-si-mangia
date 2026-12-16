@@ -256,6 +256,8 @@ function Ricerca({ dati, tetto, recenti }: Proprieta) {
               tempoMax: stato.tempoMax,
               portata: stato.portata,
               persone: stato.persone,
+              difficoltaMax: stato.difficoltaMax,
+              senzaAttrezzi: stato.senzaAttrezzi,
             }}
             richiesta={stato.richiesta}
             idee={stato.idee}

@@ -6,7 +6,8 @@ import { FUSO_ORARIO, giornoDi } from "./cucina";
 import type { Proprieta4 } from "./gestione-ingredienti";
 import { NOMI_PORTATE } from "./formato";
 import { NOMI_RESTRIZIONI, type Restrizione } from "./ricerca";
-import type { ClassificazioneIngrediente, Idea, Portata, Ricetta } from "./ricetta";
+import { NOMI_DIFFICOLTA_MASSIMA, type DifficoltaMassima } from "./filtri";
+import type { Attrezzo, ClassificazioneIngrediente, Idea, Portata, Ricetta } from "./ricetta";
 import { normalizzaNome } from "./testo";
 
 /** Le idee non salvate restano 7 giorni [D56]. */
@@ -29,6 +30,9 @@ export interface ParametriIdee {
     tempoMaxMin: number | null;
     portata: Portata | null;
     richiestaLibera: string | null;
+    /** Fase 9; assenti nelle richieste salvate prima. */
+    difficoltaMax?: DifficoltaMassima;
+    senzaAttrezzi?: Attrezzo[];
   };
   /** Titoli da non riproporre ("Altre idee", D69). */
   evita: string[];
@@ -66,6 +70,8 @@ export function descriviRichiesta(p: ParametriIdee): string {
     f.esclusioni.length ? `senza ${f.esclusioni.join(", ")}` : null,
     f.tempoMaxMin ? `entro ${f.tempoMaxMin} min` : null,
     f.portata ? NOMI_PORTATE[f.portata].toLocaleLowerCase("it") : null,
+    f.difficoltaMax ? NOMI_DIFFICOLTA_MASSIMA[f.difficoltaMax].toLocaleLowerCase("it") : null,
+    f.senzaAttrezzi?.length ? `senza ${f.senzaAttrezzi.join(", ")}` : null,
     f.richiestaLibera ? `«${f.richiestaLibera}»` : null,
   ].filter(Boolean);
   return parti.length ? parti.join(" · ") : "senza ingredienti";

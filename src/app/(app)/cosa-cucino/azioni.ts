@@ -11,7 +11,7 @@ import type { TettoVisibile } from "@/components/aggiungi/inserimento-testo";
 import { contestoIA, creaRichiestaIdee, leggiRichiestaIdee, nomiVarianti, numeroIdeeRecenti } from "@/data/idee";
 import { ideeDaEvitare, PERSONE_PREDEFINITE, type ParametriIdee } from "@/domain/idee";
 import { NOMI_RESTRIZIONI, RESTRIZIONI } from "@/domain/ricerca";
-import { PORTATE, type Idea } from "@/domain/ricetta";
+import { ATTREZZI, Attrezzo, PORTATE, type Idea } from "@/domain/ricetta";
 
 const Id = z.number().int().positive();
 
@@ -23,6 +23,8 @@ const RichiestaIdee = z.strictObject({
   tempoMax: z.number().int().positive().max(24 * 60).nullable(),
   portata: z.enum(PORTATE).nullable(),
   persone: z.number().int().min(1).max(99).nullable(),
+  difficoltaMax: z.enum(["facile", "media"]).nullable(),
+  senzaAttrezzi: z.array(Attrezzo).max(ATTREZZI.length),
   richiesta: z.string().trim().max(300),
   /** Richiesta precedente, per "Altre idee". */
   precedente: Id.nullable(),
@@ -50,6 +52,8 @@ export async function proponiIdeeAzione(dati: unknown): Promise<EsitoIdee> {
       tempoMaxMin: r.tempoMax,
       portata: r.portata,
       richiestaLibera: r.richiesta || null,
+      difficoltaMax: r.difficoltaMax,
+      senzaAttrezzi: r.senzaAttrezzi,
     },
     evita: precedente ? ideeDaEvitare(precedente.parametri.evita, precedente.idee) : [],
   };

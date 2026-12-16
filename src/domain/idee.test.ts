@@ -32,6 +32,7 @@ describe("Idee recenti per 7 giorni [RF-33, D56, CA-10]", () => {
       "zucchine, ricotta · senza glutine · «qualcosa di leggero»",
     );
     expect(descriviRichiesta(parametri({ tempoMaxMin: 30, portata: "primo", esclusioni: ["aglio"] }))).toBe("senza aglio · entro 30 min · primo");
+    expect(descriviRichiesta(parametri({ difficoltaMax: "facile", senzaAttrezzi: ["forno"] }))).toBe("solo facili · senza forno");
     expect(descriviRichiesta(parametri())).toBe("senza ingredienti");
   });
 
