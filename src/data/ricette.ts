@@ -187,25 +187,24 @@ export async function elencoRicette(): Promise<VoceArchivio[]> {
   }));
 }
 
-/** Una ricetta completa, o null se non esiste. */
-export async function leggiRicetta(id: number): Promise<RicettaArchiviata | null> {
-  const r = await db.query.recipe.findFirst({
-    where: eq(recipe.id, id),
+const conTutto = {
+  ingredienti: {
     with: {
-      ingredienti: {
-        with: {
-          variante: {
-            columns: { nome: true, glutine: true, lattosio: true, carnePesce: true, origineAnimale: true },
-            with: { famiglia: { columns: { glutine: true, lattosio: true, carnePesce: true, origineAnimale: true } } },
-          },
-        },
+      variante: {
+        columns: { nome: true, glutine: true, lattosio: true, carnePesce: true, origineAnimale: true },
+        with: { famiglia: { columns: { glutine: true, lattosio: true, carnePesce: true, origineAnimale: true } } },
       },
-      passaggi: true,
-      tag: { with: { tag: { columns: { nome: true } } } },
-      ricettaDiPartenza: { columns: { id: true, titolo: true } },
     },
-  });
-  if (!r) return null;
+  },
+  passaggi: true,
+  tag: { with: { tag: { columns: { nome: true } } } },
+  ricettaDiPartenza: { columns: { id: true, titolo: true } },
+} as const;
+
+type RigaCompleta = NonNullable<Awaited<ReturnType<typeof leggiGrezza>>>;
+const leggiGrezza = (id: number) => db.query.recipe.findFirst({ where: eq(recipe.id, id), with: conTutto });
+
+function daRigaCompleta(r: RigaCompleta): RicettaArchiviata {
   const ordinati = [...r.ingredienti].sort((a, b) => a.posizione - b.posizione);
   // Proprietà effettive di ogni riga, nell'ordine degli ingredienti (per i facoltativi da omettere) [D34].
   const proprietaRighe = ordinati.map((x) => proprietaEffettive(x.variante.famiglia, x.variante));
@@ -243,6 +242,18 @@ export async function leggiRicetta(id: number): Promise<RicettaArchiviata | null
       tag: r.tag.map((t) => t.tag.nome),
     }),
   };
+}
+
+/** Una ricetta completa, o null se non esiste. */
+export async function leggiRicetta(id: number): Promise<RicettaArchiviata | null> {
+  const r = await leggiGrezza(id);
+  return r ? daRigaCompleta(r) : null;
+}
+
+/** Tutte le ricette complete, per la copia offline (fase 10). */
+export async function tutteLeRicette(): Promise<RicettaArchiviata[]> {
+  const righe = await db.query.recipe.findMany({ with: conTutto, orderBy: (r, { asc }) => [asc(r.titolo)] });
+  return righe.map(daRigaCompleta);
 }
 
 /** Tag già usati, i più frequenti prima, con il numero di ricette. */

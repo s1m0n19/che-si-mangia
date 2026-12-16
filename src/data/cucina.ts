@@ -115,3 +115,11 @@ export async function aperteDiRecente(quante = 5): Promise<Recente[]> {
     preferito: r.preferito,
   }));
 }
+
+/** Stato di cottura di oggi di tutte le ricette, per la copia offline (fase 10). */
+export async function statiDiOggi(): Promise<{ recipeId: number; persone: number; ingredientiSpuntati: number[]; passaggiSpuntati: number[] }[]> {
+  return db
+    .select({ recipeId: cookingState.recipeId, persone: cookingState.persone, ingredientiSpuntati: cookingState.ingredientiSpuntati, passaggiSpuntati: cookingState.passaggiSpuntati })
+    .from(cookingState)
+    .where(eq(cookingState.giorno, oggi()));
+}
