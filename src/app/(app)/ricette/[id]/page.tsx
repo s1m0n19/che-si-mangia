@@ -7,7 +7,7 @@ import { statoTettoDelMese } from "@/ai";
 import { richiediSessione } from "@/auth/sessione";
 import { CorpoRicetta, PersoneRicetta } from "@/components/ricette/corpo-ricetta";
 import { Cuore } from "@/components/ricette/cuore";
-import { DatiRicetta } from "@/components/ricette/dati-ricetta";
+import { IntestazioneRicetta } from "@/components/ricette/intestazione-ricetta";
 import { EliminaRicetta } from "@/components/ricette/elimina-ricetta";
 import { InviaRicetta } from "@/components/ricette/invia-ricetta";
 import { SegnaAperta } from "@/components/ricette/segna-aperta";
@@ -48,34 +48,26 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
   const restrizioni = leggiRestrizioni(sp.senza);
   const daRicerca = sp.da === "cerca";
 
-
   return (
     <PersoneRicetta iniziali={persone}>
-      <article data-largo className="flex flex-col gap-7">
+      <article data-largo className="flex flex-col gap-8">
         <SegnaAperta id={id} />
         <title>{`${r.titolo} · Che si mangia?`}</title>
-        <Link href={daRicerca ? "/cosa-cucino" : "/ricette"} className="-ml-2 flex min-h-11 w-fit items-center gap-1 px-2 text-base font-semibold text-primary">
-          <ChevronLeft aria-hidden className="size-5" />
-          {daRicerca ? "Cosa cucino?" : "Ricette"}
-        </Link>
-
-        <header className="flex flex-col gap-3">
-          <div className="flex items-start gap-1">
-            <h1 className="mr-2 flex-1 text-[34px] leading-tight font-semibold lg:text-[38px]">{r.titolo}</h1>
-            <InviaRicetta ricetta={r} />
-            <Cuore id={id} preferito={archiviata.preferito} titolo={r.titolo} grande />
-          </div>
-          <DatiRicetta ricetta={r} />
-          {r.tag.length > 0 && (
-            <ul className="flex flex-wrap gap-2" aria-label="Tag">
-              {r.tag.map((t) => (
-                <li key={t} className="rounded-full bg-secondary px-3 py-1 text-sm">
-                  {t}
-                </li>
-              ))}
-            </ul>
-          )}
-        </header>
+        <IntestazioneRicetta
+          ricetta={r}
+          indietro={
+            <Link href={daRicerca ? "/cosa-cucino" : "/ricette"} className="-ml-2 flex min-h-11 w-fit items-center gap-1 px-2 text-base font-semibold text-primary">
+              <ChevronLeft aria-hidden className="size-5" />
+              {daRicerca ? "Cosa cucino?" : "Ricette"}
+            </Link>
+          }
+          azioni={
+            <>
+              <InviaRicetta ricetta={r} />
+              <Cuore id={id} preferito={archiviata.preferito} titolo={r.titolo} grande />
+            </>
+          }
+        />
 
         <CorpoRicetta cucina={`/ricette/${id}/cucina`} ricetta={r} proprietaRighe={archiviata.proprietaRighe} personeIniziali={persone} restrizioni={restrizioni} sostituzioni={{ id, titolo: r.titolo, tetto }}>
           {perSpesa && <AggiungiSpesa id={id} titolo={r.titolo} porzioni={r.porzioni} righe={perSpesa.righe} base={base} />}

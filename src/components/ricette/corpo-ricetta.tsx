@@ -131,13 +131,13 @@ export function CorpoRicetta({
   const passi = passaggiPerPersone(r.passaggi, r.ingredienti, r.porzioni, persone);
 
   return (
-    <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start lg:gap-10">
-      <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4">
+    <div className="flex flex-col gap-10 lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start lg:gap-14">
+      <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-4 rounded-2xl border bg-card p-4 sm:p-5">
           <Porzioni persone={persone} onCambia={setPersone} riferimento={r.porzioni} />
           <Link
             href={`${cucina}?${parametri}`}
-            className="flex min-h-14 items-center justify-center gap-2.5 rounded-xl bg-primary font-heading text-[22px] font-semibold text-primary-foreground shadow-md hover:opacity-95"
+            className="flex min-h-14 items-center justify-center gap-2.5 rounded-xl bg-primary font-heading text-[22px] font-semibold text-primary-foreground shadow-sm transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card focus-visible:outline-none"
           >
             <CookingPot aria-hidden className="size-6" strokeWidth={1.8} />
             {etichettaCucina}
@@ -156,20 +156,23 @@ export function CorpoRicetta({
           </p>
         )}
 
-        <section aria-labelledby="ric-ingredienti" className="flex flex-col gap-2">
-          <h2 id="ric-ingredienti" className="text-2xl font-medium">
-            Ingredienti
-          </h2>
-          {ricalcolata && righe.some((x) => x.arrotondato) && <p className="-mt-1 text-[13px] text-muted-foreground">≈ = arrotondato per {formattaPersone(persone)}</p>}
+        <section aria-labelledby="ric-ingredienti" className="flex flex-col">
+          <div className="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+            <h2 id="ric-ingredienti" className="text-2xl font-medium">
+              Ingredienti
+            </h2>
+            <span className="text-sm text-muted-foreground">per {formattaPersone(persone)}</span>
+          </div>
+          {ricalcolata && righe.some((x) => x.arrotondato) && <p className="mt-2 text-[13px] text-muted-foreground">≈ = arrotondato per {formattaPersone(persone)}</p>}
           {perGruppo(righe).map((g, k) => (
             <div key={k} className="flex flex-col">
-              {g.nome && <h3 className="mt-2 font-heading text-lg text-primary italic">{g.nome}</h3>}
+              {g.nome && <h3 className={cn("mb-0.5 font-heading text-lg text-primary italic", k === 0 ? "mt-4" : "mt-7")}>{g.nome}</h3>}
               <ul className="flex flex-col">
                 {g.righe.map(({ riga, indice }) => {
                   const omessa = omettere.has(indice);
                   return (
-                    <li key={indice} className={cn("flex gap-3 border-b border-dashed border-input py-2.5 text-[17px] last:border-b-0", omessa && "text-muted-foreground")}>
-                      <span className={cn("w-24 shrink-0 font-semibold", omessa && "line-through")}>
+                    <li key={indice} className={cn("flex items-start gap-3 border-b border-dashed border-input py-3 text-[17px] leading-snug last:border-b-0", omessa && "text-muted-foreground")}>
+                      <span className={cn("w-26 shrink-0 font-semibold tabular-nums", omessa && "line-through")}>
                         {formattaQuantita(riga)}
                         {riga.arrotondato && (
                           <sup title="Arrotondato" className="ml-0.5 text-xs font-normal text-muted-foreground">
@@ -177,16 +180,18 @@ export function CorpoRicetta({
                           </sup>
                         )}
                       </span>
-                      <span className="flex flex-1 flex-col">
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                         <span>
                           <span className={cn(omessa && "line-through")}>{riga.ingrediente}</span>
-                          {riga.nota && <span className="text-muted-foreground">, {riga.nota}</span>}
                           {omessa ? (
                             <span className="text-[15px] font-semibold text-destructive"> · da omettere</span>
                           ) : (
-                            riga.facoltativo && <em className="text-[15px] text-muted-foreground"> · facoltativo</em>
+                            riga.facoltativo && (
+                              <span className="ml-2 inline-block rounded-full border border-input px-2 align-[2px] text-[12px] leading-[1.6] text-muted-foreground">facoltativo</span>
+                            )
                           )}
                         </span>
+                        {riga.nota && <span className="text-[15px] text-muted-foreground">{riga.nota}</span>}
                         {riga.valoreOriginale && <span className="text-sm text-muted-foreground">nella ricetta originale: {riga.valoreOriginale}</span>}
                       </span>
                       {sostituzioni && !omessa && (
@@ -203,19 +208,26 @@ export function CorpoRicetta({
         </section>
       </div>
 
-      <div className="flex flex-col gap-8">
-        <section aria-labelledby="ric-passaggi" className="flex flex-col gap-3">
-          <h2 id="ric-passaggi" className="text-2xl font-medium">
-            Passaggi
-          </h2>
-          {ricalcolata && passi.altreQuantita && <AvvisoPassaggi porzioni={r.porzioni} nessunaRicalcolata={!passi.passaggi.flat().some((p) => p.ricalcolata)} />}
-          <ol className="flex flex-col gap-4">
+      <div className="flex max-w-[38rem] flex-col gap-10">
+        <section aria-labelledby="ric-passaggi" className="flex flex-col">
+          <div className="flex items-baseline justify-between gap-3 border-b border-border pb-2">
+            <h2 id="ric-passaggi" className="text-2xl font-medium">
+              Passaggi
+            </h2>
+            <span className="text-sm text-muted-foreground">{r.passaggi.length === 1 ? "1 passaggio" : `${r.passaggi.length} passaggi`}</span>
+          </div>
+          {ricalcolata && passi.altreQuantita && (
+            <div className="mt-3">
+              <AvvisoPassaggi porzioni={r.porzioni} nessunaRicalcolata={!passi.passaggi.flat().some((p) => p.ricalcolata)} />
+            </div>
+          )}
+          <ol className="flex flex-col">
             {passi.passaggi.map((p, i) => (
-              <li key={i} className="flex gap-3.5">
-                <span aria-hidden className="w-6 shrink-0 font-heading text-xl font-semibold text-primary">
+              <li key={i} className="flex gap-4 border-b border-dashed border-input py-5 last:border-b-0">
+                <span aria-hidden className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-secondary font-heading text-[17px] font-semibold text-primary">
                   {i + 1}
                 </span>
-                <p className="flex-1 text-[17px] leading-relaxed whitespace-pre-line">
+                <p className="flex-1 text-[17px] leading-[1.7] whitespace-pre-line">
                   <TestoPassaggio pezzi={p} evidenzia={ricalcolata} />
                 </p>
               </li>

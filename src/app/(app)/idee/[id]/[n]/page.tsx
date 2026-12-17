@@ -9,7 +9,7 @@ import { GeneraRicetta } from "@/components/idee/genera-ricetta";
 import { CorpoRicetta } from "@/components/ricette/corpo-ricetta";
 import { leggiRichiestaIdee } from "@/data/idee";
 import { dataScadenza, posizioneIdea, proprietaDaClassificazione } from "@/domain/idee";
-import { DatiRicetta } from "@/components/ricette/dati-ricetta";
+import { IntestazioneRicetta } from "@/components/ricette/intestazione-ricetta";
 
 type Props = PageProps<"/idee/[id]/[n]">;
 
@@ -68,19 +68,15 @@ async function Pagina({ params, searchParams }: Pick<Props, "params" | "searchPa
   const persone = Number.isInteger(richieste) && richieste >= 1 && richieste <= 99 ? richieste : r.porzioni;
 
   return (
-    <article data-largo className="flex flex-col gap-6">
+    <article data-largo className="flex flex-col gap-8">
       <title>{`${r.titolo} · Che si mangia?`}</title>
-      {indietro}
+      <IntestazioneRicetta ricetta={r} indietro={indietro} />
       <p className="flex items-start gap-2.5 rounded-xl bg-secondary px-3.5 py-3 text-sm leading-snug text-foreground/80">
         <Sparkles aria-hidden className="mt-0.5 size-4.5 shrink-0 text-primary" strokeWidth={1.8} />
         <span>
           <strong className="text-foreground">Creata dall&apos;IA, non ancora salvata.</strong> Resta in «Idee recenti» fino al {dataScadenza(richiesta.creataIl)}.
         </span>
       </p>
-      <header className="flex flex-col gap-2">
-        <h1 className="text-[32px] leading-tight font-semibold lg:text-[38px]">{r.titolo}</h1>
-        <DatiRicetta ricetta={r} />
-      </header>
 
       <CorpoRicetta
         cucina={`/idee/${id}/${indice}/cucina`}

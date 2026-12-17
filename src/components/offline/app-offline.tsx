@@ -8,7 +8,7 @@ import { NavigazioneBase } from "@/components/navigazione";
 import { CosaCucino } from "@/components/ricerca/cosa-cucino";
 import { CorpoRicetta, PersoneRicetta } from "@/components/ricette/corpo-ricetta";
 import { Cuore } from "@/components/ricette/cuore";
-import { DatiRicetta } from "@/components/ricette/dati-ricetta";
+import { IntestazioneRicetta } from "@/components/ricette/intestazione-ricetta";
 import { ElencoRicette } from "@/components/ricette/elenco-ricette";
 import { ListaSpesa } from "@/components/spesa/lista-spesa";
 import { giornoDi, leggiRestrizioni, spunteValide } from "@/domain/cucina";
@@ -130,15 +130,12 @@ function VistaOffline({ vista, copia, parametri }: { vista: Vista; copia: CopiaO
       const restrizioni = leggiRestrizioni(parametri.get("senza") ?? undefined);
       return (
         <PersoneRicetta iniziali={persone}>
-          <article data-largo className="flex flex-col gap-7">
-            <Indietro href={parametri.get("da") === "cerca" ? "/cosa-cucino" : "/ricette"} testo={parametri.get("da") === "cerca" ? "Cosa cucino?" : "Ricette"} />
-            <header className="flex flex-col gap-3">
-              <div className="flex items-start gap-1">
-                <h1 className="mr-2 flex-1 text-[34px] leading-tight font-semibold lg:text-[38px]">{r.titolo}</h1>
-                <Cuore id={voce.id} preferito={voce.preferito} titolo={r.titolo} grande />
-              </div>
-              <DatiRicetta ricetta={r} />
-            </header>
+          <article data-largo className="flex flex-col gap-8">
+            <IntestazioneRicetta
+              ricetta={r}
+              indietro={<Indietro href={parametri.get("da") === "cerca" ? "/cosa-cucino" : "/ricette"} testo={parametri.get("da") === "cerca" ? "Cosa cucino?" : "Ricette"} />}
+              azioni={<Cuore id={voce.id} preferito={voce.preferito} titolo={r.titolo} grande />}
+            />
             <CorpoRicetta cucina={`/ricette/${voce.id}/cucina`} ricetta={r} proprietaRighe={voce.proprietaRighe} personeIniziali={persone} restrizioni={restrizioni} />
             <Nota>Senza rete: modifica, varianti, sostituzioni e lista della spesa da questa pagina tornano con la rete.</Nota>
           </article>
