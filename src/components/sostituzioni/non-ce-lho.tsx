@@ -24,6 +24,7 @@ export function NonCeLho({
   quantita,
   persone,
   restrizioni,
+  discreto = false,
 }: {
   dati: DatiSostituzioni;
   indice: number;
@@ -31,6 +32,8 @@ export function NonCeLho({
   quantita: string;
   persone: number;
   restrizioni: Restrizione[];
+  /** Pulsante meno evidente (pagina ricetta); la modalità cucina usa quello pieno. */
+  discreto?: boolean;
 }) {
   const [aperto, setAperto] = useState(false);
   const [esito, setEsito] = useState<EsitoSostituzioni | null>(null);
@@ -56,7 +59,11 @@ export function NonCeLho({
 
   return (
     <>
-      <button type="button" onClick={apri} aria-label={`Non ho ${nome}: chiedi con cosa sostituirlo`} className="min-h-11 shrink-0 rounded-lg px-2 text-[13px] font-semibold text-primary hover:bg-primary/10">
+      <button type="button" onClick={apri} aria-label={`Non ho ${nome}: chiedi con cosa sostituirlo`} className={
+          discreto
+            ? "min-h-11 shrink-0 rounded-lg px-2 text-[13px] text-muted-foreground underline decoration-input decoration-dotted underline-offset-4 hover:text-primary hover:decoration-primary"
+            : "min-h-11 shrink-0 rounded-lg px-2 text-[13px] font-semibold text-primary hover:bg-primary/10"
+        }>
         non ce l&apos;ho
       </button>
       {aperto && (

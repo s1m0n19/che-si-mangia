@@ -196,7 +196,7 @@ export function CorpoRicetta({
                       </span>
                       {sostituzioni && !omessa && (
                         <span className="-my-2 self-center">
-                          <NonCeLho dati={sostituzioni} indice={indice} nome={riga.ingrediente} quantita={formattaQuantita(riga)} persone={persone} restrizioni={restrizioni} />
+                          <NonCeLho dati={sostituzioni} indice={indice} nome={riga.ingrediente} quantita={formattaQuantita(riga)} persone={persone} restrizioni={restrizioni} discreto />
                         </span>
                       )}
                     </li>
