@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { salvaStatoCotturaAzione } from "@/app/(app)/ricette/azioni";
 import { AvvisoPassaggi, perGruppo, Porzioni, TestoPassaggio } from "@/components/ricette/corpo-ricetta";
-import { alternaSpunta, daOmettere, giornoDi, passaggioCorrente } from "@/domain/cucina";
+import { alternaSpunta, avanzamento, daOmettere, giornoDi, passaggioCorrente, spunteValide } from "@/domain/cucina";
 import type { Proprieta4 } from "@/domain/gestione-ingredienti";
 import { formattaQuantita } from "@/domain/formato";
 import { passaggiPerPersone } from "@/domain/passaggi";
@@ -14,6 +14,7 @@ import type { Restrizione } from "@/domain/ricerca";
 import type { Ricetta } from "@/domain/ricetta";
 import { NonCeLho, type DatiSostituzioni } from "@/components/sostituzioni/non-ce-lho";
 import { aggiungiAllaCoda } from "@/lib/offline";
+import { BarraTimer, FoglioTimer, PulsanteTimer, useTimerCucina } from "./timer-cucina";
 import { cn } from "@/lib/utils";
 
 type StatoSchermo = "attesa" | "acceso" | "non-supportato";
@@ -121,6 +122,11 @@ export function ModalitaCucina({
   const [inCoda, setInCoda] = useState(salvataggio.tipo === "offline");
   const schermo = useSchermoAcceso();
   const primo = useRef(true);
+  // Timer locale alla modalità cucina: non passa dal salvataggio di spunte e persone.
+  const timer = useTimerCucina(`che-si-mangia:timer:${salvataggio.tipo === "locale" ? salvataggio.chiave : salvataggio.id}`);
+  const [foglioTimer, setFoglioTimer] = useState(false);
+  const rifCorrente = useRef<HTMLLIElement>(null);
+  const correnteVisto = useRef<number | null | undefined>(undefined);
 
   // Salvataggio: subito all'apertura (la ricetta entra in "In corso oggi"), poi dopo un attimo di calma.
   useEffect(() => {
@@ -134,9 +140,20 @@ export function ModalitaCucina({
     return () => clearTimeout(t);
   }, [salvataggio, persone, ingredienti, passaggi]);
 
+  // Quando il passaggio corrente cambia (o si riprende a metà), lo porta in vista.
+  const indiceCorrente = passaggioCorrente(r.passaggi.length, passaggi);
+  useEffect(() => {
+    const prima = correnteVisto.current;
+    correnteVisto.current = indiceCorrente;
+    if (indiceCorrente === null || (prima === undefined && indiceCorrente === 0) || prima === indiceCorrente) return;
+    rifCorrente.current?.scrollIntoView({ block: "nearest", behavior: prima === undefined ? "auto" : "smooth" });
+  }, [indiceCorrente]);
+
   const righe = righePerPersone(r.ingredienti, r.porzioni, persone);
   const omettere = daOmettere(r.ingredienti.map((x, i) => ({ facoltativo: x.facoltativo, proprieta: proprietaRighe[i] })), restrizioni);
   const corrente = passaggioCorrente(r.passaggi.length, passaggi);
+  const stato = avanzamento(r.passaggi.length, passaggi);
+  const passaggiFatti = spunteValide(passaggi, r.passaggi.length).length;
   const ricalcolata = persone !== r.porzioni;
   const passi = passaggiPerPersone(r.passaggi, r.ingredienti, r.porzioni, persone);
   const uscita = new URLSearchParams({ persone: String(persone) });
@@ -164,7 +181,7 @@ export function ModalitaCucina({
         </div>
       </header>
 
-      <div className="flex flex-1 flex-col gap-7 px-4 pt-5 pb-8 lg:flex-row lg:gap-0 lg:p-0">
+      <div className={cn("flex flex-1 flex-col gap-7 px-4 pt-5 lg:flex-row lg:gap-0 lg:p-0", timer.stato.fase === "spento" ? "pb-8" : "pb-32 lg:pb-28")}>
         <section aria-labelledby="cucina-ingredienti" className="flex flex-col gap-1 lg:w-[420px] lg:shrink-0 lg:border-r lg:px-8 lg:py-6">
           <h2 id="cucina-ingredienti" className="mb-1.5 text-[22px] font-medium lg:text-2xl">
             Ingredienti
@@ -216,31 +233,68 @@ export function ModalitaCucina({
           ))}
         </section>
 
-        <section aria-labelledby="cucina-passaggi" className="flex min-w-0 flex-1 flex-col gap-2.5 lg:px-10 lg:py-6">
-          <h2 id="cucina-passaggi" className="mb-1 text-[22px] font-medium lg:text-2xl">
-            Passaggi{" "}
-            <span className="font-sans text-[15px] text-muted-foreground">
-              · {corrente === null ? "tutti fatti" : `${corrente + 1} di ${r.passaggi.length}`}
-            </span>
-          </h2>
+        <section aria-labelledby="cucina-passaggi" className="flex min-w-0 flex-1 flex-col gap-3 lg:px-10 lg:py-6">
+          <div className="flex flex-col gap-2">
+            <div className="flex items-baseline justify-between gap-3">
+              <h2 id="cucina-passaggi" className="text-[22px] font-medium lg:text-2xl">
+                Passaggi
+              </h2>
+              <span className="text-[15px] text-muted-foreground">
+                {stato.finita ? "Tutti fatti" : `${passaggiFatti} di ${r.passaggi.length} fatti`}
+              </span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label="Avanzamento della ricetta"
+              aria-valuemin={0}
+              aria-valuemax={r.passaggi.length}
+              aria-valuenow={passaggiFatti}
+              className="h-1.5 overflow-hidden rounded-full bg-secondary"
+            >
+              <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${Math.round(stato.quota * 100)}%` }} />
+            </div>
+          </div>
           {ricalcolata && passi.altreQuantita && <AvvisoPassaggi porzioni={r.porzioni} nessunaRicalcolata={!passi.passaggi.flat().some((p) => p.ricalcolata)} />}
-          <ol className="flex flex-col gap-2.5">
+          <ol className="flex flex-col gap-1.5">
             {passi.passaggi.map((p, i) => {
               const fatto = passaggi.includes(i);
               const attuale = i === corrente;
+              if (attuale)
+                return (
+                  <li key={i} ref={rifCorrente} aria-current="step" className="my-1.5 flex scroll-mt-40 scroll-mb-36 flex-col gap-3 rounded-2xl border-2 border-primary bg-card p-4 lg:p-5">
+                    <div className="flex items-center gap-3">
+                      <span aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary font-heading text-lg font-semibold text-primary-foreground">
+                        {i + 1}
+                      </span>
+                      <span className="flex-1 text-[13px] font-semibold tracking-[0.1em] text-primary uppercase">
+                        Passaggio {i + 1} di {r.passaggi.length}
+                      </span>
+                      {timer.stato.fase === "spento" && <PulsanteTimer onApri={() => setFoglioTimer(true)} />}
+                    </div>
+                    <p className="text-[22px] leading-[1.5] whitespace-pre-line lg:text-[24px]">
+                      <TestoPassaggio pezzi={p} evidenzia={ricalcolata} />
+                    </p>
+                    <label className="flex min-h-12 cursor-pointer items-center gap-3 border-t border-dashed border-input pt-3 text-base font-semibold">
+                      <input type="checkbox" checked={fatto} onChange={() => setPassaggi((x) => alternaSpunta(x, i))} className="size-7 shrink-0 accent-primary" />
+                      Segna come fatto
+                    </label>
+                  </li>
+                );
               return (
                 <li key={i}>
-                  <label
-                    aria-current={attuale ? "step" : undefined}
-                    className={cn(
-                      "flex cursor-pointer items-start gap-3.5 rounded-2xl px-3 py-2.5",
-                      fatto && "text-muted-foreground",
-                      attuale && "border-2 border-primary bg-card py-3.5",
-                    )}
-                  >
-                    <input type="checkbox" checked={fatto} onChange={() => setPassaggi((x) => alternaSpunta(x, i))} className="mt-1 size-6.5 shrink-0 accent-primary" />
-                    <span className={cn("min-w-5 font-heading text-xl", attuale && "font-semibold text-primary")}>{i + 1}</span>
-                    <span className={cn("text-[19px] leading-snug whitespace-pre-line lg:text-[21px]", fatto && "line-through", attuale && "text-[21px] lg:text-[23px]")}>
+                  <label className={cn("flex cursor-pointer items-start gap-3.5 rounded-2xl px-3 py-2.5", fatto && "text-muted-foreground")}>
+                    <input type="checkbox" checked={fatto} onChange={() => setPassaggi((x) => alternaSpunta(x, i))} className="mt-1 size-6 shrink-0 accent-primary" />
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "flex size-7 shrink-0 items-center justify-center rounded-full font-heading text-[15px] font-semibold",
+                        fatto ? "bg-secondary text-muted-foreground" : "border-[1.5px] border-input text-foreground/80",
+                      )}
+                    >
+                      {i + 1}
+                    </span>
+                    <span className={cn("flex-1 whitespace-pre-line", fatto ? "text-[17px] leading-snug" : "text-[19px] leading-snug lg:text-[20px]")}>
+                      {fatto && <span className="sr-only">Fatto: </span>}
                       <TestoPassaggio pezzi={p} evidenzia={ricalcolata} />
                     </span>
                   </label>
@@ -257,6 +311,18 @@ export function ModalitaCucina({
           </p>
         </section>
       </div>
+      {foglioTimer && corrente !== null && (
+        <FoglioTimer
+          numeroPassaggio={corrente + 1}
+          testoPassaggio={r.passaggi[corrente] ?? ""}
+          onChiudi={() => setFoglioTimer(false)}
+          onAvvia={(durataMs) => {
+            timer.avvia(durataMs, corrente);
+            setFoglioTimer(false);
+          }}
+        />
+      )}
+      <BarraTimer timer={timer} />
     </div>
   );
 }
